@@ -1,0 +1,850 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>*{box-sizing:border-box}html,body{margin:0}</style><script>
+(function(){const SEED={"pub":{"mine":"Demo Stone Mine","parties":[{"id":"b1","name":"Alpha Stone Co","type":"buyer"},{"id":"b2","name":"Beta Crushers","type":"buyer"},{"id":"b3","name":"Gamma Infra","type":"buyer"},{"id":"t1","name":"Transporter One","type":"transporter"},{"id":"t2","name":"Transporter Two","type":"transporter"},{"id":"bl1","name":"Blast Works Ltd","type":"blaster"},{"id":"v1","name":"Fuel Pump Sample","type":"vendor"}],"machines":[{"id":"ex1","name":"Excavator 1 (Breaker)","type":"Poclain","meter":"hr","owner":""},{"id":"ex2","name":"Excavator 2 (Loader)","type":"Poclain","meter":"hr","owner":"t2"},{"id":"dr1","name":"Drill Tractor 1","type":"Drill","meter":"hr","owner":""},{"id":"h1","name":"Hyva 1001","type":"Hyva","owner":"t1"},{"id":"h2","name":"Hyva 1002","type":"Hyva","owner":"t1"},{"id":"h3","name":"Hyva 1003","type":"Hyva","owner":"t2"}],"staff":[{"id":"s1","name":"Manager A","role":"Mines Manager"},{"id":"s2","name":"Operator B","role":"Operator"}],"cats":[{"name":"Staff Nasta & Fooding","freq":"daily","kw":"nasta,food,fooding,hotel,fish,chicken,chiken,meat,rice,tea,lunch,dinner,khana,egg"},{"name":"Driver Road Exp + Fooding","freq":"daily","kw":"hyva,road,khorakhi,khalasi,driver"},{"name":"Petrol (Bikes)","freq":"daily","kw":"petrol,bike,ms,fuel"},{"name":"Weighbridge (Kanta)","freq":"daily","kw":"kanta,weighbridge,weigh"},{"name":"Machine Repair & Spares","freq":"weekly","kw":"repair,mistry,mistri,spare,tyre,puncture,punture,bolt,filter,battery,welding,service,bucket,pipe,belt"},{"name":"Labour Wages","freq":"weekly","kw":"labour,labor,mazdoor,helper,boulder man,drill man"},{"name":"Baxis / Incentive","freq":"weekly","kw":"baxis,bakshis,bonus,tip,incentive"},{"name":"Dadagiri / Donation","freq":"weekly","kw":"dadagiri,donation,chanda,puja,police,thana"},{"name":"Road & Village Monthly","freq":"monthly","kw":"monthly,village,chapuriya,pradhan"},{"name":"Lubricant & Oil","freq":"occasional","kw":"lubricant,mobil,oil,grease"},{"name":"Medical","freq":"occasional","kw":"medicine,doctor,hospital,medical"},{"name":"Miscellaneous","freq":"misc","kw":"other,extra,retail,misc"},{"name":"Staff Salary & Advance","freq":"old","kw":""},{"name":"Cash Diesel","freq":"old","kw":""},{"name":"Diesel Pump Payment","freq":"old","kw":""},{"name":"Party / Weekly Settlement","freq":"old","kw":""},{"name":"Blasting Material","freq":"old","kw":""}],"quick":[{"label":"Staff Nasta","cat":"Staff Nasta & Fooding","item":"Staff Nasta","amt":400},{"label":"Bike Petrol","cat":"Petrol (Bikes)","item":"Bike Petrol","amt":100}],"materials":[{"name":"Boulder","flow":"sell","unit":"t"},{"name":"Black Boulder","flow":"sell","unit":"t"},{"name":"Mitti","flow":"remove","unit":"trip"},{"name":"GSB","flow":"sell","unit":"t"}],"blastItems":["Jora","Kola","Topi","Roll","Wire"],"open":{"date":"2026-12-07","note":"Demo data"}},"fin":{"parties":{"b1":{"open":0,"cd":false},"b2":{"open":0,"cd":false},"b3":{"open":0,"cd":false},"t1":{"open":0,"cd":false},"t2":{"open":0,"cd":false},"bl1":{"open":0,"cd":false},"v1":{"open":0,"cd":false}},"machines":{"ex2":{"rent":2500,"drill":0},"dr1":{"rent":0,"drill":22}},"staff":{"s1":{"rate":600,"open":0},"s2":{"rate":500,"open":0}},"open":{"cash":50000,"diesel":0,"stock":{}},"dieselRate":92.4},"days":{"2026-12-07":{"date":"2026-12-07","e":{"d11ka1":{"k":"trip","veh":"h3","buyer":"b1","mat":"Boulder","n":1,"t":32.11},"d215vx":{"k":"trip","veh":"h1","buyer":"b3","mat":"Boulder","n":1,"t":37.55},"d3svj":{"k":"trip","veh":"h2","buyer":"b3","mat":"Boulder","n":1,"t":32.42},"d4103p":{"k":"trip","veh":"h3","buyer":"b1","mat":"Boulder","n":1,"t":36.84},"d51z8c":{"k":"trip","veh":"h3","buyer":"b1","mat":"Boulder","n":1,"t":35.13},"d61y35":{"k":"trip","veh":"h2","buyer":"b2","mat":"Boulder","n":1,"t":39.12},"d7pvm":{"k":"trip","veh":"h3","mat":"Mitti","n":3,"buyer":""},"d81slh":{"k":"exp","cat":"Staff Nasta & Fooding","item":"Staff Nasta","amt":400},"d9pmx":{"k":"exp","cat":"Petrol (Bikes)","item":"Bike Petrol","amt":100},"damyr":{"k":"exp","cat":"Machine Repair & Spares","item":"Hose pipe","amt":437},"dbmr3":{"k":"dout","m":"h1","l":22},"dc1709":{"k":"dout","m":"h2","l":25},"dd1vqh":{"k":"dout","m":"h3","l":24},"del3p":{"k":"dout","m":"ex1","l":41},"df179b":{"k":"read","m":"ex1","o":100,"c":106},"dg139c":{"k":"att","m":{"s1":"P","s2":"P"}}}},"2026-12-08":{"date":"2026-12-08","e":{"dhs76":{"k":"trip","veh":"h1","buyer":"b3","mat":"Boulder","n":1,"t":30.55},"dicrv":{"k":"trip","veh":"h2","buyer":"b3","mat":"Boulder","n":1,"t":35.15},"djpnt":{"k":"trip","veh":"h1","buyer":"b2","mat":"Boulder","n":1,"t":34.24},"dkzbr":{"k":"trip","veh":"h2","buyer":"b1","mat":"Boulder","n":1,"t":39.06},"dl12ym":{"k":"trip","veh":"h2","buyer":"b2","mat":"Boulder","n":1,"t":35.16},"dmjdk":{"k":"trip","veh":"h3","buyer":"b2","mat":"Boulder","n":1,"t":37.08},"dnr1u":{"k":"exp","cat":"Staff Nasta & Fooding","item":"Staff Nasta","amt":400},"dopib":{"k":"exp","cat":"Petrol (Bikes)","item":"Bike Petrol","amt":100},"dp1pbk":{"k":"dout","m":"h1","l":22},"dq8kj":{"k":"dout","m":"h2","l":25},"dr5zw":{"k":"dout","m":"h3","l":24},"dsbul":{"k":"dout","m":"ex1","l":48},"dt60c":{"k":"din","from":"Fuel Pump Sample","party":"v1","l":300,"rate":92,"cash":false},"du24v8":{"k":"read","m":"ex1","o":106,"c":112},"dvgz4":{"k":"att","m":{"s1":"P","s2":"P"}}}},"2026-12-09":{"date":"2026-12-09","e":{"dwamr":{"k":"trip","veh":"h1","buyer":"b2","mat":"Boulder","n":1,"t":35.93},"dx1y1k":{"k":"trip","veh":"h3","buyer":"b3","mat":"Boulder","n":1,"t":38.85},"dy5v7":{"k":"trip","veh":"h1","buyer":"b1","mat":"Boulder","n":1,"t":32.48},"dz11rc":{"k":"trip","veh":"h2","buyer":"b1","mat":"Boulder","n":1,"t":37.41},"d10suq":{"k":"trip","veh":"h1","buyer":"b3","mat":"Boulder","n":1,"t":32.35},"d111yg3":{"k":"trip","veh":"h1","buyer":"b2","mat":"Boulder","n":1,"t":30.03},"d121z5f":{"k":"exp","cat":"Staff Nasta & Fooding","item":"Staff Nasta","amt":400},"d131mb":{"k":"exp","cat":"Petrol (Bikes)","item":"Bike Petrol","amt":100},"d14eil":{"k":"exp","cat":"Machine Repair & Spares","item":"Hose pipe","amt":1110},"d1517m8":{"k":"dout","m":"h1","l":25},"d16kjn":{"k":"dout","m":"h2","l":24},"d17g4d":{"k":"dout","m":"h3","l":21},"d1841e":{"k":"dout","m":"ex1","l":51},"d191nda":{"k":"read","m":"ex1","o":112,"c":118},"d1a1i2e":{"k":"att","m":{"s1":"P","s2":"P"}}}},"2026-12-10":{"date":"2026-12-10","e":{"d1b1ywu":{"k":"trip","veh":"h2","buyer":"b1","mat":"Boulder","n":1,"t":31.1},"d1c1w55":{"k":"trip","veh":"h3","buyer":"b3","mat":"Boulder","n":1,"t":30.37},"d1dwdk":{"k":"trip","veh":"h3","buyer":"b3","mat":"Boulder","n":1,"t":37.65},"d1ei42":{"k":"trip","veh":"h3","buyer":"b3","mat":"Boulder","n":1,"t":33.98},"d1f1byf":{"k":"trip","veh":"h3","buyer":"b2","mat":"Boulder","n":1,"t":33.51},"d1gfbq":{"k":"trip","veh":"h2","buyer":"b3","mat":"Boulder","n":1,"t":34.23},"d1h241g":{"k":"trip","veh":"h3","mat":"Mitti","n":3,"buyer":""},"d1i24pi":{"k":"exp","cat":"Staff Nasta & Fooding","item":"Staff Nasta","amt":400},"d1j1cso":{"k":"exp","cat":"Petrol (Bikes)","item":"Bike Petrol","amt":100},"d1k1yuv":{"k":"dout","m":"h1","l":25},"d1l1ds9":{"k":"dout","m":"h2","l":21},"d1m12ds":{"k":"dout","m":"h3","l":20},"d1n1nis":{"k":"dout","m":"ex1","l":51},"d1o20z4":{"k":"read","m":"ex1","o":118,"c":124},"d1p1173":{"k":"att","m":{"s1":"P","s2":"P"}},"d1qefv":{"k":"blast","dir":"in","party":"bl1","inv":"INV-101","item":"Jora","q":100,"rate":55,"amt":5500}}},"2026-12-11":{"date":"2026-12-11","e":{"d1r17bs":{"k":"trip","veh":"h1","buyer":"b2","mat":"Boulder","n":1,"t":35.22},"d1s209":{"k":"trip","veh":"h3","buyer":"b2","mat":"Boulder","n":1,"t":37.51},"d1tmg2":{"k":"trip","veh":"h2","buyer":"b1","mat":"Boulder","n":1,"t":37.23},"d1u1nmw":{"k":"trip","veh":"h2","buyer":"b2","mat":"Boulder","n":1,"t":30.75},"d1v21zk":{"k":"trip","veh":"h3","buyer":"b3","mat":"Boulder","n":1,"t":36.81},"d1w1msm":{"k":"exp","cat":"Staff Nasta & Fooding","item":"Staff Nasta","amt":400},"d1x1adk":{"k":"exp","cat":"Petrol (Bikes)","item":"Bike Petrol","amt":100},"d1y1xaz":{"k":"exp","cat":"Machine Repair & Spares","item":"Hose pipe","amt":951},"d1zaho":{"k":"dout","m":"h1","l":20},"d208cn":{"k":"dout","m":"h2","l":20},"d21qd":{"k":"dout","m":"h3","l":20},"d2220z2":{"k":"dout","m":"ex1","l":52},"d23etd":{"k":"din","from":"Fuel Pump Sample","party":"v1","l":300,"rate":92,"cash":false},"d24ab8":{"k":"read","m":"ex1","o":124,"c":130},"d25flp":{"k":"att","m":{"s1":"P","s2":"A"}},"d261g2r":{"k":"blast","dir":"use","item":"Jora","q":25,"party":"bl1"}}},"2026-12-12":{"date":"2026-12-12","e":{"d271fzj":{"k":"trip","veh":"h2","buyer":"b3","mat":"Boulder","n":1,"t":34.23},"d28hr9":{"k":"trip","veh":"h2","buyer":"b2","mat":"Boulder","n":1,"t":30.61},"d291394":{"k":"trip","veh":"h3","buyer":"b1","mat":"Boulder","n":1,"t":39.26},"d2a60v":{"k":"trip","veh":"h1","buyer":"b2","mat":"Boulder","n":1,"t":31.71},"d2b24ol":{"k":"trip","veh":"h2","buyer":"b2","mat":"Boulder","n":1,"t":34.81},"d2cvwd":{"k":"exp","cat":"Staff Nasta & Fooding","item":"Staff Nasta","amt":400},"d2do9h":{"k":"exp","cat":"Petrol (Bikes)","item":"Bike Petrol","amt":100},"d2eh3":{"k":"dout","m":"h1","l":20},"d2f71q":{"k":"dout","m":"h2","l":22},"d2g1zau":{"k":"dout","m":"h3","l":21},"d2h1my1":{"k":"dout","m":"ex1","l":55},"d2ixpf":{"k":"read","m":"ex1","o":130,"c":136},"d2j1tyt":{"k":"att","m":{"s1":"P","s2":"P"}}}},"2026-12-13":{"date":"2026-12-13","e":{"d2kqur":{"k":"trip","veh":"h3","buyer":"b2","mat":"Boulder","n":1,"t":35.72},"d2l1jow":{"k":"trip","veh":"h2","buyer":"b2","mat":"Boulder","n":1,"t":35.67},"d2m1t7q":{"k":"trip","veh":"h2","buyer":"b3","mat":"Boulder","n":1,"t":38.85},"d2n238l":{"k":"trip","veh":"h2","buyer":"b2","mat":"Boulder","n":1,"t":39.57},"d2o1inp":{"k":"trip","veh":"h1","buyer":"b2","mat":"Boulder","n":1,"t":38.83},"d2pidk":{"k":"trip","veh":"h3","buyer":"b3","mat":"Boulder","n":1,"t":32.07},"d2q1d0f":{"k":"trip","veh":"h1","buyer":"b3","mat":"Boulder","n":1,"t":38},"d2r15cj":{"k":"trip","veh":"h3","mat":"Mitti","n":3,"buyer":""},"d2sy6m":{"k":"exp","cat":"Staff Nasta & Fooding","item":"Staff Nasta","amt":400},"d2t1vad":{"k":"exp","cat":"Petrol (Bikes)","item":"Bike Petrol","amt":100},"d2u1vex":{"k":"exp","cat":"Machine Repair & Spares","item":"Hose pipe","amt":807},"d2v1gzc":{"k":"dout","m":"h1","l":21},"d2wuhg":{"k":"dout","m":"h2","l":22},"d2x19g9":{"k":"dout","m":"h3","l":21},"d2y1xcs":{"k":"dout","m":"ex1","l":44},"d2z1rfh":{"k":"read","m":"ex1","o":136,"c":142},"d30q2v":{"k":"att","m":{"s1":"P","s2":"P"}},"d311gou":{"k":"pay","dir":"paid","party":"bl1","mode":"bank","amt":3000,"inv":"INV-101","note":"Part payment"}}},"2026-12-14":{"date":"2026-12-14","e":{"d323n":{"k":"trip","veh":"h1","buyer":"b1","mat":"Boulder","n":1,"t":39.21},"d331xa1":{"k":"trip","veh":"h2","buyer":"b1","mat":"Boulder","n":1,"t":36.93},"d34dil":{"k":"trip","veh":"h1","buyer":"b3","mat":"Boulder","n":1,"t":37},"d3519na":{"k":"trip","veh":"h2","buyer":"b1","mat":"Boulder","n":1,"t":38.12},"d3621ox":{"k":"trip","veh":"h1","buyer":"b1","mat":"Boulder","n":1,"t":37.15},"d371klx":{"k":"trip","veh":"h2","buyer":"b3","mat":"Boulder","n":1,"t":37.02},"d387qh":{"k":"exp","cat":"Staff Nasta & Fooding","item":"Staff Nasta","amt":400},"d393i1":{"k":"exp","cat":"Petrol (Bikes)","item":"Bike Petrol","amt":100},"d3ahco":{"k":"dout","m":"h1","l":23},"d3bjd0":{"k":"dout","m":"h2","l":23},"d3c1bu9":{"k":"dout","m":"h3","l":21},"d3d1qpv":{"k":"dout","m":"ex1","l":52},"d3eih7":{"k":"din","from":"Fuel Pump Sample","party":"v1","l":300,"rate":92,"cash":false},"d3f1xvb":{"k":"read","m":"ex1","o":142,"c":148},"d3g42j":{"k":"att","m":{"s1":"P","s2":"P"}}}},"2026-12-15":{"date":"2026-12-15","e":{"d3h1q37":{"k":"trip","veh":"h2","buyer":"b3","mat":"Boulder","n":1,"t":36.6},"d3iwsd":{"k":"trip","veh":"h3","buyer":"b2","mat":"Boulder","n":1,"t":38.23},"d3j1u7s":{"k":"trip","veh":"h3","buyer":"b3","mat":"Boulder","n":1,"t":39.08},"d3k2174":{"k":"trip","veh":"h3","buyer":"b1","mat":"Boulder","n":1,"t":31.25},"d3l20l5":{"k":"trip","veh":"h1","buyer":"b1","mat":"Boulder","n":1,"t":32.62},"d3m2ap":{"k":"trip","veh":"h3","buyer":"b1","mat":"Boulder","n":1,"t":31.98},"d3n175x":{"k":"exp","cat":"Staff Nasta & Fooding","item":"Staff Nasta","amt":400},"d3oax8":{"k":"exp","cat":"Petrol (Bikes)","item":"Bike Petrol","amt":100},"d3p113y":{"k":"exp","cat":"Machine Repair & Spares","item":"Hose pipe","amt":590},"d3q48p":{"k":"dout","m":"h1","l":21},"d3r77r":{"k":"dout","m":"h2","l":20},"d3s103u":{"k":"dout","m":"h3","l":23},"d3t1k6j":{"k":"dout","m":"ex1","l":56},"d3u13eu":{"k":"read","m":"ex1","o":148,"c":154},"d3v1i1i":{"k":"att","m":{"s1":"P","s2":"P"}},"d3wtxu":{"k":"blast","dir":"use","item":"Jora","q":25,"party":"bl1"}}},"2026-12-16":{"date":"2026-12-16","e":{"d3x1iwg":{"k":"trip","veh":"h3","buyer":"b3","mat":"Boulder","n":1,"t":39.62},"d3y1k2a":{"k":"trip","veh":"h3","buyer":"b1","mat":"Boulder","n":1,"t":30.65},"d3z125g":{"k":"trip","veh":"h2","buyer":"b2","mat":"Boulder","n":1,"t":33.87},"d40qlb":{"k":"trip","veh":"h1","buyer":"b1","mat":"Boulder","n":1,"t":33.54},"d411ddj":{"k":"trip","veh":"h3","mat":"Mitti","n":3,"buyer":""},"d429oe":{"k":"exp","cat":"Staff Nasta & Fooding","item":"Staff Nasta","amt":400},"d4340y":{"k":"exp","cat":"Petrol (Bikes)","item":"Bike Petrol","amt":100},"d441shl":{"k":"dout","m":"h1","l":20},"d453ff":{"k":"dout","m":"h2","l":25},"d46ojy":{"k":"dout","m":"h3","l":24},"d471y2q":{"k":"dout","m":"ex1","l":48},"d481ph7":{"k":"read","m":"ex1","o":154,"c":160},"d49w8":{"k":"att","m":{"s1":"P","s2":"A"}},"d4a24na":{"k":"pay","dir":"paid","party":"t1","mode":"kind","mat":"Boulder","t":40,"rate":180,"amt":7200,"note":"Paid in boulders"}}},"2026-12-17":{"date":"2026-12-17","e":{"d4bdbr":{"k":"trip","veh":"h2","buyer":"b2","mat":"Boulder","n":1,"t":30.33},"d4c1qro":{"k":"trip","veh":"h3","buyer":"b1","mat":"Boulder","n":1,"t":38.58},"d4d1w0o":{"k":"trip","veh":"h2","buyer":"b1","mat":"Boulder","n":1,"t":32.53},"d4e1r94":{"k":"trip","veh":"h3","buyer":"b2","mat":"Boulder","n":1,"t":38.67},"d4fm0r":{"k":"trip","veh":"h3","buyer":"b3","mat":"Boulder","n":1,"t":36.91},"d4g1t86":{"k":"trip","veh":"h1","buyer":"b3","mat":"Boulder","n":1,"t":31.63},"d4h1qyn":{"k":"exp","cat":"Staff Nasta & Fooding","item":"Staff Nasta","amt":400},"d4i1011":{"k":"exp","cat":"Petrol (Bikes)","item":"Bike Petrol","amt":100},"d4j1rya":{"k":"exp","cat":"Machine Repair & Spares","item":"Hose pipe","amt":1016},"d4khvx":{"k":"dout","m":"h1","l":20},"d4l1sv":{"k":"dout","m":"h2","l":21},"d4m1qna":{"k":"dout","m":"h3","l":23},"d4n1tuo":{"k":"dout","m":"ex1","l":52},"d4o1us2":{"k":"din","from":"Fuel Pump Sample","party":"v1","l":300,"rate":92,"cash":false},"d4p1qri":{"k":"read","m":"ex1","o":160,"c":166},"d4qg08":{"k":"att","m":{"s1":"P","s2":"P"}}}},"2026-12-18":{"date":"2026-12-18","e":{"d4r1lyc":{"k":"trip","veh":"h2","buyer":"b2","mat":"Boulder","n":1,"t":35.38},"d4s1i9o":{"k":"trip","veh":"h2","buyer":"b2","mat":"Boulder","n":1,"t":32.45},"d4t16kf":{"k":"trip","veh":"h1","buyer":"b1","mat":"Boulder","n":1,"t":36.14},"d4u189c":{"k":"trip","veh":"h2","buyer":"b1","mat":"Boulder","n":1,"t":36},"d4v94m":{"k":"trip","veh":"h2","buyer":"b1","mat":"Boulder","n":1,"t":32.09},"d4w1cwz":{"k":"exp","cat":"Staff Nasta & Fooding","item":"Staff Nasta","amt":400},"d4x1vhh":{"k":"exp","cat":"Petrol (Bikes)","item":"Bike Petrol","amt":100},"d4yu1a":{"k":"dout","m":"h1","l":23},"d4zuq1":{"k":"dout","m":"h2","l":22},"d50by1":{"k":"dout","m":"h3","l":20},"d5110qf":{"k":"dout","m":"ex1","l":41},"d52t02":{"k":"read","m":"ex1","o":166,"c":172},"d5371y":{"k":"att","m":{"s1":"P","s2":"P"}}}}},"rates":{"2026-12-07":{"date":"2026-12-07","s":{"b1|Boulder":280,"b2|Boulder":270,"b3|Boulder":290},"t":{"t1|Boulder":95,"t2|Boulder":95,"t1|Mitti":300,"t2|Mitti":300}},"2026-12-12":{"date":"2026-12-12","s":{"b1|Boulder":295,"b2|Boulder":285,"b3|Boulder":300},"t":{}}}};const store={};
+ store['config/main']=SEED.pub;store['finance/main']=SEED.fin;
+ for(const d in SEED.days)store['days/'+d]=SEED.days[d];for(const d in SEED.rates)store['rates/'+d]=SEED.rates[d];
+ const subs=[];const clone=o=>JSON.parse(JSON.stringify(o));
+ const merge=(a,b)=>{for(const k in b){if(b[k]&&b[k].__delete__){delete a[k]}else if(b[k]&&typeof b[k]==='object'&&!Array.isArray(b[k])&&a[k]&&typeof a[k]==='object')merge(a[k],b[k]);else a[k]=b[k]}return a};
+ const snapDoc=p=>({id:p.split('/').pop(),exists:!!store[p],data:()=>store[p]&&clone(store[p]),metadata:{fromCache:false,hasPendingWrites:false}});
+ const fire=()=>setTimeout(()=>subs.forEach(s=>s()),0);
+ function query(coll,f){return{where:(a,op,v)=>query(coll,[...f,[a,op,v]]),orderBy:()=>query(coll,f),limit:()=>query(coll,f),
+  _docs(){return Object.keys(store).filter(p=>p.startsWith(coll+'/')&&p.split('/').length===coll.split('/').length+1).filter(p=>f.every(([a,op,v])=>{const x=store[p][a];return op==='>='?x>=v:op==='<='?x<=v:op==='=='?x===v:true})).map(snapDoc)},
+  get(){return Promise.resolve({docs:this._docs()})},onSnapshot(n){const s=()=>n({docs:this._docs(),metadata:{fromCache:false}});subs.push(s);s();return()=>{}},doc:id=>doc(coll+'/'+id)}}
+ function doc(p){return{id:p.split('/').pop(),path:p,get:()=>Promise.resolve(snapDoc(p)),set:d=>{store[p]=clone(d);fire();return Promise.resolve()},
+  update:d=>{if(!store[p])return Promise.reject({code:'invalid_argument'});merge(store[p],clone(d));fire();return Promise.resolve()},
+  delete:()=>{delete store[p];fire();return Promise.resolve()},acquire:()=>Promise.resolve({acquired:true}),onSnapshot(n){const s=()=>n(snapDoc(p));subs.push(s);s();return()=>{}}}}
+ const db={doc,collection:c=>query(c,[])};
+ const user={me:async()=>({id:'u_demo',name:'Demo visitor',isOwner:true,canEdit:true}),isOwner:async()=>true,canEdit:async()=>true,can:async()=>true,id:async()=>'u_demo'};
+ const dl={save:async r=>{const b=r.data instanceof Blob?r.data:new Blob([r.data]);const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=r.filename;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);return{status:'saved'}}};
+ window.claude={use:async n=>n==='db'?db:n==='user'?user:n==='downloads'?dl:null};
+ window.addEventListener('DOMContentLoaded',()=>{const b=document.createElement('div');b.textContent='DEMO · sample data only · changes are not saved';b.style.cssText='position:fixed;top:0;left:0;right:0;z-index:99;background:#e3120b;color:#fff;font:600 11px Inter,sans-serif;text-align:center;padding:3px;pointer-events:none';document.body.appendChild(b)});
+})();
+
+</script></head><body>
+<title>Mines daily book (demo)</title>
+<meta name="claude:search" content="A mobile app for running a stone mine day to day: staff add expenses, boulder trips, diesel issue, machine readings, drill work, blasting stock and attendance from their phones. The owner sees a weekly dashboard, a Monday settlement sheet for every party and staff member, and downloads PDF reports. Works like a small mining ERP or digital cash book and register.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#10191e);--ink:light-dark(#121212,#eef2f4);--mute:light-dark(#5b6670,#9aa9b3);
+--panel:light-dark(#e3ecf0,#1a2830);--line:light-dark(#d3dde2,#2a3b45);--red:light-dark(#e3120b,#ff5a4e);
+--slate:light-dark(#2e6f8e,#7cc0dd);--good:light-dark(#1d7a4c,#5fd39a);--card:light-dark(#ffffff,#15222a);--onred:#fff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.fig{font-family:"Source Serif 4",Georgia,serif}
+h1{font-size:clamp(26px,6vw,36px);line-height:1.08;margin:0}
+h2{font-size:21px;margin:28px 0 10px;line-height:1.2}
+h3{font-size:15px;margin:18px 0 6px}
+.wrap{max-width:1000px;margin:0 auto;padding:0 max(4vw,16px,env(safe-area-inset-left,0px)) 120px max(4vw,16px,env(safe-area-inset-left,0px))}
+header.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px max(4vw,16px) 10px}
+header.top .row{max-width:1000px;margin:0 auto;display:flex;align-items:center;gap:12px}
+.tab{display:inline-block;background:var(--red);color:var(--onred);font-weight:700;font-size:13px;padding:3px 8px;border-radius:3px}
+.mineName{font-weight:700;font-size:17px;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.who{font-size:13px;color:var(--mute)}
+nav.bot{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding-bottom:env(safe-area-inset-bottom,0px)}
+nav.bot button{background:none;border:0;color:var(--mute);font:600 12px Inter,sans-serif;padding:8px 2px 10px;min-height:58px;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer}
+nav.bot button svg{width:24px;height:24px}
+nav.bot button.on{color:var(--red)}
+nav.bot .add span.plus{width:46px;height:46px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;margin-top:-22px;box-shadow:0 3px 10px #0003}
+@media(min-width:900px){nav.bot{left:50%;transform:translateX(-50%);max-width:640px;border:1px solid var(--line);border-bottom:0;border-radius:14px 14px 0 0}}
+button,.btn{font:600 15px Inter,sans-serif;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);min-height:44px;padding:0 16px;cursor:pointer}
+button.pri{background:var(--red);border-color:var(--red);color:#fff}
+button.sec{background:var(--panel);border-color:var(--panel)}
+button.link{border:0;background:none;color:var(--slate);padding:0 6px;min-height:36px}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--slate);outline-offset:2px}
+button:disabled{opacity:.5}
+input,select,textarea{font:16px Inter,sans-serif;width:100%;min-height:48px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+label.f{display:block;margin:12px 0 0;font-size:14px;font-weight:600;color:var(--mute)}
+label.f>input,label.f>select,label.f>textarea{margin-top:5px;color:var(--ink);font-weight:400}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.seg label{position:relative}
+.seg input{position:absolute;opacity:0;width:1px;height:1px;min-height:0}
+.seg span{display:inline-flex;align-items:center;min-height:42px;padding:0 14px;border:1px solid var(--line);border-radius:999px;font-weight:600;font-size:14px;cursor:pointer;background:var(--card)}
+.seg input:checked+span{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.seg input:focus-visible+span{outline:3px solid var(--slate)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 0 8px;scrollbar-width:none}
+.chip{flex:none;border:1px solid var(--line);background:var(--panel);border-radius:12px;padding:8px 12px;min-height:44px;text-align:left;font:500 13px/1.25 Inter,sans-serif;color:var(--ink);cursor:pointer;max-width:220px}
+.chip b{display:block;font-size:14px}
+.weekbar{display:flex;align-items:center;gap:8px;margin:16px 0 4px}
+.weekbar .lbl{flex:1;text-align:center;font-weight:700}
+.weekbar button{min-width:44px;padding:0}
+.hero{background:var(--panel);border-radius:14px;padding:18px;margin-top:10px}
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 18px}
+@media(min-width:700px){.kpis{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.kpi .l{font-size:13px;color:var(--mute);font-weight:600}
+.kpi .fig{font-size:clamp(24px,5.5vw,32px);font-weight:700;line-height:1.1}
+.kpi .s{font-size:13px;color:var(--mute)}
+.kpi.pos .fig{color:var(--good)}.kpi.neg .fig{color:var(--red)}
+.strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.strip div{border-top:3px solid var(--ink);padding-top:6px}
+.strip .l{font-size:12px;color:var(--mute);font-weight:600}.strip .v{font-weight:700;font-size:18px}
+.bars{display:grid;gap:7px;margin-top:6px}
+.bar{display:grid;grid-template-columns:minmax(0,10em) minmax(3em,1fr) auto;gap:8px;align-items:center;font-size:14px}
+.bar .t{height:20px;background:var(--panel);border-radius:4px;overflow:hidden}
+.bar .t i{display:block;height:100%;background:var(--slate)}
+.bar.r .t i{background:var(--red)}
+.bar .n{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.bar .k{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cols{display:grid;gap:0 32px}
+@media(min-width:800px){.cols{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.feed{list-style:none;margin:0;padding:0}
+.feed li{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.feed .ic{width:34px;height:34px;border-radius:8px;display:grid;place-items:center;background:var(--panel);font-size:12px;font-weight:700;color:var(--slate)}
+.feed .m{font-size:15px}.feed .m small{display:block;color:var(--mute);font-size:13px}
+.feed .a{font-weight:700;font-variant-numeric:tabular-nums;text-align:right}
+.feed li[data-id]{cursor:pointer}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+@media(min-width:640px){.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.tiles button{min-height:92px;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;padding:12px 14px;text-align:left;background:var(--panel);border:0;border-radius:14px}
+.tiles button b{font-size:17px}.tiles button small{font-weight:500;color:var(--mute);font-size:13px}
+.tiles button svg{width:26px;height:26px;color:var(--red)}
+.tblw{overflow-x:auto;margin-top:6px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th{font-size:12px;color:var(--mute);text-align:left;font-weight:700;border-bottom:2px solid var(--ink);padding:6px 8px}
+td{padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.tot td{font-weight:700;border-top:2px solid var(--ink)}
+.due{color:var(--red);font-weight:700}.cr{color:var(--good);font-weight:700}
+.note{background:var(--panel);border-left:4px solid var(--red);padding:10px 12px;border-radius:6px;font-size:14px;margin:12px 0}
+.empty{padding:28px 0;color:var(--mute)}
+.pcard{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:10px;background:var(--card)}
+.pcard .hd{display:flex;gap:10px;align-items:baseline;justify-content:space-between}
+.pcard .hd b{font-size:16px}
+.pcard .sub{color:var(--mute);font-size:13px}
+.pcard .lines{font-size:14px;margin-top:6px}
+.pcard .lines div{display:flex;justify-content:space-between;gap:10px;padding:3px 0;border-bottom:1px dashed var(--line)}
+.pcard .lines div span:last-child{font-variant-numeric:tabular-nums;white-space:nowrap}
+.pcard .act{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.pill{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--panel);color:var(--slate)}
+.pill.red{background:var(--red);color:#fff}
+.sheet{position:fixed;inset:0;z-index:20;background:#0007;display:flex;align-items:flex-end;justify-content:center}
+.sheet>div{background:var(--bg);width:100%;max-width:640px;max-height:94%;overflow:auto;border-radius:16px 16px 0 0;padding:0 18px calc(18px + env(safe-area-inset-bottom,0px))}
+.sheet .sh{position:sticky;top:0;background:var(--bg);display:flex;align-items:center;gap:10px;padding:14px 0 10px;border-bottom:1px solid var(--line);z-index:2}
+.sheet .sh h2{margin:0;flex:1;font-size:21px}
+.sheet .ft{position:sticky;bottom:calc(-18px - env(safe-area-inset-bottom,0px));background:var(--bg);display:flex;gap:10px;padding:14px 0 calc(14px + env(safe-area-inset-bottom,0px));margin-top:14px;border-top:1px solid var(--line)}
+.sheet .ft button{flex:1}
+.mrow{display:grid;grid-template-columns:minmax(0,1fr) 7.5em;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.mrow .nm{font-weight:600;font-size:15px}.mrow .nm small{display:block;font-weight:400;color:var(--mute);font-size:12px}
+.mrow input{min-height:44px}
+.arow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.arow .seg{margin:0;flex-wrap:nowrap}.arow .seg span{min-height:40px;padding:0 12px}
+.toast{position:fixed;left:50%;bottom:86px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-weight:600;z-index:30;max-width:90vw}
+.list .it{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.list .it small{color:var(--mute);display:block}
+.rtype{display:grid;gap:8px;margin-top:10px}
+.rtype button{text-align:left;display:flex;justify-content:space-between;align-items:center;background:var(--panel);border:0}
+.rtype button.on{background:var(--ink);color:var(--bg)}
+.mute{color:var(--mute)}
+.right{text-align:right}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:2px 0;padding-inline-start:8em;text-align:start}.stack td.n{text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mute);font-size:12px;white-space:normal}.stack td:empty{display:none}.stack tr.tot td{border:0}}
+@media(prefers-reduced-motion:no-preference){.sheet>div{animation:up .18s ease-out}@keyframes up{from{transform:translateY(30px);opacity:.6}}}
+.withnew{display:flex;gap:8px;align-items:flex-end}.withnew>label{flex:1}.withnew>button{min-height:48px;white-space:nowrap}
+.sug{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.sug button{min-height:38px;padding:0 12px;border-radius:999px;font-size:13px;background:var(--panel);border:0}
+.hint{font-size:13px;color:var(--good);margin-top:6px;font-weight:600;min-height:1em}
+.chk{display:flex;gap:10px;align-items:center;margin-top:12px;font-size:14px;font-weight:600}.chk input{width:22px;height:22px;min-height:0;flex:none}
+.rbox{background:var(--panel);border-radius:12px;padding:4px 12px 12px;margin-top:12px}.rbox label.f>input,.rbox label.f>select,.rbox label.f>textarea{background:var(--card)}
+.rrow{display:grid;grid-template-columns:minmax(0,1fr) 7.5em;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}.rrow small{display:block;color:var(--mute);font-size:12px}
+#sheet2 .sheet{z-index:25}.lock{font-size:11px;font-weight:700;color:var(--red)}
+.seg label[hidden]{display:none}textarea{min-height:64px;resize:vertical}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+
+<header class="top"><div class="row"><span class="tab">MINES</span><span class="mineName" id="mineName">Daily book</span><span class="who" id="who"></span></div></header>
+<main class="wrap" id="main"><p class="empty">Loading your mine's book…</p></main>
+<nav class="bot" id="nav">
+<button data-v="home" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Home</button>
+<button data-v="week"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Monday</button>
+<button data-v="add" class="add"><span class="plus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg></span>Add</button>
+<button data-v="reports"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h7M9 8h3"/></svg>Reports</button>
+<button data-v="setup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.1-1.2l2-1.6-2-3.4-2.4 1a7 7 0 0 0-2-1.2L14 3h-4l-.5 2.6a7 7 0 0 0-2 1.2l-2.4-1-2 3.4 2 1.6A7 7 0 0 0 5 12c0 .4 0 .8.1 1.2l-2 1.6 2 3.4 2.4-1a7 7 0 0 0 2 1.2L10 21h4l.5-2.6a7 7 0 0 0 2-1.2l2.4 1 2-3.4-2-1.6c.1-.4.1-.8.1-1.2z"/></svg>Setup</button>
+</nav>
+<div id="sheet"></div><div id="sheet2"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+<script>
+{
+/* ================= helpers ================= */
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const parse=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const addD=(s,n)=>{const d=parse(s);d.setDate(d.getDate()+n);return iso(d)};
+const today=()=>iso(new Date());
+const monday=s=>{const d=parse(s);const w=(d.getDay()+6)%7;d.setDate(d.getDate()-w);return iso(d)};
+const DOW=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const dshort=s=>{const d=parse(s);return d.getDate()+' '+MON[d.getMonth()]};
+const dlong=s=>{const d=parse(s);return DOW[d.getDay()]+' '+d.getDate()+' '+MON[d.getMonth()]};
+const num=v=>{const n=parseFloat(v);return isFinite(n)?n:0};
+const inr=(n,dp=0)=>{n=Math.round(num(n)*10**dp)/10**dp;const neg=n<0;n=Math.abs(n);let[s,f]=n.toFixed(dp).split('.');let l=s.slice(-3),r=s.slice(0,-3);if(r)l=r.replace(/\B(?=(\d{2})+(?!\d))/g,',')+','+l;return(neg?'−':'')+l+(f?'.'+f:'')};
+const rs=n=>'₹'+inr(n);
+const r2=n=>Math.round(num(n)*100)/100;
+const uid=()=>Math.random().toString(36).slice(2,11);
+const has=v=>v!=null&&v!=='';
+function toast(t){const e=document.createElement('div');e.className='toast';e.textContent=t;document.body.append(e);setTimeout(()=>e.remove(),2400)}
+
+/* ================= state ================= */
+const S={cfg:null,pub:null,fin:null,days:{},priv:{},rates:{},rateDates:[],me:{id:null,edit:false,owner:false,write:true,name:''},view:'home',week:monday(today()),rep:{type:'summary',period:'lastweek',party:'',from:'',to:''},ver:0,last:{}};
+try{S.last=JSON.parse(localStorage.getItem('mines-last')||'{}')}catch(e){}
+const remember=(k,v)=>{S.last[k]=v;try{localStorage.setItem('mines-last',JSON.stringify(S.last))}catch(e){}};
+const MEMO=new Map();let MV=-1;
+const memo=(k,f)=>{if(MV!==S.ver){MEMO.clear();MV=S.ver}if(!MEMO.has(k))MEMO.set(k,f());return MEMO.get(k)};
+const bump=()=>{S.ver++};
+const P=id=>S.cfg?.parties.find(p=>p.id===id);
+const Mc=id=>S.cfg?.machines.find(m=>m.id===id);
+const St=id=>S.cfg?.staff.find(s=>s.id===id);
+const pname=id=>P(id)?.name||id||'—';
+const mname=id=>Mc(id)?.name||id||'—';
+const MODE={cash:'Cash book',bank:'Bank / UPI / owner',kind:'Boulders (in kind)',contra:'Adjusted with another party'};
+const SK=new Set(['paid','recv','paidkind','contra','contra2']);
+const PT={buyer:'Buyers',transporter:'Hyva & machine owners',vendor:'Shops & suppliers',blaster:'Blasting subcontractors'};
+const MATS=()=>memo('mats',()=>(S.cfg.materials||[]).map(m=>typeof m==='string'?{name:m,flow:'sell',unit:'t'}:m));
+const matOf=n=>MATS().find(m=>m.name===n)||{name:n||'Boulder',flow:'sell',unit:'t'};
+const qtyOf=x=>matOf(x.mat).unit==='trip'?num(x.n||1):num(x.t);
+const unitOf=m=>m.unit==='trip'?'trips':'t';
+const openDate=()=>S.cfg?.open?.date||'2000-01-01';
+const blastAmt=x=>has(x.amt)?num(x.amt):num(x.q)*num(x.rate);
+
+/* ---- config = public part (names) + finance part (rates, balances) ---- */
+function mergeCfg(){const p=S.pub;if(!p)return;const f=S.fin||{};const g=(o,k,d)=>o&&o[k]!=null?o[k]:d;
+ S.cfg={...p,
+  parties:p.parties.map(x=>({...x,open:g(f.parties?.[x.id],'open',x.open||0),chargeDiesel:g(f.parties?.[x.id],'cd',x.chargeDiesel||false)})),
+  machines:p.machines.map(x=>({...x,rent:g(f.machines?.[x.id],'rent',x.rent||0),drill:g(f.machines?.[x.id],'drill',x.drill||0)})),
+  staff:p.staff.map(x=>({...x,rate:g(f.staff?.[x.id],'rate',x.rate||0),open:g(f.staff?.[x.id],'open',x.open||0)})),
+  open:{...(p.open||{}),...(f.open||{})},dieselRate:f.dieselRate!=null?f.dieselRate:(p.dieselRate||0)};bump()}
+function splitCfg(c){
+ const pub={...c,parties:c.parties.map(({open,chargeDiesel,rates,...r})=>r),machines:c.machines.map(({rent,drill,last,...r})=>r),staff:c.staff.map(({rate,open,...r})=>r),open:{date:c.open?.date,note:c.open?.note||''}};delete pub.dieselRate;
+ const fin={parties:Object.fromEntries(c.parties.map(p=>[p.id,{open:num(p.open),cd:!!p.chargeDiesel}])),machines:Object.fromEntries(c.machines.map(m=>[m.id,{rent:num(m.rent),drill:num(m.drill)}])),staff:Object.fromEntries(c.staff.map(s=>[s.id,{rate:num(s.rate),open:num(s.open)}])),open:{cash:num(c.open?.cash),diesel:num(c.open?.diesel),stock:c.open?.stock||{}},dieselRate:num(c.dieselRate)};
+ return{pub,fin}}
+
+/* ================= entries ================= */
+const allEnts=()=>memo('all',()=>{const out=[];for(const[src,p]of[[S.days,false],[S.priv,true]])for(const d in src){const e=src[d]?.e||{};for(const id in e){const x=e[id];if(x&&x.k)out.push({...x,id,date:d,p})}}out.sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:(a.at||0)-(b.at||0));return out});
+const ents=(from,to)=>allEnts().filter(x=>x.date>=from&&x.date<=to);
+
+/* ================= daily rates (per party + material, carried forward) ================= */
+function lookup(kind,pid,mat,date){
+ if(!pid)return null;
+ return memo('r|'+kind+'|'+pid+'|'+mat+'|'+date,()=>{
+  for(const key of[pid+'|'+mat,pid+'|*'])for(const d of S.rateDates){if(d>date)continue;const v=S.rates[d]?.[kind]?.[key];if(has(v))return num(v)}
+  return null})}
+const rateOf=(x,kind)=>{if(kind==='s')return has(x.rate)?num(x.rate):lookup('s',x.buyer,x.mat,x.date);return has(x.trate)?num(x.trate):lookup('t',Mc(x.veh)?.owner,x.mat,x.date)};
+
+/* ================= ledgers ================= */
+function partyLines(from,to){return memo('pl|'+from+'|'+to,()=>{
+ const L={};const add=(p,date,text,amt,kind,extra)=>{if(!p)return;if(!amt&&!['sale','transport','purchase'].includes(kind))return;(L[p]??=[]).push({date,text,amt:amt||0,kind,...extra})};
+ for(const x of ents(from,to)){
+  if(x.k==='trip'){const m=matOf(x.mat),q=qtyOf(x),u=m.unit==='trip'?'trips':'t',sr=rateOf(x,'s'),v=Mc(x.veh),own=v?.owner;
+   if(x.buyer){const a=q*(sr||0);add(x.buyer,x.date,`${m.name} ${r2(q)} ${u}`,m.flow==='buy'?-a:a,m.flow==='buy'?'purchase':'sale',{mat:m.name,q,rate:sr,u})}
+   if(own&&own!==x.buyer){const tr=rateOf(x,'t');add(own,x.date,`Transport ${m.name} ${r2(q)} ${u} (${v.name})`,-q*(tr||0),'transport',{mat:m.name,q,rate:tr,u})}}
+  else if(x.k==='dout'){const v=Mc(x.m);if(v?.owner&&P(v.owner)?.chargeDiesel)add(v.owner,x.date,`Diesel ${x.l} L to ${v.name}`,num(x.l)*num(S.cfg.dieselRate),'diesel')}
+  else if(x.k==='read'){const m=Mc(x.m);if(m?.owner&&m.rent)add(m.owner,x.date,`${m.name} ${r2(x.c-x.o)} hr rent @ ${m.rent}`,-(x.c-x.o)*m.rent,'rent')}
+  else if(x.k==='drill'){const m=Mc(x.m);const ft=num(x.holes)*num(x.ft);if(m?.owner&&m.drill)add(m.owner,x.date,`${m.name} ${ft} ft @ ${m.drill}`,-ft*m.drill,'drill')}
+  else if(x.k==='din'){const a=num(x.l)*num(x.rate);if(x.party&&a){add(x.party,x.date,`Diesel ${x.l} L @ ${x.rate}`,-a,'dpurchase');if(x.cash)add(x.party,x.date,'Paid cash for diesel',a,'paid',{mode:'cash'})}
+   const v=x.to&&Mc(x.to);if(v?.owner&&P(v.owner)?.chargeDiesel)add(v.owner,x.date,`Diesel ${x.l} L filled in ${v.name}`,num(x.l)*num(S.cfg.dieselRate),'diesel')}
+  else if(x.k==='blast'&&x.dir==='in'&&x.party){add(x.party,x.date,`Invoice${x.inv?' '+x.inv:''} · ${x.item} ${x.q}`,-blastAmt(x),'binv',{inv:x.inv})}
+  else if(x.k==='in'&&x.party){add(x.party,x.date,'Cash received'+(x.note?' · '+x.note:''),-num(x.amt),'recv',{mode:'cash'})}
+  else if(x.k==='pay'&&x.party){const a=num(x.amt),md=x.mode||'cash',note=x.note?' · '+x.note:'';
+   if(x.dir==='recv')add(x.party,x.date,`Received (${MODE[md]})${note}`,-a,'recv',{mode:md});
+   else if(md==='kind')add(x.party,x.date,`Paid in ${x.mat||'boulder'}: ${r2(x.t)} t @ ${x.rate}${note}`,a,'paidkind',{mode:md,q:num(x.t),rate:num(x.rate)});
+   else if(md==='contra'){add(x.party,x.date,`Adjusted with ${pname(x.via)}${note}`,a,'contra',{mode:md});add(x.via,x.date,`${pname(x.party)} paid on our behalf${note}`,-a,'contra2',{mode:md})}
+   else add(x.party,x.date,`Paid (${MODE[md]})${x.inv?' · inv '+x.inv:''}${note}`,a,'paid',{mode:md,inv:x.inv})}
+ }
+ return L})}
+const balAll=before=>memo('bal|'+before,()=>{const b={};for(const p of S.cfg.parties)b[p.id]=num(p.open);const L=partyLines(openDate(),addD(before,-1));for(const id in L)b[id]=(b[id]||0)+L[id].reduce((s,l)=>s+l.amt,0);return b});
+const partyBal=(pid,before)=>balAll(before)[pid]||0;
+
+function cashFlow(x){
+ if(x.k==='in')return num(x.amt);
+ if(x.k==='exp')return-num(x.amt);
+ if(x.k==='pay'&&(x.mode||'cash')==='cash')return x.dir==='recv'?num(x.amt):-num(x.amt);
+ if(x.k==='spay'&&x.mode!=='bank')return-num(x.amt);
+ if(x.k==='din'&&x.cash)return-num(x.l)*num(x.rate);
+ return 0}
+const cashAt=date=>memo('cash|'+date,()=>{let b=num(S.cfg?.open?.cash);for(const x of ents(openDate(),date))b+=cashFlow(x);return b});
+const dieselStock=date=>memo('ds|'+date,()=>{let s=num(S.cfg?.open?.diesel);for(const x of ents(openDate(),date)){if(x.k==='din'&&!x.to)s+=num(x.l);if(x.k==='dout')s-=num(x.l)}return s});
+const blastStock=date=>memo('bs|'+date,()=>{const s={...(S.cfg?.open?.stock||{})};for(const x of ents(openDate(),date))if(x.k==='blast')s[x.item]=num(s[x.item])+(x.dir==='in'?1:-1)*num(x.q);return s});
+const staffWeek=(from,to)=>memo('sw|'+from+'|'+to,()=>{const out={};for(const s of S.cfg.staff)out[s.id]={days:0,earned:0,paid:0,adv:0};
+ for(const x of ents(from,to)){if(x.k==='att'){for(const sid in(x.m||{})){const o=out[sid];if(!o)continue;const v=x.m[sid];const d=v==='P'?1:v==='H'?.5:0;o.days+=d;o.earned+=d*num(St(sid)?.rate)}}
+  if(x.k==='spay'&&out[x.staff]){if(x.type==='adv')out[x.staff].adv+=num(x.amt);else out[x.staff].paid+=num(x.amt)}}return out});
+const staffBal=(sid,before)=>{const s=St(sid);let b=num(s?.open);const w=staffWeek(openDate(),addD(before,-1))[sid];if(w)b+=w.earned-w.paid-w.adv;return b};
+
+const NONCOST=new Set(['Party / Weekly Settlement']);
+function summary(from,to){return memo('sm|'+from+'|'+to,()=>{
+ const E=ents(from,to);const o={E,sales:0,tonnes:0,trips:0,mitti:0,transport:0,rent:0,drill:0,dieselBuy:0,blastBuy:0,matBuy:0,exp:0,expCost:0,staff:0,dIn:0,dOut:0,byCat:{},byDay:{},byBuyer:{},byMat:{},byMachineD:{},hrs:{},feet:0,kindT:0,unrated:new Set()};
+ for(const x of E){
+  if(x.k==='trip'){const m=matOf(x.mat),q=qtyOf(x),sr=rateOf(x,'s'),own=Mc(x.veh)?.owner;o.trips+=num(x.n||1);
+   if(m.unit==='trip')o.mitti+=q;else if(m.flow==='sell'){o.tonnes+=q;o.byDay[x.date]=(o.byDay[x.date]||0)+q;if(x.buyer)o.byBuyer[x.buyer]=(o.byBuyer[x.buyer]||0)+q}
+   (o.byMat[m.name]??={q:0,u:unitOf(m)}).q+=q;
+   if(x.buyer){const a=q*(sr||0);if(m.flow==='buy')o.matBuy+=a;else o.sales+=a;if(sr==null)o.unrated.add(x.buyer+'|'+m.name)}
+   if(own&&own!==x.buyer){const tr=rateOf(x,'t');o.transport+=q*(tr||0);if(tr==null)o.unrated.add(own+'|'+m.name+'|t')}}
+  else if(x.k==='exp'){const c=x.cat||'Miscellaneous';o.exp+=num(x.amt);o.byCat[c]=(o.byCat[c]||0)+num(x.amt);if(!NONCOST.has(c))o.expCost+=num(x.amt)}
+  else if(x.k==='spay')o.staff+=num(x.amt);
+  else if(x.k==='din'){o.dIn+=num(x.l);o.dieselBuy+=num(x.l)*num(x.rate);if(x.to){o.dOut+=num(x.l);o.byMachineD[x.to]=(o.byMachineD[x.to]||0)+num(x.l)}}
+  else if(x.k==='dout'){o.dOut+=num(x.l);o.byMachineD[x.m]=(o.byMachineD[x.m]||0)+num(x.l)}
+  else if(x.k==='read'){const h=num(x.c)-num(x.o);o.hrs[x.m]=(o.hrs[x.m]||0)+h;const m=Mc(x.m);if(m?.owner&&m.rent)o.rent+=h*m.rent}
+  else if(x.k==='drill'){const ft=num(x.holes)*num(x.ft);o.feet+=ft;const m=Mc(x.m);if(m?.owner&&m.drill)o.drill+=ft*m.drill}
+  else if(x.k==='blast'&&x.dir==='in')o.blastBuy+=blastAmt(x);
+  else if(x.k==='pay'&&x.mode==='kind'&&x.dir!=='recv'){const a=num(x.t)*num(x.rate);o.sales+=a;o.tonnes+=num(x.t);o.kindT+=num(x.t);o.byDay[x.date]=(o.byDay[x.date]||0)+num(x.t)}
+ }
+ o.cost=o.transport+o.rent+o.drill+o.dieselBuy+o.blastBuy+o.matBuy+o.expCost+o.staff;o.profit=o.sales-o.cost;return o})}
+
+function rateCheck(from,to){return memo('rc|'+from+'|'+to,()=>{const g=new Map(),dd=new Map();
+ for(const x of ents(from,to)){if(x.k!=='trip')continue;const m=matOf(x.mat),q=qtyOf(x),own=Mc(x.veh)?.owner,u=unitOf(m);
+  const push=(kind,party,rate)=>{const k=kind+'|'+party+'|'+m.name+'|'+rate;const e=g.get(k)||{kind,party,mat:m.name,rate,q:0,u,days:new Set()};e.q+=q;e.days.add(x.date);g.set(k,e);const k2=x.date+'|'+k;const d=dd.get(k2)||{date:x.date,kind,party,mat:m.name,rate,q:0,u};d.q+=q;dd.set(k2,d)};
+  if(x.buyer)push('s',x.buyer,rateOf(x,'s'));if(own&&own!==x.buyer)push('t',own,rateOf(x,'t'))}
+ const rows=[...g.values()].sort((a,b)=>pname(a.party).localeCompare(pname(b.party))||(a.mat+a.kind).localeCompare(b.mat+b.kind)||(num(b.rate)-num(a.rate)));
+ const cnt={};for(const r of rows){const k=r.kind+r.party+r.mat;cnt[k]=(cnt[k]||0)+1}for(const r of rows)r.changed=cnt[r.kind+r.party+r.mat]>1;
+ return{rows,daily:[...dd.values()].sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:0)}})}
+const unratedNames=o=>[...o.unrated].map(k=>{const[p,m,t]=k.split('|');return pname(p)+' · '+m+(t?' (transport)':'')});
+
+/* ---- blasting subcontract invoices ---- */
+function invoices(to){return memo('inv|'+to,()=>{const E=ents(openDate(),to);const inv={};
+ for(const x of E)if(x.k==='blast'&&x.dir==='in'){const k=(x.party||'')+'|'+(x.inv||'~'+x.date);const e=inv[k]??={party:x.party,no:x.inv||'(no number)',date:x.date,amt:0,items:{},paid:0};e.amt+=blastAmt(x);e.items[x.item]=(e.items[x.item]||0)+num(x.q);if(x.date<e.date)e.date=x.date}
+ const pool={};for(const x of E)if(x.k==='pay'&&x.dir!=='recv'&&x.party){const a=num(x.amt);const k=x.party+'|'+x.inv;if(x.inv&&inv[k])inv[k].paid+=a;else pool[x.party]=(pool[x.party]||0)+a}
+ const list=Object.values(inv).sort((a,b)=>a.date<b.date?-1:1);
+ for(const e of list){let t=pool[e.party]||0;if(t>0&&e.paid<e.amt){const u=Math.min(t,e.amt-e.paid);e.paid+=u;pool[e.party]=t-u}e.bal=e.amt-e.paid;e.status=e.bal<=.5?'Paid':e.paid>0?'Part paid':'Unpaid'}
+ return{list,advance:pool}})}
+
+/* ================= category auto-select ================= */
+const DEFKW={'Staff Nasta & Fooding':'nasta,food,fooding,hotel,fish,chicken,chiken,meat,rice,tea,lunch,dinner,khana,egg','Driver Road Exp + Fooding':'hyva,road,khorakhi,khalasi,driver','Petrol (Bikes)':'petrol,bike,ms,fuel','Weighbridge (Kanta)':'kanta,weighbridge,weigh','Machine Repair & Spares':'repair,mistry,mistri,spare,tyre,puncture,punture,bolt,filter,battery,welding,service,bucket,pipe,belt','Labour Wages':'labour,labor,mazdoor,helper,boulder man,drill man','Baxis / Incentive':'baxis,bakshis,bonus,tip,incentive','Dadagiri / Donation':'dadagiri,donation,chanda,puja,police,thana','Road & Village Monthly':'monthly,village,chapuriya,pradhan','Lubricant & Oil':'lubricant,mobil,oil,grease','Medical':'medicine,doctor,hospital,medical','Miscellaneous':'other,extra,retail,misc'};
+const kwOf=c=>c.kw!=null?c.kw:(DEFKW[c.name]||'');
+const selCats=()=>memo('selcats',()=>{const out=(S.cfg.cats||[]).filter(c=>c.freq!=='old');const seen=new Set((S.cfg.cats||[]).map(c=>c.name));for(const x of allEnts())if(x.k==='exp'&&x.cat&&!seen.has(x.cat)){seen.add(x.cat);out.push({name:x.cat,freq:'misc',custom:true})}return out});
+const learn=()=>memo('learn',()=>{const words={},items={};const cut=addD(today(),-200);
+ for(const x of allEnts()){if(x.k!=='exp'||!x.cat||x.date<cut)continue;const it=String(x.item||'').trim().toLowerCase();
+  for(const w of it.match(/[a-z]{3,}/g)||[]){(words[w]??={})[x.cat]=(words[w][x.cat]||0)+1}
+  if(it){const e=items[it]??={cat:{},amt:{},n:0};e.cat[x.cat]=(e.cat[x.cat]||0)+1;e.amt[x.amt]=(e.amt[x.amt]||0)+1;e.n++}}
+ for(const k in items){const e=items[k];e.c=Object.entries(e.cat).sort((a,b)=>b[1]-a[1])[0][0];e.a=+Object.entries(e.amt).sort((a,b)=>b[1]-a[1])[0][0]}
+ return{words,items}});
+function suggest(text){
+ const toks=(String(text).toLowerCase().match(/[a-z0-9]+/g)||[]).filter(t=>t.length>=2);if(!toks.length)return[];
+ const L=learn(),ex=L.items[String(text).trim().toLowerCase()],out=[];
+ for(const c of selCats()){let s=0;const nw=c.name.toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);const kws=kwOf(c).toLowerCase().split(/[,\n]+/).map(z=>z.trim()).filter(Boolean);
+  for(const t of toks){if(nw.some(w=>w===t||(t.length>=3&&w.startsWith(t))))s+=5;if(kws.some(k=>k===t||(t.length>=3&&k.startsWith(t))))s+=4;if(t.length>=3){const w=L.words[t]?.[c.name];if(w)s+=Math.min(3,1+Math.log2(w))}}
+  if(ex&&ex.c===c.name)s+=6;if(s>0)out.push({name:c.name,score:s})}
+ return out.sort((a,b)=>b.score-a.score)}
+
+/* ================= db ================= */
+let db=null,user=null,downloads=null;
+async function putDoc(coll,date,id,entry){const ref=db.doc(coll+'/'+date);
+ try{await ref.update({e:{[id]:entry}})}catch(err){if(err?.code!=='invalid_argument')throw err;
+  for(let i=0;i<6;i++){const l=await ref.acquire({holder:S.me.id||uid(),ttlMs:5000});if(l.acquired){const s=await ref.get();if(s.exists)await ref.update({e:{[id]:entry}});else await ref.set({date,e:{[id]:entry}});return}await new Promise(r=>setTimeout(r,800))}throw err}}
+async function put(date,id,entry,priv){entry={...entry,by:S.me.id||'',at:entry.at||Date.now()};const st=priv?S.priv:S.days;
+ st[date]={...(st[date]||{date}),date,e:{...(st[date]?.e||{}),[id]:entry}};bump();render();if(db)await putDoc(priv?'private':'days',date,id,entry)}
+async function del(date,id,priv){const st=priv?S.priv:S.days;if(st[date]?.e){const e={...st[date].e};e[id]=null;st[date]={...st[date],e}}bump();render();if(db)await db.doc((priv?'private/':'days/')+date).update({e:{[id]:null}})}
+async function saveCfg(patch){S.cfg={...S.cfg,...patch};const{pub,fin}=splitCfg(S.cfg);S.pub=pub;S.fin=fin;bump();render();if(db){await db.doc('config/main').set(pub);if(S.me.edit)await db.doc('finance/main').set(fin)}}
+async function saveRates(date,patch){const cur=S.rates[date]||{date,s:{},t:{}};const nd={date,s:{...cur.s,...(patch.s||{})},t:{...cur.t,...(patch.t||{})}};S.rates[date]=nd;S.rateDates=Object.keys(S.rates).sort().reverse();bump();render();if(db)await db.doc('rates/'+date).set(nd)}
+function safe(p,ok){return Promise.resolve(p).then(()=>{if(ok)toast(ok)}).catch(e=>{console.error(e);toast(e?.code==='quota_exceeded'?'Storage full — ask the owner to close old books':'Could not save — check network and try again')})}
+
+let subFrom=null,unD=null,unP=null;
+function subDays(){const from=openDate();if(subFrom===from)return;subFrom=from;unD?.();unP?.();
+ unD=db.collection('days').where('date','>=',from).onSnapshot(snap=>{const d={};for(const doc of snap.docs){const v=doc.data();if(v)d[doc.id]=v}S.days=d;bump();render()},e=>{console.error(e);S.err='Could not load entries.';render()});
+ if(S.me.owner)unP=db.collection('private').where('date','>=',from).onSnapshot(snap=>{const d={};for(const doc of snap.docs){const v=doc.data();if(v)d[doc.id]=v}S.priv=d;bump();render()},e=>console.error(e))}
+async function boot(){
+ const c=window.claude;if(!c?.use){S.offline=true;render();return}
+ [db,user,downloads]=await Promise.all([c.use('db'),c.use('user'),c.use('downloads')]);
+ if(user){const me=await user.me();S.me={id:me.id,edit:me.canEdit,owner:me.isOwner,name:me.name,write:(await user.can('data.write'))!==false};$('#who').textContent=me.name?me.name.split(' ')[0]+(me.isOwner?' · Owner':me.canEdit?' · Manager':' · Staff'):''}
+ if(!db){S.offline=true;render();return}
+ const t=setTimeout(()=>{if(!S.cfg){S.err='The mine\'s data can\'t be reached yet. Check your network.';render()}},10000);
+ let first=true;
+ db.doc('config/main').onSnapshot(s=>{clearTimeout(t);if(s.exists){S.pub=s.data();S.err=null;mergeCfg();if(first){first=false;subDays()}else subDays()}else if(!s.metadata.fromCache){S.noCfg=true}render()},e=>{clearTimeout(t);S.err='Could not load the mine setup.';render()});
+ if(S.me.edit){
+  db.doc('finance/main').onSnapshot(s=>{S.fin=s.exists?s.data():null;mergeCfg();render()},e=>console.error(e));
+  db.collection('rates').onSnapshot(snap=>{const r={};for(const d of snap.docs){const v=d.data();if(v)r[d.id]=v}S.rates=r;S.rateDates=Object.keys(r).sort().reverse();bump();render()},e=>console.error(e))}
+}
+
+/* ================= display ================= */
+const KIND={exp:'Expense',trip:'Trip',dout:'Diesel issue',din:'Diesel received',read:'Machine reading',drill:'Drill work',blast:'Blasting',att:'Attendance',in:'Cash in',pay:'Party payment',spay:'Staff payment'};
+const ABBR={exp:'EXP',trip:'TRP',dout:'DSL',din:'D+',read:'HR',drill:'DRL',blast:'BLS',att:'ATT',in:'IN',pay:'PAY',spay:'STF'};
+function line(x){
+ switch(x.k){
+  case'exp':return[x.item||x.cat,x.cat,'−'+rs(x.amt)];
+  case'trip':{const m=matOf(x.mat),q=qtyOf(x);let sub=m.name+(num(x.n)>1?' · '+x.n+' trips':'');if(S.me.edit){const r=rateOf(x,'s');sub+=r!=null?' @ ₹'+r:(x.buyer?' · no rate':'')}return[`${mname(x.veh)} → ${x.buyer?pname(x.buyer):(m.flow==='remove'?'dumped':'—')}`,sub,r2(q)+' '+(m.unit==='trip'?'trips':'t')]}
+  case'dout':return[mname(x.m),'Diesel issued',x.l+' L'];
+  case'din':return[`From ${x.party?pname(x.party):x.from||'—'}`,(x.to?'Filled into '+mname(x.to):'Into tank')+(x.rate&&S.me.edit?' @ '+x.rate:''),'+'+x.l+' L'];
+  case'read':return[mname(x.m),`${x.o} → ${x.c}`,r2(x.c-x.o)+' hr'];
+  case'drill':return[mname(x.m),`${x.holes} holes × ${x.ft} ft`,r2(num(x.holes)*num(x.ft))+' ft'];
+  case'blast':return x.dir==='in'?[`${x.item} invoice${x.inv?' '+x.inv:''}`,pname(x.party)+(x.rate?' @ '+x.rate:''),'+'+x.q]:[x.item+' used',x.party?'For '+pname(x.party):'Blasting','−'+x.q];
+  case'att':{const v=Object.values(x.m||{});return['Attendance',`${v.filter(a=>a==='P').length} present · ${v.filter(a=>a==='H').length} half · ${v.filter(a=>a==='A').length} absent`,'']}
+  case'in':return['Cash in from '+(x.party?pname(x.party):x.from||'—'),x.note||'Cash book','+'+rs(x.amt)];
+  case'pay':{let sub=MODE[x.mode||'cash'];if(x.mode==='kind')sub=`${x.mat||'Boulder'} ${r2(x.t)} t @ ${x.rate}`;if(x.mode==='contra')sub='Set off with '+pname(x.via);if(x.inv)sub+=' · inv '+x.inv;if(x.note)sub+=' · '+x.note;return[(x.dir==='recv'?'Received from ':'Paid to ')+pname(x.party),sub,(x.dir==='recv'?'+':'−')+rs(x.amt)]}
+  case'spay':return[(x.type==='adv'?'Advance to ':'Salary to ')+(St(x.staff)?.name||'—'),x.mode==='bank'?'Bank':'Cash','−'+rs(x.amt)];
+ }return[KIND[x.k]||x.k,'','']}
+function feed(list,editable=true){if(!list.length)return'<p class="empty">Nothing entered yet.</p>';return'<ul class="feed">'+list.map(x=>{const[a,b,c]=line(x);return`<li ${editable?`data-id="${esc(x.id)}" data-d="${esc(x.date)}" data-p="${x.p?1:0}"`:''}><span class="ic">${ABBR[x.k]||''}</span><span class="m">${esc(a)}<small>${esc(b)}${x.p?' <span class="lock">OWNER ONLY</span>':''}</small></span><span class="a">${esc(c)}</span></li>`}).join('')+'</ul>'}
+function bars(rows,cls=''){const mx=Math.max(1,...rows.map(r=>r[1]));return'<div class="bars">'+rows.map(([k,v,t])=>`<div class="bar ${cls}"><span class="k">${esc(k)}</span><span class="t"><i style="width:${(Math.max(0,v)/mx*100).toFixed(1)}%"></i></span><span class="n">${esc(t??inr(v))}</span></div>`).join('')+'</div>'}
+function weekbar(){const w=S.week,e=addD(w,6);const lbl=w===monday(today())?'This week':w===addD(monday(today()),-7)?'Last week':'Week of '+dshort(w);
+ return`<div class="weekbar"><button id="wPrev" aria-label="Previous week">‹</button><span class="lbl">${lbl}<br><small class="mute">${dshort(w)} – ${dshort(e)}</small></span><button id="wNext" aria-label="Next week" ${w>=monday(today())?'disabled':''}>›</button></div>`}
+
+function vHome(){
+ const t=today();
+ if(!S.me.edit){const o=summary(t,t);return`<h1>Today</h1><p class="mute">${esc(dlong(t))} — add entries with the red button below.</p><div class="hero"><div class="kpis"><div class="kpi"><div class="l">Sold today</div><div class="fig">${inr(o.tonnes,1)} t</div><div class="s">${inr(o.trips)} trips${o.mitti?' · '+inr(o.mitti)+' mitti':''}</div></div><div class="kpi"><div class="l">Diesel issued</div><div class="fig">${inr(o.dOut)} L</div></div></div></div><h2>Today's entries</h2>${feed(ents(t,t).reverse())}`}
+ const w=S.week,e=addD(w,6),o=summary(w,e),end=e<t?e:t;
+ const days=[...Array(7)].map((_,i)=>addD(w,i));
+ const cats=Object.entries(o.byCat).sort((a,b)=>b[1]-a[1]);
+ const bal=balAll(addD(t,1));const dues=Object.entries(bal).filter(([,b])=>Math.abs(b)>=1).sort((a,b)=>Math.abs(b[1])-Math.abs(a[1])).slice(0,8);
+ const un=unratedNames(o);
+ return`${weekbar()}
+ <div class="hero"><div class="kpis">
+  <div class="kpi"><div class="l">Boulder sold</div><div class="fig">${inr(o.tonnes,1)} t</div><div class="s">${inr(o.trips)} trips${o.mitti?' · '+inr(o.mitti)+' mitti trips':''}</div></div>
+  <div class="kpi"><div class="l">Sales value</div><div class="fig">${rs(o.sales)}</div><div class="s">${un.length?'some rates missing':'at the daily rates'}</div></div>
+  <div class="kpi"><div class="l">Total cost</div><div class="fig">${rs(o.cost)}</div><div class="s">cash expenses ${rs(o.expCost)}</div></div>
+  <div class="kpi ${o.profit>=0?'pos':'neg'}"><div class="l">Profit (est.)</div><div class="fig">${rs(o.profit)}</div><div class="s">sales − all costs</div></div>
+ </div>
+ <div class="strip"><div><div class="l">Cash in hand</div><div class="v">${rs(cashAt(end))}</div></div><div><div class="l">Diesel used</div><div class="v">${inr(o.dOut)} L</div></div><div><div class="l">Diesel stock</div><div class="v">${inr(dieselStock(end))} L</div></div></div></div>
+ ${un.length?`<div class="note"><b>No rate for</b> ${esc(un.slice(0,4).join(', '))}${un.length>4?' and '+(un.length-4)+' more':''}. Those trips count as ₹0 until you set the rate. <button class="link" data-rates="${esc(t)}">Set today's rates</button></div>`:`<div style="margin-top:10px"><button class="link" data-rates="${esc(t)}">Set today's rates</button></div>`}
+ <div class="cols"><div><h2>Tonnes by day</h2>${bars(days.map(d=>[dlong(d),o.byDay[d]||0,inr(o.byDay[d]||0,1)+' t']))}</div>
+ <div><h2>Where the money went</h2>${cats.length?bars(cats.map(([k,v])=>[k,v,rs(v)]),'r'):'<p class="empty">No expenses this week.</p>'}</div></div>
+ <div class="cols"><div><h2>Diesel by machine</h2>${Object.keys(o.byMachineD).length?bars(Object.entries(o.byMachineD).sort((a,b)=>b[1]-a[1]).map(([m,l])=>[mname(m),l,inr(l)+' L'+(o.hrs[m]?' · '+(l/o.hrs[m]).toFixed(1)+'/hr':'')])):'<p class="empty">No diesel issued.</p>'}</div>
+ <div><h2>Balances now</h2>${dues.length?'<div class="list">'+dues.map(([id,b])=>`<div class="it"><span>${esc(pname(id))}<small>${b>0?'owes you':'you owe'}</small></span><b class="${b>0?'cr':'due'}">${rs(Math.abs(b))}</b></div>`).join('')+'</div>':'<p class="empty">All parties settled.</p>'}</div></div>
+ <h2>Today · ${esc(dlong(t))}</h2>${feed(ents(t,t).reverse())}`}
+
+/* ---------- Monday settlement ---------- */
+function weekData(w){
+ const e=addD(w,6);const L=partyLines(w,e);const bal=balAll(w);const ids=new Set(Object.keys(L));for(const id in bal)if(Math.abs(bal[id])>=1)ids.add(id);
+ const rows=[...ids].filter(P).map(id=>{const open=bal[id]||0;const lines=L[id]||[];const work=lines.filter(l=>!SK.has(l.kind)).reduce((s,l)=>s+l.amt,0);const pays=lines.filter(l=>SK.has(l.kind)).reduce((s,l)=>s+l.amt,0);return{id,p:P(id),open,work,pays,close:open+work+pays,lines}}).sort((a,b)=>Math.abs(b.close)-Math.abs(a.close));
+ const sw=staffWeek(w,e);const staff=S.cfg.staff.map(s=>{const x=sw[s.id];const open=staffBal(s.id,w);return{s,...x,open,bal:open+x.earned-x.paid-x.adv}}).filter(x=>x.days||x.paid||x.adv||Math.abs(x.open)>=1);
+ return{rows,staff,sum:summary(w,e),e}}
+const LBL={sale:'Sold',purchase:'Bought',transport:'Transport'};
+function cardLines(r){const grp=new Map(),other=[];
+ for(const l of r.lines){if(['sale','purchase','transport'].includes(l.kind)){const k=l.kind+'|'+l.mat+'|'+l.rate;const g=grp.get(k)||{kind:l.kind,mat:l.mat,rate:l.rate,u:l.u,q:0,amt:0};g.q+=l.q;g.amt+=l.amt;grp.set(k,g)}else other.push(l)}
+ return{grp:[...grp.values()],other}}
+function vWeek(){
+ const w=S.week,{rows,staff,sum,e}=weekData(w);const rc=rateCheck(w,e);
+ const card=r=>{const{grp,other}=cardLines(r);const miss=grp.some(g=>g.rate==null);
+  return`<div class="pcard"><div class="hd"><b>${esc(r.p.name)}</b><span class="${r.close>0?'cr':r.close<0?'due':''}">${r.close>0?'owes you ':r.close<0?'you pay ':''}${rs(Math.abs(r.close))}</span></div>
+  <div class="sub">${esc(PT[r.p.type]||r.p.type)}</div><div class="lines">
+  <div><span>Old balance</span><span>${r.open>0?'owes ':r.open<0?'due ':''}${rs(Math.abs(r.open))}</span></div>
+  ${grp.map(g=>`<div><span>${LBL[g.kind]} ${esc(g.mat)} ${inr(g.q,2)} ${g.u} @ ${g.rate!=null?'₹'+g.rate:'<b class="due">no rate</b>'}</span><span>${rs(Math.abs(g.amt))}</span></div>`).join('')}
+  ${other.filter(l=>!SK.has(l.kind)).map(l=>`<div><span>${esc(dshort(l.date))} · ${esc(l.text)}</span><span>${rs(Math.abs(l.amt))}</span></div>`).join('')}
+  ${other.filter(l=>SK.has(l.kind)).map(l=>`<div><span>${esc(dshort(l.date))} · ${esc(l.text)}</span><span>${rs(Math.abs(l.amt))}</span></div>`).join('')}
+  </div><div class="act">${miss&&S.me.edit?`<button class="sec" data-rates="${esc(w)}">Set rates</button>`:''}${Math.abs(r.close)>=1?`<button class="pri" data-settle="${esc(r.id)}" data-amt="${Math.round(r.close)}">${r.close>0?'Record receipt':'Record payment'}</button>`:''}</div></div>`};
+ return`<h1>Monday settlement</h1><p class="mute">What each party and staff member is owed for the week, to pay on Monday ${esc(dshort(addD(w,7)))}.</p>${weekbar()}
+ <div class="hero"><div class="kpis"><div class="kpi"><div class="l">Sales</div><div class="fig">${rs(sum.sales)}</div><div class="s">${inr(sum.tonnes,1)} t</div></div>
+ <div class="kpi"><div class="l">To pay parties</div><div class="fig">${rs(rows.filter(r=>r.close<0).reduce((s,r)=>s-r.close,0))}</div></div>
+ <div class="kpi"><div class="l">To collect</div><div class="fig">${rs(rows.filter(r=>r.close>0).reduce((s,r)=>s+r.close,0))}</div></div>
+ <div class="kpi"><div class="l">Staff wages due</div><div class="fig">${rs(staff.reduce((s,x)=>s+Math.max(0,x.bal),0))}</div></div></div></div>
+ <div class="grid2" style="margin-top:12px"><button class="sec" id="pdfWeek">Download PDF</button><button class="sec" data-rates="${esc(w)}">Daily rates</button></div>
+ <h2>Parties</h2>${rows.length?rows.map(card).join(''):'<p class="empty">No party activity this week.</p>'}
+ <h2>Rate check · tonnage × rate</h2><p class="mute" style="font-size:14px;margin:0">Every rate used this week. A party with two or more rates changed price during the week.</p>${rateTable(rc.rows)}
+ <h2>Staff wages</h2>${staff.length?`<div class="tblw"><table class="stack"><thead><tr><th>Name</th><th class="n">Days</th><th class="n">Rate</th><th class="n">Earned</th><th class="n">Adv/paid</th><th class="n">Balance</th><th></th></tr></thead><tbody>${staff.map(x=>`<tr><td>${esc(x.s.name)}<br><small class="mute">${esc(x.s.role)}</small></td><td class="n">${x.days}</td><td class="n">${rs(x.s.rate)}</td><td class="n">${rs(x.earned)}</td><td class="n">${rs(x.paid+x.adv)}</td><td class="n ${x.bal>0?'due':''}">${rs(x.bal)}</td><td>${x.bal>=1?`<button class="link" data-spay="${esc(x.s.id)}" data-amt="${Math.round(x.bal)}">Pay</button>`:''}</td></tr>`).join('')}</tbody></table></div>`:'<p class="empty">Mark attendance daily and wages appear here.</p>'}
+ <h2>Week profit</h2>${plTable(sum)}`}
+function rateTable(rows){if(!rows.length)return'<p class="empty">No trips this week.</p>';return`<div class="tblw"><table class="stack"><thead><tr><th>Party</th><th>Material</th><th class="n">Rate</th><th class="n">Quantity</th><th class="n">Amount</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${esc(pname(r.party))}${r.kind==='t'?' <small class="mute">(transport)</small>':''}</td><td>${esc(r.mat)}${r.changed?' <span class="pill">rate changed</span>':''}</td><td class="n ${r.rate==null?'due':''}">${r.rate==null?'NO RATE':rs(r.rate)}</td><td class="n">${inr(r.q,2)} ${r.u}</td><td class="n">${rs(r.q*(r.rate||0))}</td></tr>`).join('')}</tbody></table></div>`}
+function plRows(o){return[['Boulder & material sales',o.sales],['Transport (hyva owners)',-o.transport],['Rented machine hours',-o.rent],['Drill work (rented)',-o.drill],['Diesel bought (with rate)',-o.dieselBuy],['Blasting invoices',-o.blastBuy],['Material bought',-o.matBuy],['Cash expenses',-o.expCost],['Staff paid',-o.staff]].filter((r,i)=>i===0||r[1])}
+function plTable(o){return`<div class="tblw"><table><tbody>${plRows(o).map(([k,v])=>`<tr><td>${esc(k)}</td><td class="n">${rs(v)}</td></tr>`).join('')}<tr class="tot"><td>Profit (estimated)</td><td class="n ${o.profit<0?'due':'cr'}">${rs(o.profit)}</td></tr></tbody></table></div>`}
+
+/* ---------- Add ---------- */
+const ICON={exp:'<path d="M4 7h16v12H4z"/><path d="M4 11h16M8 15h3"/>',trip:'<path d="M2 16V8h11v8M13 11h5l3 3v2h-8"/><circle cx="6" cy="17" r="2"/><circle cx="17" cy="17" r="2"/>',dout:'<path d="M6 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16M4 21h14M16 9h2a2 2 0 0 1 2 2v5a1 1 0 0 0 2 0V8l-3-3"/>',din:'<path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z"/>',read:'<circle cx="12" cy="13" r="8"/><path d="M12 13l4-3M12 5V3"/>',drill:'<path d="M12 2v14M8 6h8M10 16l2 6 2-6"/>',blast:'<path d="M12 2l2 6 6-2-4 5 5 4-6 1 1 6-4-4-4 4 1-6-6-1 5-4-4-5 6 2z"/>',att:'<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3 3-5 6-5s6 2 6 5M16 11l2 2 4-4"/>',in:'<path d="M12 19V5M5 12l7-7 7 7"/>',pay:'<path d="M3 7h18v10H3z"/><circle cx="12" cy="12" r="2.5"/>',spay:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>',rates:'<path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/>'};
+const TILES=[['exp','Expense','Fooding, petrol, kanta, repair',0],['trip','Trip','Boulder, mitti, any material',0],['dout','Diesel issue','Litres to each machine',0],['read','Machine reading','Poclain hours',0],['att','Attendance','Present / half / absent',0],['din','Diesel received','Into tank or a vehicle',0],['drill','Drill work','Holes and feet',0],['blast','Blasting','Used today · invoices',0],['rates','Daily rates','Per party & material',1],['pay','Party payment','Cash, bank, boulders, set-off',1],['in','Cash in','Top-up to cash book',1],['spay','Staff payment','Salary or advance',1]];
+function vAdd(){const ed=S.me.edit;return`<h1>Add an entry</h1><p class="mute">Pick what happened. Today's date fills in by itself.</p><div class="tiles">${TILES.filter(t=>!t[3]||ed).map(([k,t,s])=>`<button data-form="${k}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">${ICON[k]}</svg><span><b>${t}</b><br><small>${s}</small></span></button>`).join('')}</div>
+ <h2>Recent entries</h2>${feed(ents(addD(today(),-2),today()).reverse().slice(0,30))}`}
+
+/* ---------- form helpers ---------- */
+const opt=(list,sel)=>list.map(([v,t])=>`<option value="${esc(v)}" ${String(v)===String(sel??'')?'selected':''}>${esc(t)}</option>`).join('');
+const fSel=(id,label,list,sel,blank)=>`<label class="f">${label}<select id="${id}">${blank?`<option value="">${esc(blank)}</option>`:''}${opt(list,sel)}</select></label>`;
+const fNum=(id,label,v,ph='')=>`<label class="f">${label}<input id="${id}" type="number" inputmode="decimal" step="any" value="${esc(v??'')}" placeholder="${esc(ph)}"></label>`;
+const fTxt=(id,label,v,ph='',dl='')=>`<label class="f">${label}<input id="${id}" value="${esc(v??'')}" placeholder="${esc(ph)}" ${dl?`list="${dl}"`:''} autocomplete="off"></label>`;
+const fSeg=(name,label,list,sel)=>`<div class="f" style="margin-top:12px"><span style="font-size:14px;font-weight:600;color:var(--mute)">${label}</span><div class="seg">${list.map(([v,t])=>`<label><input type="radio" name="${name}" value="${esc(v)}" ${String(v)===String(sel)?'checked':''}><span>${esc(t)}</span></label>`).join('')}</div></div>`;
+const fDate=v=>`<label class="f">Date<input id="fDate" type="date" value="${esc(v)}" max="${today()}"></label>`;
+const partySel=(id,label,sel,blank,types)=>`<label class="f">${label}<select id="${id}">${blank?`<option value="">${esc(blank)}</option>`:''}${Object.entries(PT).filter(([t])=>!types||types.includes(t)).map(([t,n])=>{const l=S.cfg.parties.filter(p=>p.type===t);return l.length?`<optgroup label="${n}">${l.map(p=>`<option value="${esc(p.id)}" ${p.id===sel?'selected':''}>${esc(p.name)}</option>`).join('')}</optgroup>`:''}).join('')}</select></label>`;
+const withNew=(html,kind)=>S.me.edit?`<div class="withnew">${html}<button type="button" class="sec" data-newm="${kind}">＋ New</button></div>`:html;
+const segv=n=>document.querySelector(`input[name="${n}"]:checked`)?.value;
+const val=id=>document.getElementById(id)?.value?.trim()??'';
+const chk=id=>!!document.getElementById(id)?.checked;
+const vehOpts=()=>S.cfg.machines.filter(m=>m.type==='Hyva').map(m=>[m.id,m.name+(m.owner?' · '+pname(m.owner):' · own')]);
+function lastRead(mid,before){let best=null;for(const x of allEnts()){if(x.date>before)continue;if(x.k==='read'&&x.m===mid&&(!best||x.date>best.d||(x.date===best.d&&num(x.c)>best.c)))best={d:x.date,c:num(x.c)}}return best?best.c:num(Mc(mid)?.last)||''}
+function invOptions(pid){const l=invoices(today()).list.filter(i=>i.party===pid);return[['','On account (no specific invoice)'],...l.map(i=>[i.no,`${i.no} · ${dshort(i.date)} · ${rs(i.amt)}${i.bal>.5?' · due '+rs(i.bal):' · paid'}`])]}
+
+let F=null;
+function openForm(k,x,date,id,p){F={k,x:x||{},date:date||x?.date||today(),id,p:!!p,catManual:!!id,rcTouched:false,draft:null};drawForm()}
+function closeForm(){F=null;$('#sheet').innerHTML='';$('#sheet2').innerHTML=''}
+function capture(){const f=$('#theForm');if(!f)return{};const d={};f.querySelectorAll('input,select,textarea').forEach(e=>{if(e.type==='radio'){if(e.checked)d['r:'+e.name]=e.value}else if(e.type==='checkbox')d['c:'+e.id]=e.checked;else if(e.id)d[e.id]=e.value});return d}
+function restore(d){for(const k in d){if(k.startsWith('r:')){const r=document.querySelector(`input[name="${k.slice(2)}"][value="${CSS.escape(d[k])}"]`);if(r)r.checked=true}else if(k.startsWith('c:')){const e=document.getElementById(k.slice(2));if(e)e.checked=d[k]}else{const e=document.getElementById(k);if(e)e.value=d[k]}}}
+
+function drawForm(){
+ const{k,x,date,id}=F;const L=S.last;const ed=S.me.edit;let body='';
+ if(k==='exp'){const cats=selCats().map(c=>c.name);if(x.cat&&!cats.includes(x.cat))cats.push(x.cat);const lr=learn();
+  const items=Object.entries(lr.items).sort((a,b)=>b[1].n-a[1].n).slice(0,150).map(([k])=>k);const q=S.cfg.quick||[];
+  body=`${!id&&q.length?`<div style="margin-top:10px;font-size:14px;font-weight:600;color:var(--mute)">Daily regulars — tap to fill</div><div class="chips">${q.map((r,i)=>`<button type="button" class="chip" data-q="${i}"><b>${esc(r.item)}</b>${rs(r.amt)}</button>`).join('')}</div>`:''}
+  ${fDate(date)}${fTxt('fItem','What for',x.item,'start typing — category picks itself','qItems')}<datalist id="qItems">${items.map(i=>`<option value="${esc(i)}">`).join('')}</datalist>
+  <div class="hint" id="catHint"></div><div class="sug" id="catSug"></div>
+  <label class="f">Category<select id="fCat">${opt(cats.map(c=>[c,c+(selCats().find(z=>z.name===c)?.freq?' · '+({daily:'daily',weekly:'weekly',monthly:'monthly',occasional:'sometimes',misc:'misc'}[selCats().find(z=>z.name===c).freq]||''):'')]),x.cat||L.cat||cats[0])}<option value="__new">＋ New category…</option></select></label>
+  <div id="newCat" hidden class="rbox"><label class="f">New category name<input id="fNewCat" placeholder="e.g. Generator rent"></label>${fSel('fNewFreq','How often',[['daily','Every day'],['weekly','Every week'],['monthly','Every month'],['occasional','Now and then'],['misc','Random']],'misc')}</div>
+  ${fNum('fAmt','Amount (₹)',x.amt)}`}
+ else if(k==='trip'){const mats=MATS();const mt=matOf(x.mat||L.mat||mats[0]?.name);
+  body=`${fDate(date)}${withNew(fSel('fVeh','Vehicle',vehOpts(),x.veh||L.veh,'Choose vehicle'),'machine')}
+  <div class="f" style="margin-top:12px"><span style="font-size:14px;font-weight:600;color:var(--mute)">Material</span><div class="seg">${mats.map(m=>`<label><input type="radio" name="fMat" value="${esc(m.name)}" ${m.name===mt.name?'checked':''}><span>${esc(m.name)}</span></label>`).join('')}${ed?`<button type="button" class="sec" data-newm="material" style="min-height:42px;border-radius:999px;padding:0 14px">＋ New</button>`:''}</div></div>
+  ${partySel('fBuyer','<span id="lblBuyer">Buyer</span>',x.buyer||L.buyer,'Choose party')}
+  <div class="grid2"><div id="boxT">${fNum('fT','Weight (tonnes)',x.t,'from kanta slip')}</div>${fNum('fN','<span id="lblN">Trips</span>',x.n??1)}</div>
+  ${ed?`<div class="rbox"><p id="rnote" class="mute" style="margin:10px 0 0;font-size:14px"></p><div class="grid2">${fNum('fRate','<span id="lblRate">Rate ₹ per tonne</span>',x.rate)}<div id="boxTr">${fNum('fTrate','Transport ₹ per tonne',x.trate)}</div></div><label class="chk"><input type="checkbox" id="fSaveRate"> Use as the rate for this party &amp; material from this date</label></div>`:''}`}
+ else if(k==='dout'&&!id){body=`${fDate(date)}<p class="mute" style="font-size:14px">Type litres next to each machine or vehicle that took diesel. Leave the rest empty.</p>${S.cfg.machines.map(m=>`<div class="mrow"><span class="nm">${esc(m.name)}<small>${m.owner?'Rented · '+esc(pname(m.owner)):'Own'}</small></span><input type="number" inputmode="decimal" data-m="${esc(m.id)}" placeholder="litres"></div>`).join('')}${ed?`<button type="button" class="sec" data-newm="machine" style="margin-top:12px;width:100%">＋ New vehicle or machine</button>`:''}`}
+ else if(k==='dout'){body=`${fDate(date)}${fSel('fM','Machine / vehicle',S.cfg.machines.map(m=>[m.id,m.name]),x.m)}${fNum('fL','Litres',x.l)}`}
+ else if(k==='read'&&!id){const ms=S.cfg.machines.filter(m=>m.meter==='hr');body=`${fDate(date)}<p class="mute" style="font-size:14px">Opening comes from the last closing. Type today's closing meter.</p>${ms.map(m=>{const o=lastRead(m.id,addD(date,-1));return`<div class="mrow"><span class="nm">${esc(m.name)}<small>Opening ${o===''?'—':o}${m.owner?' · rented':''}</small></span><input type="number" inputmode="decimal" step="any" data-m="${esc(m.id)}" data-o="${esc(o)}" placeholder="closing"></div>`}).join('')}`}
+ else if(k==='read'){body=`${fDate(date)}${fSel('fM','Machine',S.cfg.machines.filter(m=>m.meter==='hr').map(m=>[m.id,m.name]),x.m)}<div class="grid2">${fNum('fO','Opening',x.o)}${fNum('fC','Closing',x.c)}</div>`}
+ else if(k==='din'){body=`${fDate(date)}${partySel('fParty','From (pump / supplier)',x.party||L.dinParty,'Pump / tanker',['vendor','blaster'])}
+  <label class="f">Filled into<select id="fTo"><option value="">Our diesel tank (stock)</option>${opt(S.cfg.machines.map(m=>[m.id,m.name+(m.owner?' · '+pname(m.owner):'')]),x.to)}</select></label>
+  ${ed?`<div class="grid2">${fNum('fL','Litres',x.l)}${fNum('fRate','Rate ₹ per litre',x.rate||S.cfg.dieselRate)}</div>${fSeg('fCash','Paid',[['1','Cash from cash book'],['0','On credit / later']],x.cash?'1':'0')}`:fNum('fL','Litres',x.l)}`}
+ else if(k==='drill'){body=`${fDate(date)}${fSel('fM','Drill',S.cfg.machines.filter(m=>m.type==='Drill').map(m=>[m.id,m.name+(m.owner?' · rented':' · own')]),x.m||L.drill)}<div class="grid2">${fNum('fH','Holes',x.holes)}${fNum('fFt','Feet per hole',x.ft??L.ft??10)}</div>${fTxt('fNote','Note',x.note,'optional')}`}
+ else if(k==='blast'){const items=S.cfg.blastItems||[];
+  body=`${fDate(date)}${fSeg('fDir','Type',ed?[['use','Used today'],['in','Invoice received']]:[['use','Used today']],x.dir||'use')}
+  <div class="f" style="margin-top:12px"><span style="font-size:14px;font-weight:600;color:var(--mute)">Item</span><div class="seg">${items.map(i=>`<label><input type="radio" name="fItem" value="${esc(i)}" ${i===(x.item||'Kola')?'checked':''}><span>${esc(i)}</span></label>`).join('')}${ed?`<button type="button" class="sec" data-newm="blastitem" style="min-height:42px;border-radius:999px;padding:0 14px">＋ New</button>`:''}</div></div>
+  ${fNum('fQ','Quantity (packets / pieces)',x.q)}
+  <div id="boxUse">${partySel('fPartyU','For subcontractor (optional)',x.dir==='in'?'':x.party,'—',['blaster','vendor'])}</div>
+  <div id="boxInv" hidden>${partySel('fPartyI','Blasting subcontractor',x.dir==='in'?x.party:L.blaster,'Choose subcontractor',['blaster','vendor'])}${fTxt('fInv','Invoice number',x.inv||L.inv,'as printed on the bill')}<div class="grid2">${fNum('fRate','Rate per unit (₹)',x.rate)}${fNum('fAmtB','Invoice amount (₹)',has(x.amt)?x.amt:'','qty × rate')}</div><p class="mute" style="font-size:13px;margin:6px 0 0">Add one line per item. Use “Save &amp; add more” to keep the same invoice number.</p></div>`}
+ else if(k==='att'){const cur=S.days[date]?.e?.att?.m||{};body=`${fDate(date)}<div style="display:flex;gap:8px;margin-top:12px"><button type="button" class="sec" id="allP" style="flex:1">Everyone present</button></div>${S.cfg.staff.map(s=>`<div class="arow"><span><b>${esc(s.name)}</b><br><small class="mute">${esc(s.role)}</small></span><div class="seg">${[['P','P'],['H','½'],['A','A']].map(([v,t])=>`<label><input type="radio" name="a_${esc(s.id)}" value="${v}" ${cur[s.id]===v?'checked':''}><span>${t}</span></label>`).join('')}</div></div>`).join('')}`}
+ else if(k==='in'){body=`${fDate(date)}${partySel('fParty','Received from (party)',x.party,'Owner / other')}${fTxt('fFrom','If not a party — from',x.from,'e.g. Owner','')}${fNum('fAmt','Amount (₹)',x.amt)}${fTxt('fNote','Note',x.note,'optional')}`}
+ else if(k==='pay'){const md=x.mode||'cash';
+  body=`${fDate(date)}${fSeg('fDir','Type',[['paid','We paid'],['recv','We received']],x.dir||'paid')}${partySel('fParty','Party',x.party,'Choose party')}
+  <div class="f" style="margin-top:12px"><span style="font-size:14px;font-weight:600;color:var(--mute)">Settled by</span><div class="seg">${[['cash','Cash book'],['bank','Bank / UPI / owner'],['kind','Boulders'],['contra','Set-off with a party']].map(([v,t])=>`<label data-mode="${v}"><input type="radio" name="fMode" value="${v}" ${v===md?'checked':''}><span>${t}</span></label>`).join('')}</div></div>
+  <div id="boxAmt">${fNum('fAmt','Amount (₹)',x.amt)}</div>
+  <div id="boxKind" hidden class="rbox"><p class="mute" style="font-size:13px;margin:10px 0 0">Payment made by sending boulders at an agreed rate. It counts as a sale and clears the dues.</p>${fSel('fKm','Material',MATS().filter(m=>m.flow==='sell').map(m=>[m.name,m.name]),x.mat||'Boulder')}<div class="grid2">${fNum('fKt','Tonnes sent',x.t)}${fNum('fKr','Agreed rate ₹/t',x.rate)}</div><p id="kAmt" class="due" style="margin:8px 0 0;font-weight:700"></p></div>
+  <div id="boxContra" hidden class="rbox"><p class="mute" style="font-size:13px;margin:10px 0 0">The party below pays this party on our behalf, or owes us less. No cash moves in our book, but both accounts change.</p>${partySel('fVia','Settled through (party who pays / is owed)',x.via,'Choose party')}${fNum('fAmtC','Amount (₹)',x.mode==='contra'?x.amt:'')}</div>
+  <div id="boxInvRef" hidden>${fSel('fInvRef','Against invoice',[['','On account']],x.inv)}</div>
+  ${fTxt('fNote','Note / reference',x.note,'e.g. UPI ref, challan no.')}
+  ${S.me.owner?`<label class="chk"><input type="checkbox" id="fPriv" ${F.p?'checked':''}> Owner only — hide this entry from managers</label>`:''}`}
+ else if(k==='spay'){body=`${fDate(date)}${fSel('fStaff','Staff',S.cfg.staff.map(s=>[s.id,s.name+' · '+s.role]),x.staff,'Choose person')}${fSeg('fType','Type',[['salary','Weekly salary'],['adv','Advance']],x.type||'salary')}${fNum('fAmt','Amount (₹)',x.amt)}${fSeg('fMode','Through',[['cash','Cash book'],['bank','Bank / owner']],x.mode||'cash')}`}
+ const batch=(k==='dout'||k==='read')&&!id;
+ $('#sheet').innerHTML=`<div class="sheet" id="sheetBg"><div role="dialog" aria-modal="true" aria-labelledby="sheetT"><div class="sh"><h2 id="sheetT">${id?'Edit ':''}${KIND[k]}</h2><button type="button" class="link" id="fClose">Close</button></div><form id="theForm" novalidate>${body}<p id="fErr" class="due" hidden></p>
+ <div class="ft">${id&&k!=='att'?`<button type="button" id="fDel">Delete</button>`:''}${!id&&!batch&&k!=='att'?`<button type="button" class="sec" id="fMore">Save &amp; add more</button>`:''}<button class="pri" type="submit">Save</button></div></form></div></div>`;
+ if(F.draft){restore(F.draft);F.draft=null}
+ uiForm();
+ const first=$('#theForm input:not([type=date]):not([type=radio]):not([type=checkbox]),#theForm select');
+ if(k==='exp'&&!id)$('#fItem')?.focus();else first?.focus?.({preventScroll:true})}
+
+function uiForm(){if(!F)return;const k=F.k;
+ if(k==='trip'){const mt=matOf(segv('fMat'));const flow=mt.flow;
+  $('#lblBuyer').textContent=flow==='buy'?'Supplier (who sold to us)':flow==='remove'?'Charged to (optional)':'Buyer';
+  $('#boxT').hidden=mt.unit==='trip';$('#lblN').textContent=mt.unit==='trip'?'Trips (loads)':'Trips';
+  if(S.me.edit){const date=val('fDate')||today(),buyer=val('fBuyer'),own=Mc(val('fVeh'))?.owner;const sr=lookup('s',buyer,mt.name,date),showT=!!(own&&own!==buyer),tr=showT?lookup('t',own,mt.name,date):null;const u=mt.unit==='trip'?'trip':'tonne';
+   $('#lblRate').textContent=(flow==='buy'?'Price':flow==='remove'?'Charge':'Rate')+' ₹ per '+u;
+   $('#fRate').placeholder=sr!=null?'Today ₹'+sr:'enter rate';$('#boxTr').hidden=!showT;$('#fTrate').placeholder=tr!=null?'Today ₹'+tr:'enter rate';
+   const need=(buyer&&sr==null)||(showT&&tr==null);const n=$('#rnote');n.className=need&&!has(val('fRate'))?'due':'mute';n.style.cssText='margin:10px 0 0;font-size:14px';
+   n.textContent=!buyer&&!showT?'Choose the party to see the rate for this day.':need?`No rate for ${dshort(date)} yet — type it below${showT?' (and the transport rate)':''}.`:`Rate for ${dshort(date)}: ₹${sr??'—'} per ${u}${showT?' · transport ₹'+tr:''}. Type a number only to change it for this trip.`;
+   if(!F.rcTouched)$('#fSaveRate').checked=need}}
+ if(k==='exp'){catAuto(false)}
+ if(k==='blast'){const d=segv('fDir');$('#boxInv').hidden=d!=='in';$('#boxUse').hidden=d==='in'}
+ if(k==='pay'){const dir=segv('fDir'),mode=segv('fMode');
+  document.querySelectorAll('[data-mode=kind],[data-mode=contra]').forEach(l=>l.hidden=dir==='recv');
+  if(dir==='recv'&&(mode==='kind'||mode==='contra'))document.querySelector('input[name=fMode][value=cash]').checked=true;
+  const m=segv('fMode');$('#boxKind').hidden=m!=='kind';$('#boxContra').hidden=m!=='contra';$('#boxAmt').hidden=m==='kind'||m==='contra';
+  if(m==='kind')$('#kAmt').textContent=num(val('fKt'))&&num(val('fKr'))?'Value '+rs(num(val('fKt'))*num(val('fKr'))):'';
+  const pt=P(val('fParty'))?.type;const bx=$('#boxInvRef');if(pt==='blaster'&&dir!=='recv'){const cur=val('fInvRef')||F.x.inv||'';bx.hidden=false;bx.innerHTML=fSel('fInvRef','Against invoice',invOptions(val('fParty')),cur)}else bx.hidden=true}}
+
+/* auto category */
+function catAuto(fromTyping){
+ const t=val('fItem');const sg=suggest(t);const best=sg[0];const strong=best&&best.score>=4;
+ const L=learn(),ex=L.items[t.toLowerCase()];
+ if(fromTyping&&ex&&!F.id&&!has(val('fAmt'))&&$('#fAmt'))$('#fAmt').value=ex.a;
+ if(fromTyping&&!F.catManual&&strong&&$('#fCat').value!==best.name&&[...$('#fCat').options].some(o=>o.value===best.name))$('#fCat').value=best.name;
+ const cur=$('#fCat').value;
+ $('#catHint').textContent=!F.catManual&&strong&&cur===best.name&&t?`Category picked for you: ${best.name}`:'';
+ const chips=sg.filter(s=>s.name!==cur).slice(0,3).map(s=>`<button type="button" data-cat="${esc(s.name)}">${esc(s.name)}</button>`);
+ if(t.length>=3&&!strong)chips.push(`<button type="button" data-newcat="1">＋ New category “${esc(t.slice(0,24))}”</button>`);
+ $('#catSug').innerHTML=chips.join('')}
+
+function collect(){
+ const{k}=F;const date=val('fDate')||today();const err=t=>{const e=$('#fErr');e.textContent=t;e.hidden=false;return null};
+ if(date>today())return err('Date can\'t be in the future.');
+ let x,extra={};
+ if(k==='exp'){x={k,item:val('fItem'),cat:val('fCat'),amt:num(val('fAmt'))};
+  if(x.cat==='__new'){const n=val('fNewCat');if(!n)return err('Type the new category name.');x.cat=n;extra.newCat={name:n,freq:val('fNewFreq')||'misc'}}
+  if(!x.amt)return err('Enter the amount.');if(!x.item)x.item=x.cat;remember('cat',x.cat)}
+ else if(k==='trip'){const mt=matOf(segv('fMat'));x={k,veh:val('fVeh'),buyer:val('fBuyer'),mat:mt.name,t:num(val('fT')),n:num(val('fN'))||1};
+  if(!x.veh)return err('Choose the vehicle.');if(mt.flow!=='remove'&&!x.buyer)return err('Choose the '+(mt.flow==='buy'?'supplier':'buyer')+'.');
+  if(mt.unit!=='trip'){if(!x.t)return err('Enter the weight in tonnes.');if(x.t>80)return err('That weight looks too high for one entry. Check the tonnes.')}else if(!x.n)return err('Enter the number of trips.');
+  if(S.me.edit){const own=Mc(x.veh)?.owner,showT=own&&own!==x.buyer;const sb=lookup('s',x.buyer,mt.name,date),tb=showT?lookup('t',own,mt.name,date):null;
+   const er=has(val('fRate'))?num(val('fRate')):null,et=showT&&has(val('fTrate'))?num(val('fTrate')):null;
+   if(er!=null&&er!==sb)x.rate=er;if(et!=null&&et!==tb)x.trate=et;
+   if(chk('fSaveRate')){const p={s:{},t:{}};if(er!=null&&x.buyer)p.s[x.buyer+'|'+mt.name]=er;if(et!=null)p.t[own+'|'+mt.name]=et;if(Object.keys(p.s).length||Object.keys(p.t).length)extra.rates=p}}
+  remember('veh',x.veh);remember('buyer',x.buyer);remember('mat',x.mat)}
+ else if(k==='dout'&&!F.id){const list=[...document.querySelectorAll('[data-m]')].filter(i=>num(i.value)>0).map(i=>({k,m:i.dataset.m,l:num(i.value)}));if(!list.length)return err('Type litres for at least one machine.');return{date,list}}
+ else if(k==='dout'){x={k,m:val('fM'),l:num(val('fL'))};if(!x.l)return err('Enter litres.')}
+ else if(k==='read'&&!F.id){const list=[];for(const i of document.querySelectorAll('[data-m]')){if(i.value==='')continue;const o=num(i.dataset.o),c=num(i.value);if(i.dataset.o!==''&&c<o)return err(`${mname(i.dataset.m)}: closing is less than opening.`);if(i.dataset.o!==''&&c-o>24)return err(`${mname(i.dataset.m)}: more than 24 hours in a day — check the meter.`);list.push({k,m:i.dataset.m,o:i.dataset.o===''?c:o,c})}if(!list.length)return err('Type at least one closing reading.');return{date,list}}
+ else if(k==='read'){x={k,m:val('fM'),o:num(val('fO')),c:num(val('fC'))};if(x.c<x.o)return err('Closing is less than opening.')}
+ else if(k==='din'){x={k,party:val('fParty'),to:val('fTo'),l:num(val('fL'))};if(S.me.edit){x.rate=num(val('fRate'));x.cash=segv('fCash')==='1'}if(!x.l)return err('Enter litres.');remember('dinParty',x.party)}
+ else if(k==='drill'){x={k,m:val('fM'),holes:num(val('fH')),ft:num(val('fFt')),note:val('fNote')};if(!x.holes)return err('Enter number of holes.');remember('drill',x.m);remember('ft',x.ft)}
+ else if(k==='blast'){const d=segv('fDir')||'use';x={k,dir:d,item:segv('fItem'),q:num(val('fQ'))};if(!x.q)return err('Enter quantity.');
+  if(d==='in'){x.party=val('fPartyI');x.inv=val('fInv');x.rate=num(val('fRate'));const a=has(val('fAmtB'))?num(val('fAmtB')):x.q*x.rate;x.amt=r2(a);if(!x.party)return err('Choose the subcontractor.');if(!x.inv)return err('Enter the invoice number.');if(!x.amt)return err('Enter the rate or the invoice amount.');remember('blaster',x.party);remember('inv',x.inv)}else x.party=val('fPartyU')}
+ else if(k==='att'){const m={};for(const s of S.cfg.staff){const v=segv('a_'+s.id);if(v)m[s.id]=v}if(!Object.keys(m).length)return err('Mark at least one person.');x={k,m}}
+ else if(k==='in'){x={k,party:val('fParty'),from:val('fFrom'),amt:num(val('fAmt')),note:val('fNote')};if(!x.amt)return err('Enter the amount.');if(!x.party&&!x.from)x.from='Owner'}
+ else if(k==='pay'){const md=segv('fMode')||'cash';x={k,dir:segv('fDir'),party:val('fParty'),mode:md,note:val('fNote')};if(!x.party)return err('Choose the party.');
+  if(md==='kind'){x.mat=val('fKm');x.t=num(val('fKt'));x.rate=num(val('fKr'));x.amt=r2(x.t*x.rate);if(!x.t||!x.rate)return err('Enter tonnes and the agreed rate.')}
+  else if(md==='contra'){x.via=val('fVia');x.amt=num(val('fAmtC'));if(!x.via)return err('Choose the party it is settled through.');if(x.via===x.party)return err('Choose a different party.');if(!x.amt)return err('Enter the amount.')}
+  else{x.amt=num(val('fAmt'));if(!x.amt)return err('Enter the amount.')}
+  if(!$('#boxInvRef').hidden&&val('fInvRef'))x.inv=val('fInvRef');extra.priv=chk('fPriv')}
+ else if(k==='spay'){x={k,staff:val('fStaff'),type:segv('fType'),amt:num(val('fAmt')),mode:segv('fMode')};if(!x.staff)return err('Choose the person.');if(!x.amt)return err('Enter the amount.')}
+ return{date,x,extra}}
+async function submit(more){
+ const r=collect();if(!r)return;const{k,id}=F;const old=F.date;
+ if(r.list){closeForm();for(const x of r.list)await safe(put(r.date,uid(),x));toast(`Saved ${r.list.length} ${k==='dout'?'diesel':'reading'} entr${r.list.length>1?'ies':'y'}`);return}
+ const x=r.x,ex=r.extra||{};
+ if(k==='att'){const prev=S.days[r.date]?.e?.att;closeForm();await safe(put(r.date,'att',{...x,at:prev?.at}),'Attendance saved');return}
+ const newP=!!ex.priv;
+ if(id&&(old!==r.date||F.p!==newP))await safe(del(old,id,F.p));
+ const prevAt=id?(F.p?S.priv:S.days)[old]?.e?.[id]?.at:undefined;
+ if(ex.newCat&&S.me.edit&&!(S.cfg.cats||[]).some(c=>c.name===ex.newCat.name))await safe(saveCfg({cats:[...(S.cfg.cats||[]),{name:ex.newCat.name,freq:ex.newCat.freq,kw:String(x.item||'').toLowerCase().match(/[a-z]{3,}/g)?.slice(0,3).join(',')||''}]}));
+ await safe(put(r.date,id||uid(),{...x,at:prevAt},newP),id?'Updated':'Saved');
+ if(ex.rates)await safe(saveRates(r.date,ex.rates));
+ if(more){const keep={trip:{veh:x.veh,buyer:x.buyer,mat:x.mat},exp:{cat:x.cat},blast:x.dir==='in'?{dir:'in',party:x.party,inv:x.inv}:{dir:'use'}}[k]||{};openForm(k,keep,r.date)}else closeForm()}
+
+/* ---------- Daily rates sheet ---------- */
+let R=null;
+function openRates(date){R={date:date||today(),extra:[],typed:{}};drawRates()}
+function ratePairs(){const d=R.date;const sP=new Map(),tP=new Map();
+ for(const x of ents(addD(d,-21),d)){if(x.k!=='trip')continue;const m=matOf(x.mat);if(x.buyer)sP.set(x.buyer+'|'+m.name,[x.buyer,m.name]);const o=Mc(x.veh)?.owner;if(o&&o!==x.buyer)tP.set(o+'|'+m.name,[o,m.name])}
+ for(const e of R.extra)(e.kind==='s'?sP:tP).set(e.party+'|'+e.mat,[e.party,e.mat]);
+ const cur=S.rates[d]||{};for(const key of Object.keys(cur.s||{})){const[p,m]=key.split('|');if(m!=='*')sP.set(key,[p,m])}for(const key of Object.keys(cur.t||{})){const[p,m]=key.split('|');if(m!=='*')tP.set(key,[p,m])}
+ return{s:[...sP.values()],t:[...tP.values()]}}
+function drawRates(){const d=R.date;const{s,t}=ratePairs();const cur=S.rates[d]||{s:{},t:{}};
+ const row=(kind,[p,m])=>{const key=p+'|'+m,tk=kind+'|'+key;const prev=lookup(kind,p,m,addD(d,-1));const u=matOf(m).unit==='trip'?'trip':'tonne';const v=has(R.typed[tk])?R.typed[tk]:(cur[kind]?.[key]??'');
+  return`<div class="rrow"><span>${esc(pname(p))}<small>${esc(m)} · per ${u}${prev!=null?' · before: ₹'+prev:''}</small></span><input type="number" inputmode="decimal" step="any" data-rk="${kind}" data-key="${esc(key)}" value="${esc(v)}" placeholder="${prev!=null?prev:'rate'}"></div>`};
+ $('#sheet').innerHTML=`<div class="sheet" id="sheetBg"><div role="dialog" aria-modal="true" aria-labelledby="sheetT"><div class="sh"><h2 id="sheetT">Daily rates</h2><button type="button" class="link" id="fClose">Close</button></div>
+ <form id="rForm" novalidate><label class="f">Rates for<input type="date" id="rDate" value="${esc(d)}" max="${today()}"></label><p class="mute" style="font-size:14px">Leave a rate empty to keep the previous day's. A rate stays in force until you change it, so only type what moved.</p>
+ <h3>Boulder &amp; material prices · what each party pays or charges</h3>${s.length?s.map(r=>row('s',r)).join(''):'<p class="empty">No trips yet — add a row below.</p>'}
+ <h3>Transport rates · what we pay hyva owners</h3>${t.length?t.map(r=>row('t',r)).join(''):'<p class="empty">No rented hyva trips lately.</p>'}
+ <div class="rbox"><h3 style="margin-top:8px">Add a row</h3><div class="grid2">${partySel('rtParty','Party','','Choose',null)}<label class="f">Material<select id="rtMat">${opt(MATS().map(m=>[m.name,m.name]),'')}</select></label></div>${fSeg('rtKind','Rate type',[['s','Price / charge'],['t','Transport']],'s')}<button type="button" class="sec" id="rAdd" style="margin-top:10px;width:100%">Add row</button></div>
+ <p id="fErr" class="due" hidden></p><div class="ft"><button class="pri" type="submit">Save rates</button></div></form></div></div>`}
+function rateTyped(){document.querySelectorAll('[data-rk]').forEach(i=>{R.typed[i.dataset.rk+'|'+i.dataset.key]=i.value})}
+
+/* ---------- Reports ---------- */
+const PERIODS=[['today','Today'],['yesterday','Yesterday'],['thisweek','This week'],['lastweek','Last week'],['thismonth','This month'],['lastmonth','Last month'],['custom','Custom']];
+function range(){const t=today(),p=S.rep.period;const m0=t.slice(0,8)+'01';
+ if(p==='today')return[t,t];if(p==='yesterday'){const y=addD(t,-1);return[y,y]}if(p==='thisweek')return[monday(t),t];if(p==='lastweek'){const w=addD(monday(t),-7);return[w,addD(w,6)]}
+ if(p==='thismonth')return[m0,t];if(p==='lastmonth'){const e=addD(m0,-1);return[e.slice(0,8)+'01',e]}return[S.rep.from||addD(t,-6),S.rep.to||t]}
+const RTYPES=[['summary','Summary & profit'],['diesel','Diesel'],['cash','Cash book'],['exp','Expenses by category'],['trips','Trips by material'],['rates','Daily rates & tonnage'],['party','Party statement'],['trail','Settlement trail'],['machinery','Own vs rented machinery'],['blast','Blasting subcontract'],['machines','Machine hours & drill'],['staff','Staff attendance & wages'],['settle','Monday settlement']];
+function buildReport(type,from,to){
+ const o=summary(from,to);const R={title:RTYPES.find(r=>r[0]===type)[1],sections:[],kpis:[]};const sec=(h,head,rows,foot,num)=>R.sections.push({h,head,rows,foot,num:num||head.map((_,i)=>i).filter(i=>i>0)});
+ const N=(v,dp=0)=>inr(v,dp);const modeSum=(pid,kinds,md)=>(partyLines(from,to)[pid]||[]).filter(l=>kinds.includes(l.kind)&&(!md||l.mode===md)).reduce((s,l)=>s+Math.abs(l.amt),0);
+ if(type==='summary'){R.kpis=[['Tonnes sold',N(o.tonnes,2)+' t'],['Sales',rs(o.sales)],['Total cost',rs(o.cost)],['Profit (est.)',rs(o.profit)]];
+  sec('Profit and loss',['Item','Amount (Rs)'],plRows(o).map(([k,v])=>[k,N(v)]),['Profit (estimated)',N(o.profit)]);
+  sec('Material moved',['Material','Quantity'],Object.entries(o.byMat).map(([m,v])=>[m,N(v.q,2)+' '+v.u]));
+  sec('Sales by buyer',['Buyer','Tonnes'],Object.entries(o.byBuyer).map(([b,t])=>[pname(b),N(t,2)]),['Total',N(o.tonnes,2)]);
+  sec('Expenses by category',['Category','Amount'],Object.entries(o.byCat).sort((a,b)=>b[1]-a[1]).map(([c,v])=>[c,N(v)]),['Total',N(o.exp)]);
+  sec('Diesel',['Item','Litres'],[['Received',N(o.dIn)],['Issued to machines',N(o.dOut)],['Stock at end',N(dieselStock(to))]]);
+  sec('Cash book',['Item','Amount'],[['Opening',N(cashAt(addD(from,-1)))],['Cash in',N(o.E.reduce((s,x)=>s+Math.max(0,cashFlow(x)),0))],['Cash out',N(-o.E.reduce((s,x)=>s+Math.min(0,cashFlow(x)),0))],['Closing',N(cashAt(to))]])}
+ else if(type==='diesel'){const byM={};for(const x of o.E){if(x.k==='dout'||(x.k==='din'&&x.to))(byM[x.k==='dout'?x.m:x.to]??={l:0,h:0}).l+=num(x.l);if(x.k==='read')(byM[x.m]??={l:0,h:0}).h+=num(x.c)-num(x.o)}
+  R.kpis=[['Received',N(o.dIn)+' L'],['Issued',N(o.dOut)+' L'],['Stock now',N(dieselStock(to))+' L']];
+  sec('Diesel by machine / vehicle',['Machine','Litres','Hours','Litres / hour'],Object.entries(byM).filter(([,v])=>v.l).sort((a,b)=>b[1].l-a[1].l).map(([m,v])=>[mname(m),N(v.l),v.h?N(v.h,1):'',v.h?(v.l/v.h).toFixed(1):'']),['Total',N(o.dOut),'','']);
+  const days={};for(const x of o.E){if(x.k==='din'||x.k==='dout'){(days[x.date]??={i:0,o:0});if(x.k==='din')days[x.date].i+=num(x.l);if(x.k==='dout'||x.to)days[x.date].o+=num(x.l)}}
+  sec('Day by day',['Date','Received','Issued','Stock'],Object.keys(days).sort().map(d=>[dshort(d),N(days[d].i),N(days[d].o),N(dieselStock(d))]));
+  sec('Diesel received',['Date','From','Into','Litres','Rate'],o.E.filter(x=>x.k==='din').map(x=>[dshort(x.date),x.party?pname(x.party):x.from||'',x.to?mname(x.to):'Tank',N(x.l),x.rate?N(x.rate,2):'']));
+  sec('Issue register',['Date','Machine','Litres'],o.E.filter(x=>x.k==='dout').map(x=>[dshort(x.date),mname(x.m),N(x.l)]))}
+ else if(type==='cash'){const rows=[];let d=from;while(d<=to){const E=o.E.filter(x=>x.date===d);const inn=E.reduce((s,x)=>s+Math.max(0,cashFlow(x)),0),out=-E.reduce((s,x)=>s+Math.min(0,cashFlow(x)),0);if(inn||out)rows.push([dshort(d),N(cashAt(addD(d,-1))),N(inn),N(out),N(cashAt(d))]);d=addD(d,1)}
+  R.kpis=[['Opening',rs(cashAt(addD(from,-1)))],['Closing',rs(cashAt(to))]];
+  sec('Daily cash book',['Date','Opening','Cash in','Spent','Closing'],rows);
+  sec('All cash entries',['Date','Particular','In','Out'],o.E.filter(x=>cashFlow(x)).map(x=>{const f=cashFlow(x);const[a,b]=line(x);return[dshort(x.date),a+(b&&x.k==='exp'?' · '+b:''),f>0?N(f):'',f<0?N(-f):'']}))}
+ else if(type==='exp'){const cats=Object.entries(o.byCat).sort((a,b)=>b[1]-a[1]);const fq=Object.fromEntries((S.cfg.cats||[]).map(c=>[c.name,c.freq]));
+  R.kpis=[['Total spent',rs(o.exp)],['Entries',String(o.E.filter(x=>x.k==='exp').length)]];
+  const grp={daily:'Daily regular',weekly:'Weekly regular',monthly:'Monthly',occasional:'Occasional',misc:'Miscellaneous',old:'Other / old'};
+  const g={};for(const[c,v]of cats){const k=grp[fq[c]||'misc'];g[k]=(g[k]||0)+v}
+  sec('Regular vs one-off',['Type','Amount','Share'],Object.entries(g).map(([k,v])=>[k,N(v),(v/o.exp*100).toFixed(0)+'%']),['Total',N(o.exp),'100%']);
+  sec('By category',['Category','Amount','Share'],cats.map(([c,v])=>[c,N(v),(v/o.exp*100).toFixed(0)+'%']));
+  for(const[c]of cats)sec(c,['Date','Particular','Amount'],o.E.filter(x=>x.k==='exp'&&(x.cat||'Miscellaneous')===c).map(x=>[dshort(x.date),x.item,N(x.amt)]),['Total','',N(o.byCat[c])])}
+ else if(type==='trips'){const T=o.E.filter(x=>x.k==='trip');R.kpis=[['Tonnes sold',N(o.tonnes,2)],['Mitti trips',N(o.mitti)],['Trips',N(o.trips)]];
+  sec('By material',['Material','Quantity','Trips'],Object.entries(o.byMat).map(([m,v])=>[m,N(v.q,2)+' '+v.u,N(T.filter(x=>x.mat===m).reduce((s,x)=>s+num(x.n||1),0))]));
+  const bv={};for(const x of T){bv[x.veh]??={t:0,n:0};bv[x.veh].t+=qtyOf(x);bv[x.veh].n+=num(x.n||1)}
+  sec('By vehicle',['Vehicle','Owner','Trips','Quantity'],Object.entries(bv).map(([v,x])=>[mname(v),Mc(v)?.owner?pname(Mc(v).owner):'Own',N(x.n),N(x.t,2)]));
+  sec('Trip register',['Date','Vehicle','Party','Material','Quantity'],T.map(x=>[dshort(x.date),mname(x.veh),x.buyer?pname(x.buyer):'—',x.mat||'',N(qtyOf(x),2)]))}
+ else if(type==='rates'){const rc=rateCheck(from,to);R.kpis=[['Sales',rs(o.sales)],['Transport',rs(o.transport)],['Missing rates',String(unratedNames(o).length)]];
+  sec('Rate × quantity by party and material',['Party','Material','Rate (Rs)','Quantity','Amount'],rc.rows.map(r=>[pname(r.party)+(r.kind==='t'?' (transport)':''),r.mat+(r.changed?' *':''),r.rate==null?'NO RATE':N(r.rate),N(r.q,2)+' '+r.u,N(r.q*(r.rate||0))]),null,[2,3,4]);
+  sec('Day by day',['Date','Party','Material','Rate (Rs)','Quantity','Amount'],rc.daily.map(d=>[dshort(d.date),pname(d.party)+(d.kind==='t'?' (transport)':''),d.mat,d.rate==null?'NO RATE':N(d.rate),N(d.q,2)+' '+d.u,N(d.q*(d.rate||0))]),null,[3,4,5]);
+  R.sections.push({h:'* = more than one rate was used in this period',head:['Note'],rows:[],num:[]})}
+ else if(type==='machines'){R.kpis=[['Drill feet',N(o.feet)],['Rent cost',rs(o.rent+o.drill)]];
+  sec('Machine hours',['Machine','Hours','Diesel','L / hr','Rent'],Object.entries(o.hrs).map(([m,h])=>{const l=o.byMachineD[m]||0,mm=Mc(m);return[mname(m),N(h,1),N(l),h?(l/h).toFixed(1):'',mm?.owner&&mm.rent?N(h*mm.rent):'']}));
+  sec('Readings',['Date','Machine','Opening','Closing','Hours'],o.E.filter(x=>x.k==='read').map(x=>[dshort(x.date),mname(x.m),String(x.o),String(x.c),N(x.c-x.o,2)]));
+  sec('Drill work',['Date','Drill','Holes','Feet','Amount'],o.E.filter(x=>x.k==='drill').map(x=>{const ft=num(x.holes)*num(x.ft),m=Mc(x.m);return[dshort(x.date),mname(x.m),N(x.holes),N(ft),m?.owner&&m.drill?N(ft*m.drill):'']}),['Total','','',N(o.feet),N(o.drill)])}
+ else if(type==='machinery'){const owners=[...new Set(S.cfg.machines.map(m=>m.owner).filter(Boolean))];
+  const mrows=S.cfg.machines.map(m=>{const h=o.hrs[m.id]||0,l=o.byMachineD[m.id]||0;let ft=0,trips=0;for(const x of o.E){if(x.k==='drill'&&x.m===m.id)ft+=num(x.holes)*num(x.ft);if(x.k==='trip'&&x.veh===m.id)trips+=num(x.n||1)}
+   const rent=m.owner?(h*num(m.rent)+ft*num(m.drill)):0;return{m,h,l,ft,trips,rent}}).filter(r=>r.h||r.l||r.ft||r.trips);
+  const own=mrows.filter(r=>!r.m.owner),ren=mrows.filter(r=>r.m.owner);const dr=num(S.cfg.dieselRate);
+  R.kpis=[['Own diesel',rs(own.reduce((s,r)=>s+r.l,0)*dr)],['Rented accrued',rs(ren.reduce((s,r)=>s+r.rent,0)+owners.reduce((s,id)=>s+(partyLines(from,to)[id]||[]).filter(l=>l.kind==='transport').reduce((a,l)=>a-l.amt,0),0))]];
+  sec('Own machines & vehicles',['Machine','Hours','Trips','Diesel L','Diesel Rs'],own.map(r=>[r.m.name,r.h?N(r.h,1):'',r.trips?N(r.trips):'',N(r.l),N(r.l*dr)]),['Total','','',N(own.reduce((s,r)=>s+r.l,0)),N(own.reduce((s,r)=>s+r.l,0)*dr)],[1,2,3,4]);
+  sec('Rented machines & vehicles',['Machine','Owner','Hours / ft / trips','Diesel L','Rent Rs'],ren.map(r=>[r.m.name,pname(r.m.owner),[r.h?N(r.h,1)+' hr':'',r.ft?N(r.ft)+' ft':'',r.trips?N(r.trips)+' trips':''].filter(Boolean).join(' · '),N(r.l),N(r.rent)]),null,[3,4]);
+  sec('What each owner is paid — and how',['Owner','Accrued','Cash','Bank / owner','In boulders','Set-off','Balance'],owners.map(id=>{const L=partyLines(from,to)[id]||[];const acc=L.filter(l=>['rent','drill','transport'].includes(l.kind)).reduce((s,l)=>s-l.amt,0);return[pname(id),N(acc),N(modeSum(id,['paid'],'cash')),N(modeSum(id,['paid'],'bank')),N(modeSum(id,['paidkind'])),N(modeSum(id,['contra','contra2'])),N(partyBal(id,addD(to,1)))]}),null,[1,2,3,4,5,6]);
+  R.sections.push({h:'Balance: positive = they owe us, negative = we owe them',head:['Note'],rows:[],num:[]})}
+ else if(type==='party'){const pid=S.rep.party||S.cfg.parties[0]?.id;R.title='Statement · '+pname(pid);let b=partyBal(pid,from);const rows=[[dshort(from),'Opening balance','','',N(b)]];
+  for(const l of(partyLines(from,to)[pid]||[])){b+=l.amt;rows.push([dshort(l.date),l.text+(l.rate!=null&&l.mat?' @ '+l.rate:''),l.amt>0?N(l.amt):'',l.amt<0?N(-l.amt):'',N(b)])}
+  R.kpis=[['Closing',(b>0?'Owes you ':b<0?'You owe ':'')+rs(Math.abs(b))]];
+  sec('Ledger (+ = party owes you)',['Date','Particular','Debit','Credit','Balance'],rows)}
+ else if(type==='trail'){const L=partyLines(from,to);const ids=Object.keys(L).filter(id=>L[id].some(l=>SK.has(l.kind)));
+  const sumK=(id,kinds,md)=>modeSum(id,kinds,md);
+  R.kpis=[['Paid by cash',rs(ids.reduce((s,id)=>s+sumK(id,['paid'],'cash'),0))],['Paid by bank / owner',rs(ids.reduce((s,id)=>s+sumK(id,['paid'],'bank'),0))],['Paid in boulders',rs(ids.reduce((s,id)=>s+sumK(id,['paidkind']),0))]];
+  sec('Who was settled, and how',['Party','Cash','Bank / owner','Boulders','Set-off','Received','Balance now'],ids.map(id=>[pname(id),N(sumK(id,['paid'],'cash')),N(sumK(id,['paid'],'bank')),N(sumK(id,['paidkind'])),N(sumK(id,['contra','contra2'])),N(sumK(id,['recv'])),N(partyBal(id,addD(to,1)))]),null,[1,2,3,4,5,6]);
+  const reg=[];for(const id of ids)for(const l of L[id])if(SK.has(l.kind))reg.push([l.date,pname(id),l.text,l.amt]);reg.sort((a,b)=>a[0]<b[0]?-1:1);
+  sec('Every settlement in order',['Date','Party','How','Amount'],reg.map(r=>[dshort(r[0]),r[1],r[2],(r[3]>0?'':'-')+N(Math.abs(r[3]))]),null,[3]);
+  const kind=o.E.filter(x=>x.k==='pay'&&x.mode==='kind');if(kind.length)sec('Boulders sent as payment',['Date','Party','Material','Tonnes','Rate','Value'],kind.map(x=>[dshort(x.date),pname(x.party),x.mat||'',N(x.t,2),N(x.rate),N(x.amt)]),null,[3,4,5])}
+ else if(type==='blast'){const inv=invoices(to);const rows=inv.list.filter(i=>(i.date>=from&&i.date<=to)||i.bal>.5);
+  const byP={};for(const i of inv.list){const e=byP[i.party]??={a:0,p:0};e.a+=i.amt;e.p+=i.paid}
+  const items=S.cfg.blastItems||[];const billed={};for(const i of inv.list)for(const it in i.items)billed[it]=(billed[it]||0)+i.items[it];
+  const used={};for(const x of ents(openDate(),to))if(x.k==='blast'&&x.dir==='use')used[x.item]=(used[x.item]||0)+num(x.q);
+  R.kpis=[['Invoiced',rs(inv.list.reduce((s,i)=>s+i.amt,0))],['Paid',rs(inv.list.reduce((s,i)=>s+i.paid,0))],['Balance due',rs(inv.list.reduce((s,i)=>s+i.bal,0))]];
+  sec('Invoices',['Date','Subcontractor','Invoice','Amount','Paid','Balance','Status'],rows.map(i=>[dshort(i.date),pname(i.party),i.no,N(i.amt),N(i.paid),N(i.bal),i.status]),null,[3,4,5]);
+  sec('Subcontractor account',['Subcontractor','Invoiced','Paid','Balance'],Object.entries(byP).map(([p,e])=>[pname(p),N(e.a),N(e.p),N(e.a-e.p)]));
+  sec('Material billed vs used (all time)',['Item','Billed qty','Used qty','Difference'],items.map(it=>[it,N(billed[it]||0),N(used[it]||0),N((billed[it]||0)-(used[it]||0))]).filter(r=>r[1]!=='0'||r[2]!=='0'));
+  sec('Used in this period',['Date','Item','Qty','For'],o.E.filter(x=>x.k==='blast'&&x.dir==='use').map(x=>[dshort(x.date),x.item,N(x.q),x.party?pname(x.party):'']),null,[2])}
+ else if(type==='staff'){const sw=staffWeek(from,to);const days=[];let d=from;while(d<=to&&days.length<31){days.push(d);d=addD(d,1)}
+  sec('Wages',['Name','Role','Days','Rate','Earned','Paid','Advance'],S.cfg.staff.map(s=>{const x=sw[s.id];return[s.name,s.role,String(x.days),N(s.rate),N(x.earned),N(x.paid),N(x.adv)]}).filter(r=>r[2]!=='0'||r[5]!=='0'||r[6]!=='0'),null,[2,3,4,5,6]);
+  if(days.length<=8)sec('Attendance',['Name',...days.map(d=>DOW[parse(d).getDay()])],S.cfg.staff.map(s=>[s.name,...days.map(d=>S.days[d]?.e?.att?.m?.[s.id]||'-')]))}
+ else if(type==='settle'){const{rows,staff,sum}=weekData(monday(from));const w=monday(from);R.title='Monday settlement · week of '+dshort(w);
+  sec('Parties',['Party','Old bal.','This week','Paid/recd','Closing','Action'],rows.map(r=>[r.p.name,N(r.open),N(r.work),N(r.pays),N(Math.abs(r.close)),r.close<0?'PAY':r.close>0?'COLLECT':'-']),null,[1,2,3,4]);
+  sec('Rates used',['Party','Material','Rate (Rs)','Quantity','Amount'],rateCheck(w,addD(w,6)).rows.map(r=>[pname(r.party)+(r.kind==='t'?' (transport)':''),r.mat+(r.changed?' *':''),r.rate==null?'NO RATE':N(r.rate),N(r.q,2)+' '+r.u,N(r.q*(r.rate||0))]),null,[2,3,4]);
+  sec('Staff',['Name','Days','Rate','Earned','Paid','Balance'],staff.map(x=>[x.s.name,String(x.days),N(x.s.rate),N(x.earned),N(x.paid+x.adv),N(x.bal)]));
+  sec('Profit',['Item','Amount'],plRows(sum).map(([k,v])=>[k,N(v)]),['Profit (estimated)',N(sum.profit)])}
+ return R}
+function reportHTML(R){return`${R.kpis.length?`<div class="hero"><div class="kpis">${R.kpis.map(([l,v])=>`<div class="kpi"><div class="l">${esc(l)}</div><div class="fig" style="font-size:22px">${esc(v)}</div></div>`).join('')}</div></div>`:''}
+ ${R.sections.map(s=>!s.rows.length&&s.head.length===1?`<p class="mute" style="font-size:13px">${esc(s.h)}</p>`:`<h3>${esc(s.h)}</h3>${s.rows.length?`<div class="tblw"><table class="${s.head.length>3?'stack':''}"><thead><tr>${s.head.map((h,i)=>`<th class="${s.num.includes(i)?'n':''}">${esc(h)}</th>`).join('')}</tr></thead><tbody>${s.rows.map(r=>`<tr>${r.map((c,i)=>`<td class="${s.num.includes(i)?'n':''}">${esc(c)}</td>`).join('')}</tr>`).join('')}${s.foot?`<tr class="tot">${s.foot.map((c,i)=>`<td class="${s.num.includes(i)?'n':''}">${esc(c)}</td>`).join('')}</tr>`:''}</tbody></table></div>`:'<p class="mute">Nothing in this period.</p>'}`).join('')}`}
+function vReports(){const[f,t]=range();const R=buildReport(S.rep.type,f,t);
+ return`<h1>Reports</h1><p class="mute">Choose a period and a report, then download it as a PDF.</p>
+ ${fSeg('rPer','Period',PERIODS,S.rep.period)}
+ ${S.rep.period==='custom'?`<div class="grid2"><label class="f">From<input type="date" id="rFrom" value="${esc(f)}"></label><label class="f">To<input type="date" id="rTo" value="${esc(t)}"></label></div>`:''}
+ <label class="f">Report<select id="rType">${opt(RTYPES,S.rep.type)}</select></label>
+ ${S.rep.type==='party'?partySel('rParty','Party',S.rep.party,'',null):''}
+ <button class="pri" id="pdfBtn" style="width:100%;margin-top:14px">Download PDF</button>
+ <h2>${esc(R.title)}</h2><p class="mute">${esc(dlong(f))}${f!==t?' – '+esc(dlong(t)):''}</p>${reportHTML(R)}`}
+async function pdf(R,from,to){
+ if(!window.jspdf){toast('PDF tool still loading — try again');return}
+ const{jsPDF}=window.jspdf;const doc=new jsPDF({unit:'pt',format:'a4'});const W=doc.internal.pageSize.getWidth();
+ doc.setFillColor(227,18,11);doc.rect(40,36,48,16,'F');doc.setTextColor(255);doc.setFont('helvetica','bold');doc.setFontSize(9);doc.text('MINES',64,47,{align:'center'});
+ const clean=s=>String(s).replace(/₹/g,'Rs ').replace(/−/g,'-').replace(/→/g,'->').replace(/·/g,'-').replace(/½/g,'1/2').replace(/[＋]/g,'+');
+ doc.setTextColor(18);doc.setFontSize(18);doc.text(clean((S.cfg.mine||'Mines')+' — '+R.title),40,76);
+ doc.setFont('helvetica','normal');doc.setFontSize(10);doc.setTextColor(90);doc.text(`${dlong(from)}${from!==to?' to '+dlong(to):''}   -   Printed ${dlong(today())} ${new Date().toTimeString().slice(0,5)}`,40,92);
+ let y=108;
+ if(R.kpis.length){doc.setFontSize(9);const cw=(W-80)/R.kpis.length;R.kpis.forEach(([l,v],i)=>{doc.setTextColor(90);doc.text(clean(l),40+i*cw,y+4);doc.setTextColor(18);doc.setFont('helvetica','bold');doc.setFontSize(13);doc.text(clean(v),40+i*cw,y+20);doc.setFont('helvetica','normal');doc.setFontSize(9)});y+=40}
+ for(const s of R.sections){if(!s.rows.length){if(s.head.length===1){doc.setFontSize(9);doc.setTextColor(90);doc.text(clean(s.h),40,y+4);y+=18}continue}if(y>740){doc.addPage();y=50}doc.setFont('helvetica','bold');doc.setFontSize(12);doc.setTextColor(18);doc.text(clean(s.h),40,y+6);
+  const cs={};s.num.forEach(i=>cs[i]={halign:'right'});
+  doc.autoTable({startY:y+12,head:[s.head.map(clean)],body:s.rows.map(r=>r.map(clean)),foot:s.foot?[s.foot.map(clean)]:undefined,theme:'grid',margin:{left:40,right:40},styles:{fontSize:8.5,cellPadding:3,lineColor:[211,221,226],textColor:18},headStyles:{fillColor:[46,111,142],textColor:255},footStyles:{fillColor:[227,236,240],textColor:18,fontStyle:'bold'},columnStyles:cs,showFoot:'lastPage',didParseCell:d=>{if((d.section==='foot'||d.section==='head')&&s.num.includes(d.column.index))d.cell.styles.halign='right'}});
+  y=doc.lastAutoTable.finalY+24}
+ const name=`${R.title.replace(/[^A-Za-z0-9 ]+/g,' ').trim().replace(/\s+/g,' ')} ${from}${from!==to?' to '+to:''}.pdf`;
+ const blob=doc.output('blob');
+ if(downloads){try{await downloads.save({filename:name,data:blob});toast('PDF saved')}catch(e){if(e?.code!=='declined')toast(e?.code==='host_unavailable'?'This app can\'t save files — open the page in a browser':'Could not save the PDF')}}
+ else{try{doc.save(name)}catch(e){toast('Downloads are not available here')}}}
+
+/* ---------- Setup ---------- */
+const FREQ={daily:'every day',weekly:'every week',monthly:'every month',occasional:'now and then',misc:'random'};
+function vSetup(){
+ const ed=S.me.edit;const c=S.cfg;const o=c.open||{};
+ const sec=(t,list,addKey,fmt,label)=>`<h2>${t}</h2><div class="list">${list.map(fmt).join('')}</div>${ed?`<button class="sec" data-new="${addKey}" style="margin-top:10px">Add ${label||addKey}</button>`:''}`;
+ return`<h1>Setup</h1><p class="mute">Names here fill every drop-down. Add a vehicle, material, party or category any time.</p>
+ <label class="f">Mine name<input id="sMine" value="${esc(c.mine||'')}"></label>
+ <h2>Opening balances</h2><div class="note">Books start on <b>${esc(dlong(o.date||today()))}</b> with cash ${rs(o.cash)} and diesel ${inr(o.diesel)} L. Everything after that date is counted from entries.</div>
+ <div class="grid2">${fNum('sCash','Opening cash (₹)',o.cash)}${fNum('sDsl','Opening diesel (L)',o.diesel)}</div><div class="grid2"><label class="f">Books start on<input type="date" id="sDate" value="${esc(o.date||today())}"></label>${fNum('sRate','Diesel rate (₹/L)',c.dieselRate)}</div>
+ <div class="grid2">${(c.blastItems||[]).map(i=>fNum('sSt_'+i,i+' in stock',o.stock?.[i])).join('')}</div><button class="pri" id="sSave" style="margin-top:12px;width:100%">Save balances</button>
+ <button class="sec" id="sRoll" style="margin-top:8px;width:100%">Close books up to last Sunday</button><p class="mute" style="font-size:13px">Closing the books carries cash, diesel, blasting stock and every party and staff balance forward to a new start date. It keeps the app fast after many months.</p>
+ ${sec('Parties',c.parties,'party',p=>`<div class="it"><span><b>${esc(p.name)}</b><small>${esc(PT[p.type]||p.type)}${p.chargeDiesel?' · diesel charged':''}</small></span><button class="link" data-edit="party" data-id="${esc(p.id)}">Edit</button></div>`)}
+ ${sec('Materials',MATS(),'material',m=>`<div class="it"><span><b>${esc(m.name)}</b><small>${m.flow==='sell'?'Sold':m.flow==='remove'?'Removed (mitti katai)':'Received / bought'} · counted by ${m.unit==='trip'?'trip':'tonne'}</small></span><button class="link" data-edit="material" data-id="${esc(m.name)}">Edit</button></div>`)}
+ ${sec('Vehicles & machines',c.machines,'machine',m=>`<div class="it"><span><b>${esc(m.name)}</b><small>${esc(m.type)}${m.meter==='hr'?' · hour meter':''} · ${m.owner?'Rented · '+esc(pname(m.owner)):'Own'}${m.owner&&m.rent?' · ₹'+m.rent+'/hr':''}${m.owner&&m.drill?' · ₹'+m.drill+'/ft':''}</small></span><button class="link" data-edit="machine" data-id="${esc(m.id)}">Edit</button></div>`,'vehicle or machine')}
+ ${sec('Staff',c.staff,'staff',s=>`<div class="it"><span><b>${esc(s.name)}</b><small>${esc(s.role)} · ${rs(s.rate)}/day</small></span><button class="link" data-edit="staff" data-id="${esc(s.id)}">Edit</button></div>`)}
+ ${sec('Expense categories',selCats(),'cat',x=>`<div class="it"><span><b>${esc(x.name)}</b><small>${esc(FREQ[x.freq]||x.freq)}${x.custom?' · added on the go':''}</small></span><button class="link" data-edit="cat" data-id="${esc(x.name)}">Edit</button></div>`,'category')}
+ ${sec('Blasting items',(c.blastItems||[]).map(i=>({name:i})),'blastitem',b=>`<div class="it"><span><b>${esc(b.name)}</b></span><button class="link" data-edit="blastitem" data-id="${esc(b.name)}">Edit</button></div>`,'blasting item')}
+ ${sec('Regular expenses (quick buttons)',c.quick||[],'quick',q=>`<div class="it"><span><b>${esc(q.item)}</b><small>${esc(q.cat)} · ${rs(q.amt)}</small></span><button class="link" data-edit="quick" data-id="${esc((c.quick||[]).indexOf(q))}">Edit</button></div>`,'regular expense')}`}
+function sheet2(html){$('#sheet2').innerHTML=`<div class="sheet" id="sheetBg2"><div role="dialog" aria-modal="true">${html}</div></div>`}
+function closeSheet2(){$('#sheet2').innerHTML='';if(F)drawForm()}
+function editMaster(kind,id,preset){
+ const c=S.cfg;const isNew=id==null||id==='';let x,body;
+ if(kind==='party'){x=c.parties.find(p=>p.id===id)||{name:'',type:'buyer',open:0};body=`${fTxt('mName','Name',x.name)}${fSeg('mType','Type',Object.entries(PT),x.type)}${fNum('mOpen','Opening balance (+ owes you, − you owe)',x.open)}${fSeg('mCD','Charge diesel given to their vehicles',[['1','Yes'],['0','No']],x.chargeDiesel?'1':'0')}<p class="mute" style="font-size:13px">Sale and transport rates are set daily from Daily rates.</p>`}
+ else if(kind==='machine'){x=c.machines.find(m=>m.id===id)||{name:'',type:'Hyva',meter:'',owner:'',rent:0,drill:0,...(preset||{})};body=`${fTxt('mName','Name or number',x.name,'e.g. 8123 Hyva')}${fSel('mType','Type',['Hyva','Poclain','JCB','Drill','Tractor','Tanker','Other'].map(t=>[t,t]),x.type)}${fSeg('mMeter','Hour meter',[['hr','Yes'],['','No']],x.meter||'')}${fSel('mOwner','Rented from (leave as Own if it is yours)',c.parties.map(p=>[p.id,p.name]),x.owner,'Own (our machine)')}<div class="grid2">${fNum('mRent','Rent ₹ per hour',x.rent||'')}${fNum('mDrill','Drill ₹ per foot',x.drill||'')}</div><p class="mute" style="font-size:13px">Hyva transport is paid per tonne from the daily rates. It shows up in diesel, trips and readings straight away.</p>`}
+ else if(kind==='staff'){x=c.staff.find(s=>s.id===id)||{name:'',role:'',rate:300,open:0};body=`${fTxt('mName','Name',x.name)}${fTxt('mRole','Role',x.role,'e.g. Hyva driver')}${fNum('mRate','Daily rate (₹)',x.rate)}${fNum('mOpen','Opening balance owed to them (₹)',x.open)}`}
+ else if(kind==='material'){x=MATS().find(m=>m.name===id)||{name:'',flow:'sell',unit:'t'};body=`${fTxt('mName','Material name',x.name,'e.g. Mitti, GSB, Dust')}${fSeg('mFlow','What happens to it',[['sell','Sold to a party'],['remove','Removed (mitti katai)'],['buy','Received / bought']],x.flow)}${fSeg('mUnit','Counted by',[['t','Tonnes'],['trip','Trips']],x.unit)}`}
+ else if(kind==='cat'){x=selCats().find(z=>z.name===id)||{name:'',freq:'misc',kw:''};const kw=kwOf(x);body=`${isNew?fTxt('mName','Category name',x.name,'e.g. Generator rent'):`<p><b>${esc(x.name)}</b></p>`}${fSel('mFreq','How often',Object.entries(FREQ),x.freq)}<label class="f">Words that pick this category when typed<textarea id="mKw" rows="2" placeholder="e.g. baxis, bakshis, tip">${esc(kw)}</textarea></label>`}
+ else if(kind==='blastitem'){x={name:id||''};body=fTxt('mName','Item name',x.name,'e.g. Detonator')}
+ else{x=(c.quick||[])[id]||{item:'',cat:selCats()[0]?.name,amt:''};body=`${fTxt('mName','Name on button',x.item)}${fSel('mCat','Category',selCats().map(z=>[z.name,z.name]),x.cat)}${fNum('mAmt','Usual amount (₹)',x.amt)}`}
+ sheet2(`<div class="sh"><h2>${isNew?'Add':'Edit'} ${{quick:'regular expense',blastitem:'blasting item',machine:'vehicle or machine'}[kind]||kind}</h2><button type="button" class="link" id="mClose">Close</button></div><form id="mForm" novalidate>${body}<p id="fErr2" class="due" hidden></p><div class="ft">${!isNew&&kind!=='cat'?'<button type="button" id="mDel">Remove</button>':''}<button class="pri" type="submit">Save</button></div></form>`);
+ $('#mName')?.focus();
+ $('#mForm').onsubmit=e=>{e.preventDefault();const name=val('mName');const er=t=>{const z=$('#fErr2');z.textContent=t;z.hidden=false};
+  if(kind!=='cat'&&!name)return er('Enter a name.');if(kind==='cat'&&isNew&&!name)return er('Enter a name.');
+  if(F&&!F.draft)F.draft={};
+  if(kind==='party'){const n={...x,name,type:segv('mType'),open:num(val('mOpen')),chargeDiesel:segv('mCD')==='1'};if(!n.id)n.id=name.toLowerCase().replace(/[^a-z0-9]+/g,'-')+'-'+uid().slice(0,3);safe(saveCfg({parties:isNew?[...c.parties,n]:c.parties.map(p=>p.id===id?n:p)}),'Saved');if(F)F.draft={...F.draft,fBuyer:n.id}}
+  else if(kind==='machine'){const n={...x,name,type:val('mType'),meter:segv('mMeter')||'',owner:val('mOwner'),rent:num(val('mRent')),drill:num(val('mDrill'))};if(!n.id)n.id='m'+uid().slice(0,6);safe(saveCfg({machines:isNew?[...c.machines,n]:c.machines.map(m=>m.id===id?n:m)}),'Saved');if(F)F.draft={...F.draft,fVeh:n.id,fM:n.id,fTo:F.k==='din'?n.id:F.draft.fTo}}
+  else if(kind==='staff'){const n={...x,name,role:val('mRole'),rate:num(val('mRate')),open:num(val('mOpen'))};if(!n.id)n.id='s'+uid().slice(0,6);safe(saveCfg({staff:isNew?[...c.staff,n]:c.staff.map(s=>s.id===id?n:s)}),'Saved')}
+  else if(kind==='material'){const n={name,flow:segv('mFlow'),unit:segv('mUnit')};const list=MATS();if(isNew&&list.some(m=>m.name.toLowerCase()===name.toLowerCase()))return er('That material already exists.');safe(saveCfg({materials:isNew?[...list,n]:list.map(m=>m.name===id?n:m)}),'Saved');if(F)F.draft={...F.draft,'r:fMat':n.name}}
+  else if(kind==='cat'){const n={name:isNew?name:x.name,freq:val('mFreq'),kw:val('mKw')};const cats=[...(c.cats||[])];const i=cats.findIndex(z=>z.name===n.name);if(i>=0)cats[i]={...cats[i],...n};else cats.push(n);safe(saveCfg({cats}),'Saved');if(F)F.draft={...F.draft,fCat:n.name}}
+  else if(kind==='blastitem'){const list=[...(c.blastItems||[])];if(isNew)list.push(name);else list[list.indexOf(id)]=name;safe(saveCfg({blastItems:list}),'Saved');if(F)F.draft={...F.draft,'r:fItem':name}}
+  else{const n={item:name,cat:val('mCat'),amt:num(val('mAmt'))};const q=[...(c.quick||[])];if(!isNew)q[id]=n;else q.push(n);safe(saveCfg({quick:q}),'Saved')}
+  closeSheet2()};
+ const d=$('#mDel');if(d)d.onclick=()=>{if(d.dataset.sure!=='1'){d.dataset.sure='1';d.textContent='Tap again to remove';return}
+  const k={party:'parties',machine:'machines',staff:'staff'}[kind];
+  if(k)safe(saveCfg({[k]:c[k].filter(v=>v.id!==id)}),'Removed');else if(kind==='material')safe(saveCfg({materials:MATS().filter(m=>m.name!==id)}),'Removed');else if(kind==='blastitem')safe(saveCfg({blastItems:(c.blastItems||[]).filter(i=>i!==id)}),'Removed');else safe(saveCfg({quick:(c.quick||[]).filter((_,i)=>i!==Number(id))}),'Removed');closeSheet2()}}
+function rollBooks(){const to=addD(monday(today()),-1);if(to<=openDate()){toast('Books already start after last Sunday');return}
+ const c=S.cfg;const stock=blastStock(to);const nd=addD(to,1);
+ const parties=c.parties.map(p=>({...p,open:r2(partyBal(p.id,nd))}));const staff=c.staff.map(s=>({...s,open:r2(staffBal(s.id,nd))}));
+ safe(saveCfg({parties,staff,open:{...c.open,date:nd,cash:r2(cashAt(to)),diesel:r2(dieselStock(to)),stock}}),'Books closed up to '+dshort(to))}
+
+/* ================= render & events ================= */
+function render(){
+ const m=$('#main');
+ if(S.offline){m.innerHTML=`<h1>Mines daily book</h1><div class="note">This app keeps the mine's records online. Open it from Claude (signed in) to see and add entries.</div>`;return}
+ if(S.err&&!S.cfg){m.innerHTML=`<h1>Mines daily book</h1><div class="note">${esc(S.err)}</div>`;return}
+ if(!S.cfg){m.innerHTML=S.noCfg?`<h1>Mines daily book</h1><div class="note">The mine hasn't been set up yet. Ask the owner to finish setup.</div>`:'<p class="empty">Loading your mine\'s book…</p>';return}
+ $('#mineName').textContent=S.cfg.mine||'Daily book';
+ const ed=S.me.edit;if(!ed&&['week','reports','setup'].includes(S.view))S.view='home';
+ document.querySelectorAll('nav.bot button').forEach(b=>{b.hidden=!ed&&['week','reports','setup'].includes(b.dataset.v);b.classList.toggle('on',b.dataset.v===S.view)});
+ $('#nav').style.gridTemplateColumns=`repeat(${ed?5:2},minmax(0,1fr))`;
+ const sy=scrollY;const v=S.view;
+ m.innerHTML=(S.err?`<div class="note">${esc(S.err)}</div>`:'')+(v==='home'?vHome():v==='week'?vWeek():v==='add'?vAdd():v==='reports'?vReports():vSetup());
+ if(render.v===v)scrollTo(0,sy);render.v=v}
+function go(v){S.view=v;render();scrollTo(0,0);try{history.replaceState(null,'','#'+v)}catch(e){}}
+
+document.addEventListener('click',e=>{
+ const t=e.target.closest('button,li[data-id]');if(!t)return;
+ if(t.closest('#nav')){if(t.dataset.v)go(t.dataset.v);return}
+ if(t.id==='wPrev'){S.week=addD(S.week,-7);render();return}
+ if(t.id==='wNext'){S.week=addD(S.week,7);render();return}
+ if(t.dataset.go){go(t.dataset.go);return}
+ if(t.dataset.form==='rates'){openRates();return}
+ if(t.dataset.form){openForm(t.dataset.form);return}
+ if(t.dataset.rates){openRates(t.dataset.rates>today()?today():t.dataset.rates);return}
+ if(t.matches('li[data-id]')){const d=t.dataset.d,id=t.dataset.id,p=t.dataset.p==='1';const x=(p?S.priv:S.days)[d]?.e?.[id];if(!x)return;if(x.by&&x.by!==S.me.id&&!S.me.edit){toast('Only the person who added it or a manager can change this');return}if(x.k==='att'){openForm('att',{},d,'att');return}openForm(x.k,{...x,date:d},d,id,p);return}
+ if(t.id==='fClose'){closeForm();return}
+ if(t.id==='mClose'){closeSheet2();return}
+ if(t.id==='fMore'){submit(true);return}
+ if(t.id==='fDel'){if(t.dataset.sure!=='1'){t.dataset.sure='1';t.textContent='Tap again to delete';return}const{date,id,p}=F;closeForm();safe(del(date,id,p),'Deleted');return}
+ if(t.id==='allP'){for(const s of S.cfg.staff){const r=document.querySelector(`input[name="a_${CSS.escape(s.id)}"][value="P"]`);if(r)r.checked=true}return}
+ if(t.dataset.q!=null){const q=S.cfg.quick[t.dataset.q];$('#fItem').value=q.item;F.catManual=true;if([...$('#fCat').options].some(o=>o.value===q.cat))$('#fCat').value=q.cat;$('#fAmt').value=q.amt;catAuto(false);$('#fAmt').focus();$('#fAmt').select?.();return}
+ if(t.dataset.cat){$('#fCat').value=t.dataset.cat;F.catManual=true;catAuto(false);return}
+ if(t.dataset.newcat){const s=$('#fCat');s.value='__new';$('#newCat').hidden=false;$('#fNewCat').value=val('fItem').replace(/\b\w/g,c=>c.toUpperCase()).slice(0,40);F.catManual=true;catAuto(false);return}
+ if(t.dataset.newm){F.draft=capture();editMaster(t.dataset.newm,'',t.dataset.newm==='machine'?{type:'Hyva'}:undefined);return}
+ if(t.dataset.settle){const amt=num(t.dataset.amt);openForm('pay',{party:t.dataset.settle,amt:Math.abs(amt),dir:amt>0?'recv':'paid',mode:'bank',note:'Week of '+dshort(S.week)});return}
+ if(t.dataset.spay){openForm('spay',{staff:t.dataset.spay,amt:num(t.dataset.amt),type:'salary',mode:'cash'});return}
+ if(t.id==='pdfBtn'){const[f,to]=range();pdf(buildReport(S.rep.type,f,to),f,to);return}
+ if(t.id==='pdfWeek'){const w=S.week;pdf(buildReport('settle',w,addD(w,6)),w,addD(w,6));return}
+ if(t.id==='rAdd'){const p=val('rtParty');if(!p){toast('Choose a party first');return}rateTyped();R.extra.push({kind:segv('rtKind')||'s',party:p,mat:val('rtMat')});drawRates();return}
+ if(t.dataset.new){editMaster(t.dataset.new,'');return}
+ if(t.dataset.edit){editMaster(t.dataset.edit,t.dataset.id);return}
+ if(t.id==='sSave'){const o={...S.cfg.open,cash:num(val('sCash')),diesel:num(val('sDsl')),date:val('sDate')||S.cfg.open.date,stock:Object.fromEntries((S.cfg.blastItems||[]).map(i=>[i,num(val('sSt_'+i))]))};safe(saveCfg({open:o,dieselRate:num(val('sRate'))||S.cfg.dieselRate,mine:val('sMine')||S.cfg.mine}).then(subDays),'Saved');return}
+ if(t.id==='sRoll'){if(t.dataset.sure!=='1'){t.dataset.sure='1';t.textContent='Tap again to close the books';return}rollBooks();return}
+});
+document.addEventListener('submit',e=>{if(e.target.id==='theForm'){e.preventDefault();submit(false)}
+ if(e.target.id==='rForm'){e.preventDefault();rateTyped();const p={s:{},t:{}};for(const k in R.typed){const[kind,...rest]=k.split('|');const key=rest.join('|');if(has(R.typed[k]))p[kind][key]=num(R.typed[k])}
+  if(!Object.keys(p.s).length&&!Object.keys(p.t).length){const er=$('#fErr');er.textContent='Type at least one rate.';er.hidden=false;return}
+  const d=R.date;closeForm();safe(saveRates(d,p),'Rates saved for '+dshort(d))}});
+document.addEventListener('input',e=>{const t=e.target;if(!F)return;
+ if(t.id==='fItem'&&F.k==='exp')catAuto(true);
+ if(F.k==='pay'&&(t.id==='fKt'||t.id==='fKr'))uiForm();
+ if(F.k==='trip'&&t.id==='fRate'&&S.me.edit)uiForm()});
+document.addEventListener('change',e=>{const t=e.target;
+ if(t.name==='rPer'){S.rep.period=t.value;render();return}
+ if(t.id==='rType'){S.rep.type=t.value;render();return}
+ if(t.id==='rParty'){S.rep.party=t.value;render();return}
+ if(t.id==='rFrom'){S.rep.from=t.value;render();return}
+ if(t.id==='rTo'){S.rep.to=t.value;render();return}
+ if(t.id==='rDate'&&R){rateTyped();R.date=t.value||today();drawRates();return}
+ if(!F)return;
+ if(t.id==='fCat'){F.catManual=true;$('#newCat').hidden=t.value!=='__new';catAuto(false);return}
+ if(t.id==='fSaveRate'){F.rcTouched=true;return}
+ if(F.k==='blast'&&t.name==='fDir'){uiForm();return}
+ if(F.k==='pay'){uiForm();return}
+ if(F.k==='trip'&&(t.name==='fMat'||t.id==='fBuyer'||t.id==='fVeh'||t.id==='fDate')){uiForm();return}
+ if(t.id==='fDate'&&!F.id&&(F.k==='read'||F.k==='att')){F.date=t.value||today();drawForm();return}
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if($('#sheet2').innerHTML)closeSheet2();else if($('#sheet').innerHTML)closeForm()}});
+document.addEventListener('pointerdown',e=>{if(e.target.id==='sheetBg2')closeSheet2();else if(e.target.id==='sheetBg')closeForm()});
+const h=(location.hash||'').slice(1);if(['home','week','add','reports','setup'].includes(h))S.view=h;
+window.__mines=S;
+boot();
+}
+</script>
+
+</body></html>
