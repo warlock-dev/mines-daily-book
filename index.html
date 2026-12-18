@@ -15,7 +15,9 @@
   update:d=>{if(!store[p])return Promise.reject({code:'invalid_argument'});merge(store[p],clone(d));fire();return Promise.resolve()},
   delete:()=>{delete store[p];fire();return Promise.resolve()},acquire:()=>Promise.resolve({acquired:true}),onSnapshot(n){const s=()=>n(snapDoc(p));subs.push(s);s();return()=>{}}}}
  const db={doc,collection:c=>query(c,[])};
- const user={me:async()=>({id:'u_demo',name:'Demo visitor',isOwner:true,canEdit:true}),isOwner:async()=>true,canEdit:async()=>true,can:async()=>true,id:async()=>'u_demo'};
+ let uname='Owner';try{uname=localStorage.getItem('mines-user-name')||'Owner'}catch(e){}
+ window.__setName=n=>{uname=n;try{localStorage.setItem('mines-user-name',n)}catch(e){}};
+ const user={me:async()=>({id:'u_'+uname.toLowerCase().replace(/[^a-z0-9]+/g,''),name:uname,isOwner:true,canEdit:true}),isOwner:async()=>true,canEdit:async()=>true,can:async()=>true,id:async()=>'u_demo'};
  const dl={save:async r=>{const b=r.data instanceof Blob?r.data:new Blob([r.data]);const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=r.filename;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);return{status:'saved'}}};
  window.claude={use:async n=>n==='db'?db:n==='user'?user:n==='downloads'?dl:null};
 })();
@@ -151,6 +153,7 @@ tr.tot td{font-weight:700;border-top:2px solid var(--ink)}
 .rrow{display:grid;grid-template-columns:minmax(0,1fr) 7.5em;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}.rrow small{display:block;color:var(--mute);font-size:12px}
 #sheet2 .sheet{z-index:25}.lock{font-size:11px;font-weight:700;color:var(--red)}
 .seg label[hidden]{display:none}textarea{min-height:64px;resize:vertical}
+.lg{padding:10px 0;border-bottom:1px solid var(--line)}.lgt{display:flex;gap:6px;align-items:baseline;flex-wrap:wrap}.lgm{margin-left:auto;color:var(--mute);font-size:12px;font-weight:600}.lgx{margin-top:3px;font-size:14px;line-height:1.35;word-break:break-word}.lgb{font:800 10px Inter,sans-serif;text-transform:uppercase;letter-spacing:.5px;padding:2px 7px;border-radius:4px;color:#fff;background:#5a7380}.lgb.g{background:#0a8f4d}.lgb.a{background:#d98a00}.lgb.r{background:#e3120b}.lgb.b{background:#2e6f8e}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 
@@ -162,6 +165,7 @@ tr.tot td{font-weight:700;border-top:2px solid var(--ink)}
 <button data-v="add" class="add"><span class="plus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg></span>Add</button>
 <button data-v="reports"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h7M9 8h3"/></svg>Reports</button>
 <button data-v="setup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.1-1.2l2-1.6-2-3.4-2.4 1a7 7 0 0 0-2-1.2L14 3h-4l-.5 2.6a7 7 0 0 0-2 1.2l-2.4-1-2 3.4 2 1.6A7 7 0 0 0 5 12c0 .4 0 .8.1 1.2l-2 1.6 2 3.4 2.4-1a7 7 0 0 0 2 1.2L10 21h4l.5-2.6a7 7 0 0 0 2-1.2l2.4 1 2-3.4-2-1.6c.1-.4.1-.8.1-1.2z"/></svg>Setup</button>
+<button data-v="log"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Log</button>
 </nav>
 <div id="sheet"></div><div id="sheet2"></div>
 
@@ -334,11 +338,26 @@ let db=null,user=null,downloads=null;
 async function putDoc(coll,date,id,entry){const ref=db.doc(coll+'/'+date);
  try{await ref.update({e:{[id]:entry}})}catch(err){if(err?.code!=='invalid_argument')throw err;
   for(let i=0;i<6;i++){const l=await ref.acquire({holder:S.me.id||uid(),ttlMs:5000});if(l.acquired){const s=await ref.get();if(s.exists)await ref.update({e:{[id]:entry}});else await ref.set({date,e:{[id]:entry}});return}await new Promise(r=>setTimeout(r,800))}throw err}}
-async function put(date,id,entry,priv){entry={...entry,by:S.me.id||'',at:entry.at||Date.now()};const st=priv?S.priv:S.days;
+/* ---------- change log ---------- */
+const LAB={parties:'Parties',machines:'Vehicles & machines',staff:'Staff',cats:'Expense categories',materials:'Materials',blastItems:'Blasting items',quick:'Quick expenses',open:'Opening balances',mine:'Mine name'};
+function lineText(x){try{const l=line(x);return[l[0],l[1],l[2]].filter(Boolean).join(' · ')}catch(e){return KIND[x?.k]||''}}
+function auditLog(rec){if(!db)return;const ts=Date.now();const doc={ts,uid:S.me.id||'',who:S.me.name||'Someone',role:S.me.owner?'Owner':S.me.edit?'Manager':'Staff',...rec};const id=ts.toString(36)+uid().slice(0,4);
+ S.audit=[{id,...doc},...(S.audit||[])];if(S.view==='log')render();
+ try{Promise.resolve(db.doc((S.me.edit?'auditm/':'audit/')+id).set(doc)).catch(e=>console.error('audit',e))}catch(e){console.error(e)}}
+function cfgDiff(old,patch){const out=[];old=old||{};for(const k in patch){const a=old[k],b=patch[k],lab=LAB[k]||k;
+  if(Array.isArray(b)){const nm=x=>typeof x==='string'?x:(x.name||x.item||x.id);const A=new Map((a||[]).map(x=>[nm(x),JSON.stringify(x)])),B=new Map(b.map(x=>[nm(x),JSON.stringify(x)]));
+   const cut=l=>l.length>6?l.slice(0,6).join(', ')+' +'+(l.length-6)+' more':l.join(', ');
+   const add=[...B.keys()].filter(n=>!A.has(n)),rem=[...A.keys()].filter(n=>!B.has(n)),chg=[...B.keys()].filter(n=>A.has(n)&&A.get(n)!==B.get(n));
+   if(add.length)out.push(lab+': added '+cut(add));if(rem.length)out.push(lab+': removed '+cut(rem));if(chg.length)out.push(lab+': changed '+cut(chg))}
+  else if(JSON.stringify(a)!==JSON.stringify(b))out.push(lab+' updated')}return out}
+async function put(date,id,entry,priv,opt){opt=opt||{};entry={...entry,by:S.me.id||'',at:entry.at||Date.now()};const st=priv?S.priv:S.days;
+ const prevE=opt.prev||st[date]?.e?.[id];
+ if(db&&entry.k)auditLog({act:prevE?'edit':'add',kind:entry.k,date,p:priv?1:0,text:priv?'Owner-only entry':lineText(entry),...(prevE&&!priv?{from:lineText(prevE)}:{})});
  st[date]={...(st[date]||{date}),date,e:{...(st[date]?.e||{}),[id]:entry}};bump();render();if(db)await putDoc(priv?'private':'days',date,id,entry)}
-async function del(date,id,priv){const st=priv?S.priv:S.days;if(st[date]?.e){const e={...st[date].e};e[id]=null;st[date]={...st[date],e}}bump();render();if(db)await db.doc((priv?'private/':'days/')+date).update({e:{[id]:null}})}
-async function saveCfg(patch){S.cfg={...S.cfg,...patch};const{pub,fin}=splitCfg(S.cfg);S.pub=pub;S.fin=fin;bump();render();if(db){await db.doc('config/main').set(pub);if(S.me.edit)await db.doc('finance/main').set(fin)}}
-async function saveRates(date,patch){const cur=S.rates[date]||{date,s:{},t:{}};const nd={date,s:{...cur.s,...(patch.s||{})},t:{...cur.t,...(patch.t||{})}};S.rates[date]=nd;S.rateDates=Object.keys(S.rates).sort().reverse();bump();render();if(db)await db.doc('rates/'+date).set(nd)}
+async function del(date,id,priv,opt){const st=priv?S.priv:S.days;const gone=st[date]?.e?.[id];if(gone&&gone.k&&!(opt&&opt.silent)&&db)auditLog({act:'delete',kind:gone.k,date,p:priv?1:0,text:priv?'Owner-only entry':lineText(gone)});if(st[date]?.e){const e={...st[date].e};e[id]=null;st[date]={...st[date],e}}bump();render();if(db)await db.doc((priv?'private/':'days/')+date).update({e:{[id]:null}})}
+async function saveCfg(patch){const dif=cfgDiff(S.cfg,patch);if(dif.length)auditLog({act:'setup',kind:'setup',text:dif.join(' · ')});S.cfg={...S.cfg,...patch};const{pub,fin}=splitCfg(S.cfg);S.pub=pub;S.fin=fin;bump();render();if(db){await db.doc('config/main').set(pub);if(S.me.edit)await db.doc('finance/main').set(fin)}}
+async function saveRates(date,patch){const cur=S.rates[date]||{date,s:{},t:{}};
+ {const ch=[];for(const g of['s','t'])for(const k in(patch[g]||{})){const v=patch[g][k];if(cur[g]?.[k]!==v){const[p,m]=k.split('|');ch.push(`${pname(p)} ${m}${g==='t'?' transport':''} ₹${v}`)}}if(ch.length)auditLog({act:'rates',kind:'rates',date,text:ch.slice(0,8).join(' · ')+(ch.length>8?' +'+(ch.length-8)+' more':'')})}const nd={date,s:{...cur.s,...(patch.s||{})},t:{...cur.t,...(patch.t||{})}};S.rates[date]=nd;S.rateDates=Object.keys(S.rates).sort().reverse();bump();render();if(db)await db.doc('rates/'+date).set(nd)}
 function safe(p,ok){return Promise.resolve(p).then(()=>{if(ok)toast(ok)}).catch(e=>{console.error(e);toast(e?.code==='quota_exceeded'?'Storage full — ask the owner to close old books':'Could not save — check network and try again')})}
 
 let subFrom=null,unD=null,unP=null;
@@ -355,6 +374,8 @@ async function boot(){
  db.doc('config/main').onSnapshot(s=>{clearTimeout(t);if(s.exists){S.pub=s.data();S.err=null;mergeCfg();if(first){first=false;subDays()}else subDays()}else if(!s.metadata.fromCache){S.noCfg=true}render()},e=>{clearTimeout(t);S.err='Could not load the mine setup.';render()});
  if(S.me.edit){
   db.doc('finance/main').onSnapshot(s=>{S.fin=s.exists?s.data():null;mergeCfg();render()},e=>console.error(e));
+  {const parts={};const merge=()=>{S.audit=[].concat(...Object.values(parts)).sort((x,y)=>y.ts-x.ts);if(S.view==='log')render()};
+   for(const c of['audit','auditm'])db.collection(c).where('ts','>=',Date.now()-150*864e5).onSnapshot(snap=>{const a=[];for(const d of snap.docs){const v=d.data();if(v)a.push({id:d.id,...v})}parts[c]=a;merge()},e=>console.error(c,e))}
   db.collection('rates').onSnapshot(snap=>{const r={};for(const d of snap.docs){const v=d.data();if(v)r[d.id]=v}S.rates=r;S.rateDates=Object.keys(r).sort().reverse();bump();render()},e=>console.error(e))}
 }
 
@@ -584,10 +605,11 @@ async function submit(more){
  const x=r.x,ex=r.extra||{};
  if(k==='att'){const prev=S.days[r.date]?.e?.att;closeForm();await safe(put(r.date,'att',{...x,at:prev?.at}),'Attendance saved');return}
  const newP=!!ex.priv;
- if(id&&(old!==r.date||F.p!==newP))await safe(del(old,id,F.p));
+ const prevE=id?(F.p?S.priv:S.days)[old]?.e?.[id]:undefined;
+ if(id&&(old!==r.date||F.p!==newP))await safe(del(old,id,F.p,{silent:true}));
  const prevAt=id?(F.p?S.priv:S.days)[old]?.e?.[id]?.at:undefined;
  if(ex.newCat&&S.me.edit&&!(S.cfg.cats||[]).some(c=>c.name===ex.newCat.name))await safe(saveCfg({cats:[...(S.cfg.cats||[]),{name:ex.newCat.name,freq:ex.newCat.freq,kw:String(x.item||'').toLowerCase().match(/[a-z]{3,}/g)?.slice(0,3).join(',')||''}]}));
- await safe(put(r.date,id||uid(),{...x,at:prevAt},newP),id?'Updated':'Saved');
+ await safe(put(r.date,id||uid(),{...x,at:prevAt},newP,{prev:prevE}),id?'Updated':'Saved');
  if(ex.rates)await safe(saveRates(r.date,ex.rates));
  if(more){const keep={trip:{veh:x.veh,buyer:x.buyer,mat:x.mat},exp:{cat:x.cat},blast:x.dir==='in'?{dir:'in',party:x.party,inv:x.inv}:{dir:'use'}}[k]||{};openForm(k,keep,r.date)}else closeForm()}
 
@@ -723,6 +745,24 @@ async function pdf(R,from,to){
  if(downloads){try{await downloads.save({filename:name,data:blob});toast('PDF saved')}catch(e){if(e?.code!=='declined')toast(e?.code==='host_unavailable'?'This app can\'t save files — open the page in a browser':'Could not save the PDF')}}
  else{try{doc.save(name)}catch(e){toast('Downloads are not available here')}}}
 
+/* ---------- Change log ---------- */
+const ACT={add:['Added','g'],edit:['Edited','a'],delete:['Deleted','r'],rates:['Rates','b'],setup:['Setup','s']};
+const ymdOf=ts=>iso(new Date(ts));
+const hm=ts=>{const d=new Date(ts);let h=d.getHours();const m=String(d.getMinutes()).padStart(2,'0');return(h%12||12)+':'+m+' '+(h<12?'am':'pm')};
+function logRows(){const A=S.audit||[],f=S.logF||{};return A.filter(a=>(S.me.owner||!a.p)&&(!f.who||a.who===f.who)&&(!f.act||(f.act==='entry'?['add','edit','delete'].includes(a.act):a.act===f.act)))}
+function vLog(){const A=(S.audit||[]).filter(a=>S.me.owner||!a.p),f=S.logF||{};const who=[...new Set(A.map(a=>a.who))].sort();const rows=logRows().slice(0,400);
+ let h=`<h1>Change log</h1><p class="mute">Who changed what, and when. Kept for 5 months. Only the owner and managers can see this.</p>`;
+ if(window.__setName)h+=`<p class="mute">You are logged as <b>${esc(S.me.name||'Owner')}</b> · <a href="#" id="lgName">change name</a></p>`;
+ h+=`<div class="grid2"><label class="f">Who<select id="lgWho"><option value="">Everyone</option>${who.map(n=>`<option ${f.who===n?'selected':''}>${esc(n)}</option>`).join('')}</select></label><label class="f">What<select id="lgAct">${[['','Everything'],['entry','Entries'],['rates','Rates'],['setup','Setup']].map(([v,t])=>`<option value="${v}" ${(f.act||'')===v?'selected':''}>${t}</option>`).join('')}</select></label></div>`;
+ if(!rows.length)return h+`<p class="empty">No changes recorded yet. Every entry added, edited or deleted from now on will show here.</p>`;
+ h+=`<button class="sec" id="lgPdf" style="width:100%;margin:10px 0">Download PDF</button>`;
+ let day='';for(const a of rows){const d=ymdOf(a.ts);if(d!==day){day=d;h+=`<h2>${esc(dlong(d))}</h2>`}const[l,c]=ACT[a.act]||[a.act,'s'];
+  h+=`<div class="lg"><div class="lgt"><span class="lgb ${c}">${l}</span><b>${esc(a.who)}</b><span class="mute"> · ${esc(a.role||'')}</span><span class="lgm">${hm(a.ts)}</span></div><div class="lgx">${a.kind&&KIND[a.kind]?`<small>${esc(KIND[a.kind])}${a.date?' · '+esc(dshort(a.date)):''}</small><br>`:a.date?`<small>${esc(dshort(a.date))}</small><br>`:''}${esc(a.text||'')}${a.from?`<div class="mute"><small>was: ${esc(a.from)}</small></div>`:''}</div></div>`}
+ return h}
+function logPdf(){const rows=logRows();if(!rows.length){toast('Nothing to print');return}
+ const R={title:'Change log',kpis:[['Changes',String(rows.length)],['People',String(new Set(rows.map(r=>r.who)).size)]],sections:[{h:'Who changed what',head:['When','Who','Action','What'],rows:rows.map(a=>[dshort(ymdOf(a.ts))+' '+hm(a.ts),a.who+(a.role?' ('+a.role+')':''),(ACT[a.act]||[a.act])[0],((a.kind&&KIND[a.kind]?KIND[a.kind]+': ':'')+(a.text||'')+(a.from?'  [was: '+a.from+']':''))]),num:[]}]};
+ pdf(R,ymdOf(rows[rows.length-1].ts),ymdOf(rows[0].ts))}
+
 /* ---------- Setup ---------- */
 const FREQ={daily:'every day',weekly:'every week',monthly:'every month',occasional:'now and then',misc:'random'};
 function vSetup(){
@@ -780,17 +820,19 @@ function render(){
  if(S.err&&!S.cfg){m.innerHTML=`<h1>Mines daily book</h1><div class="note">${esc(S.err)}</div>`;return}
  if(!S.cfg){m.innerHTML=S.noCfg?`<h1>Mines daily book</h1><div class="note">The mine hasn't been set up yet. Ask the owner to finish setup.</div>`:'<p class="empty">Loading your mine\'s book…</p>';return}
  $('#mineName').textContent=S.cfg.mine||'Daily book';
- const ed=S.me.edit;if(!ed&&['week','reports','setup'].includes(S.view))S.view='home';
- document.querySelectorAll('nav.bot button').forEach(b=>{b.hidden=!ed&&['week','reports','setup'].includes(b.dataset.v);b.classList.toggle('on',b.dataset.v===S.view)});
- $('#nav').style.gridTemplateColumns=`repeat(${ed?5:2},minmax(0,1fr))`;
+ const ed=S.me.edit;if(!ed&&['week','reports','setup','log'].includes(S.view))S.view='home';
+ document.querySelectorAll('nav.bot button').forEach(b=>{b.hidden=!ed&&['week','reports','setup','log'].includes(b.dataset.v);b.classList.toggle('on',b.dataset.v===S.view)});
+ $('#nav').style.gridTemplateColumns=`repeat(${ed?6:2},minmax(0,1fr))`;
  const sy=scrollY;const v=S.view;
- m.innerHTML=(S.err?`<div class="note">${esc(S.err)}</div>`:'')+(v==='home'?vHome():v==='week'?vWeek():v==='add'?vAdd():v==='reports'?vReports():vSetup());
+ m.innerHTML=(S.err?`<div class="note">${esc(S.err)}</div>`:'')+(v==='home'?vHome():v==='week'?vWeek():v==='add'?vAdd():v==='reports'?vReports():v==='log'?vLog():vSetup());
  if(render.v===v)scrollTo(0,sy);render.v=v}
 function go(v){S.view=v;render();scrollTo(0,0);try{history.replaceState(null,'','#'+v)}catch(e){}}
 
 document.addEventListener('click',e=>{
+ if(e.target.id==='lgName'){e.preventDefault();const n=window.prompt('Your name (shown in the change log)',S.me.name||'');if(n&&n.trim()){window.__setName(n.trim());S.me.name=n.trim();$('#who').textContent=n.trim().split(' ')[0]+' · Owner';render()}return}
  const t=e.target.closest('button,li[data-id]');if(!t)return;
  if(t.closest('#nav')){if(t.dataset.v)go(t.dataset.v);return}
+ if(t.id==='lgPdf'){logPdf();return}
  if(t.id==='wPrev'){S.week=addD(S.week,-7);render();return}
  if(t.id==='wNext'){S.week=addD(S.week,7);render();return}
  if(t.dataset.go){go(t.dataset.go);return}
@@ -826,6 +868,7 @@ document.addEventListener('input',e=>{const t=e.target;if(!F)return;
  if(F.k==='pay'&&(t.id==='fKt'||t.id==='fKr'))uiForm();
  if(F.k==='trip'&&t.id==='fRate'&&S.me.edit)uiForm()});
 document.addEventListener('change',e=>{const t=e.target;
+ if(t.id==='lgWho'||t.id==='lgAct'){S.logF={...(S.logF||{}),[t.id==='lgWho'?'who':'act']:t.value};render();return}
  if(t.name==='rPer'){S.rep.period=t.value;render();return}
  if(t.id==='rType'){S.rep.type=t.value;render();return}
  if(t.id==='rParty'){S.rep.party=t.value;render();return}
