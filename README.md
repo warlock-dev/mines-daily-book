@@ -1,5 +1,5 @@
-# Mines daily book (demo)
+# Mines daily book
 
-Mobile-first daily book for a stone mine: trips, diesel, expenses, blasting invoices, daily rates and the Monday settlement.
+Mobile-first daily book for a stone mine: trips, diesel, expenses, blasting invoices, daily rates and the Monday settlement, with PDF reports.
 
-This site is a **demo with invented sample data**. Changes are kept only in your browser tab and are not saved.
+This web version saves everything in the browser it is opened in (local storage). Data stays on that device and browser only; it starts with sample data you can edit in Setup.
