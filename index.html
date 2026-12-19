@@ -1,25 +1,127 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>*{box-sizing:border-box}html,body{margin:0}</style><script>
-(function(){const SEED={"pub": {"mine": "My Mine", "parties": [], "machines": [], "staff": [], "cats": [{"name": "Staff Nasta & Fooding", "freq": "daily", "kw": "nasta,food,fooding,hotel,fish,chicken,chiken,meat,rice,tea,lunch,dinner,khana,egg"}, {"name": "Driver Road Exp + Fooding", "freq": "daily", "kw": "hyva,road,khorakhi,khalasi,driver"}, {"name": "Petrol (Bikes)", "freq": "daily", "kw": "petrol,bike,ms,fuel"}, {"name": "Weighbridge (Kanta)", "freq": "daily", "kw": "kanta,weighbridge,weigh"}, {"name": "Machine Repair & Spares", "freq": "weekly", "kw": "repair,mistry,mistri,spare,tyre,puncture,punture,bolt,filter,battery,welding,service,bucket,pipe,belt"}, {"name": "Labour Wages", "freq": "weekly", "kw": "labour,labor,mazdoor,helper,boulder man,drill man"}, {"name": "Baxis / Incentive", "freq": "weekly", "kw": "baxis,bakshis,bonus,tip,incentive"}, {"name": "Dadagiri / Donation", "freq": "weekly", "kw": "dadagiri,donation,chanda,puja,police,thana"}, {"name": "Road & Village Monthly", "freq": "monthly", "kw": "monthly,village,chapuriya,pradhan"}, {"name": "Lubricant & Oil", "freq": "occasional", "kw": "lubricant,mobil,oil,grease"}, {"name": "Medical", "freq": "occasional", "kw": "medicine,doctor,hospital,medical"}, {"name": "Miscellaneous", "freq": "misc", "kw": "other,extra,retail,misc"}, {"name": "Staff Salary & Advance", "freq": "old", "kw": ""}, {"name": "Cash Diesel", "freq": "old", "kw": ""}, {"name": "Diesel Pump Payment", "freq": "old", "kw": ""}, {"name": "Party / Weekly Settlement", "freq": "old", "kw": ""}, {"name": "Blasting Material", "freq": "old", "kw": ""}], "quick": [{"label": "Staff Nasta", "cat": "Staff Nasta & Fooding", "item": "Staff Nasta", "amt": 400}, {"label": "Bike Petrol", "cat": "Petrol (Bikes)", "item": "Bike Petrol", "amt": 100}], "materials": [{"name": "Boulder", "flow": "sell", "unit": "t"}, {"name": "Black Boulder", "flow": "sell", "unit": "t"}, {"name": "Mitti", "flow": "remove", "unit": "trip"}, {"name": "GSB", "flow": "sell", "unit": "t"}], "blastItems": ["Jora", "Kola", "Topi", "Roll", "Wire"], "open": {"date": "__TODAY__", "note": ""}}, "fin": {"parties": {}, "machines": {}, "staff": {}, "open": {"cash": 0, "diesel": 0, "stock": {}}, "dieselRate": 92.4}, "days": {}, "rates": {}};const KEY='mines-db-v2';let store=null;
- try{const s=localStorage.getItem(KEY);if(s)store=JSON.parse(s)}catch(e){}
- if(!store||!store['config/main']){const _d=new Date(),_t=_d.getFullYear()+'-'+String(_d.getMonth()+1).padStart(2,'0')+'-'+String(_d.getDate()).padStart(2,'0');SEED.pub.open.date=_t;store={};store['config/main']=SEED.pub;store['finance/main']=SEED.fin;
- for(const d in SEED.days)store['days/'+d]=SEED.days[d];for(const d in SEED.rates)store['rates/'+d]=SEED.rates[d]}
- let tm;const persist=()=>{clearTimeout(tm);tm=setTimeout(()=>{try{localStorage.setItem(KEY,JSON.stringify(store))}catch(e){}},50)};
- const subs=[];const clone=o=>JSON.parse(JSON.stringify(o));
- const merge=(a,b)=>{for(const k in b){if(b[k]&&b[k].__delete__){delete a[k]}else if(b[k]&&typeof b[k]==='object'&&!Array.isArray(b[k])&&a[k]&&typeof a[k]==='object')merge(a[k],b[k]);else a[k]=b[k]}return a};
- const snapDoc=p=>({id:p.split('/').pop(),exists:!!store[p],data:()=>store[p]&&clone(store[p]),metadata:{fromCache:false,hasPendingWrites:false}});
- const fire=()=>{persist();setTimeout(()=>subs.forEach(s=>s()),0)};
- function query(coll,f){return{where:(a,op,v)=>query(coll,[...f,[a,op,v]]),orderBy:()=>query(coll,f),limit:()=>query(coll,f),
-  _docs(){return Object.keys(store).filter(p=>p.startsWith(coll+'/')&&p.split('/').length===coll.split('/').length+1).filter(p=>f.every(([a,op,v])=>{const x=store[p][a];return op==='>='?x>=v:op==='<='?x<=v:op==='=='?x===v:true})).map(snapDoc)},
-  get(){return Promise.resolve({docs:this._docs()})},onSnapshot(n){const s=()=>n({docs:this._docs(),metadata:{fromCache:false}});subs.push(s);s();return()=>{}},doc:id=>doc(coll+'/'+id)}}
- function doc(p){return{id:p.split('/').pop(),path:p,get:()=>Promise.resolve(snapDoc(p)),set:d=>{store[p]=clone(d);fire();return Promise.resolve()},
-  update:d=>{if(!store[p])return Promise.reject({code:'invalid_argument'});merge(store[p],clone(d));fire();return Promise.resolve()},
-  delete:()=>{delete store[p];fire();return Promise.resolve()},acquire:()=>Promise.resolve({acquired:true}),onSnapshot(n){const s=()=>n(snapDoc(p));subs.push(s);s();return()=>{}}}}
- const db={doc,collection:c=>query(c,[])};
- let uname='Owner';try{uname=localStorage.getItem('mines-user-name')||'Owner'}catch(e){}
- window.__setName=n=>{uname=n;try{localStorage.setItem('mines-user-name',n)}catch(e){}};
- const user={me:async()=>({id:'u_'+uname.toLowerCase().replace(/[^a-z0-9]+/g,''),name:uname,isOwner:true,canEdit:true}),isOwner:async()=>true,canEdit:async()=>true,can:async()=>true,id:async()=>'u_demo'};
- const dl={save:async r=>{const b=r.data instanceof Blob?r.data:new Blob([r.data]);const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=r.filename;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);return{status:'saved'}}};
- window.claude={use:async n=>n==='db'?db:n==='user'?user:n==='downloads'?dl:null};
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>*{box-sizing:border-box}html,body{margin:0}</style><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script><script>
+/* ============================================================
+   FIRESTORE BACKEND  (replaces the old localStorage shim)
+   1) Paste your Firebase web config below.
+   2) Publish firestore.rules in the Firebase console.
+   ============================================================ */
+(function(){
+const FIREBASE_CONFIG={
+  apiKey:"PASTE_API_KEY",
+  authDomain:"PASTE_PROJECT_ID.firebaseapp.com",
+  projectId:"PASTE_PROJECT_ID",
+  storageBucket:"PASTE_PROJECT_ID.appspot.com",
+  messagingSenderId:"PASTE_SENDER_ID",
+  appId:"PASTE_APP_ID"
+};
+const SEED={"pub":{"mine":"My Mine","parties":[],"machines":[],"staff":[],"cats":[{"name":"Staff Nasta & Fooding","freq":"daily","kw":"nasta,food,fooding,hotel,fish,chicken,chiken,meat,rice,tea,lunch,dinner,khana,egg"},{"name":"Driver Road Exp + Fooding","freq":"daily","kw":"hyva,road,khorakhi,khalasi,driver"},{"name":"Petrol (Bikes)","freq":"daily","kw":"petrol,bike,ms,fuel"},{"name":"Weighbridge (Kanta)","freq":"daily","kw":"kanta,weighbridge,weigh"},{"name":"Machine Repair & Spares","freq":"weekly","kw":"repair,mistry,mistri,spare,tyre,puncture,punture,bolt,filter,battery,welding,service,bucket,pipe,belt"},{"name":"Labour Wages","freq":"weekly","kw":"labour,labor,mazdoor,helper,boulder man,drill man"},{"name":"Baxis / Incentive","freq":"weekly","kw":"baxis,bakshis,bonus,tip,incentive"},{"name":"Dadagiri / Donation","freq":"weekly","kw":"dadagiri,donation,chanda,puja,police,thana"},{"name":"Road & Village Monthly","freq":"monthly","kw":"monthly,village,chapuriya,pradhan"},{"name":"Lubricant & Oil","freq":"occasional","kw":"lubricant,mobil,oil,grease"},{"name":"Medical","freq":"occasional","kw":"medicine,doctor,hospital,medical"},{"name":"Miscellaneous","freq":"misc","kw":"other,extra,retail,misc"},{"name":"Staff Salary & Advance","freq":"old","kw":""},{"name":"Cash Diesel","freq":"old","kw":""},{"name":"Diesel Pump Payment","freq":"old","kw":""},{"name":"Party / Weekly Settlement","freq":"old","kw":""},{"name":"Blasting Material","freq":"old","kw":""}],"quick":[{"label":"Staff Nasta","cat":"Staff Nasta & Fooding","item":"Staff Nasta","amt":400},{"label":"Bike Petrol","cat":"Petrol (Bikes)","item":"Bike Petrol","amt":100}],"materials":[{"name":"Boulder","flow":"sell","unit":"t"},{"name":"Black Boulder","flow":"sell","unit":"t"},{"name":"Mitti","flow":"remove","unit":"trip"},{"name":"GSB","flow":"sell","unit":"t"}],"blastItems":["Jora","Kola","Topi","Roll","Wire"],"open":{"date":"__TODAY__","note":""}},"fin":{"parties":{},"machines":{},"staff":{},"open":{"cash":0,"diesel":0,"stock":{}},"dieselRate":92.4}};
+const LOCAL_KEY='mines-db-v2'; // where the old browser-only version saved its data
+
+/* ---------- sign-in / status screen ---------- */
+let gateHtml=null;
+function paintGate(){let g=document.getElementById('gate');if(gateHtml===null){g&&g.remove();return}
+ if(!g){g=document.createElement('div');g.id='gate';g.style.cssText='position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;padding:24px;background:var(--bg,#fff);color:var(--ink,#121212);font:16px/1.5 Inter,system-ui,sans-serif;color-scheme:light dark';document.body.appendChild(g)}
+ g.innerHTML='<div style="max-width:340px;text-align:center">'+gateHtml+'</div>'}
+function gate(h){gateHtml=h;if(document.body)paintGate();else document.addEventListener('DOMContentLoaded',paintGate,{once:true})}
+const btn='style="margin-top:16px;padding:12px 20px;border-radius:10px;border:0;background:var(--red,#e3120b);color:#fff;font:600 16px Inter,system-ui,sans-serif;cursor:pointer"';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const head='<h1 style="margin:0 0 8px;font-size:24px">Mines daily book</h1>';
+
+if(!window.firebase||/PASTE_/.test(FIREBASE_CONFIG.apiKey)){
+ gate(head+'<p>Firebase is not configured yet. Open <b>index.html</b> and paste your Firebase web config into <code>FIREBASE_CONFIG</code>.</p>');
+ window.claude={use:async()=>null};return}
+
+firebase.initializeApp(FIREBASE_CONFIG);
+const auth=firebase.auth(),fs=firebase.firestore(),FP=firebase.firestore.FieldPath;
+try{fs.enablePersistence({synchronizeTabs:true}).catch(()=>{})}catch(e){}   // keeps working with weak signal
+
+const sv=x=>x===undefined?null:JSON.parse(JSON.stringify(x));               // Firestore rejects undefined
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+
+/* ---------- Firestore adapter: same shape the app already uses ---------- */
+function wrapDoc(ref){return{id:ref.id,path:ref.path,
+ get:()=>ref.get(),
+ set:(d,o)=>ref.set(sv(d),o),
+ // update({e:{[id]:entry}}) must touch only e.<id>, not replace the whole "e" map
+ update:async d=>{const a=[];for(const k in d){const v=d[k];
+   if(v&&typeof v==='object'&&!Array.isArray(v)){for(const j in v)a.push(new FP(k,j),sv(v[j]))}else a.push(k,sv(v))}
+  try{await ref.update(...a)}catch(e){if(e&&e.code==='not-found')throw{code:'invalid_argument'};throw e}},
+ // create-or-replace ONE entry inside a day, safe if two people add at the same moment
+ setEntry:(date,id,entry)=>ref.set({date,e:{[id]:sv(entry)}},{mergeFields:['date',new FP('e',id)]}),
+ delete:()=>ref.delete(),
+ acquire:()=>Promise.resolve({acquired:true}),
+ onSnapshot:(n,e)=>ref.onSnapshot(n,e)}}
+function wrapQ(q){return{where:(a,op,v)=>wrapQ(q.where(a,op,v)),orderBy:()=>wrapQ(q),limit:()=>wrapQ(q),
+ get:()=>q.get(),onSnapshot:(n,e)=>q.onSnapshot(n,e)}}
+const db={doc:p=>wrapDoc(fs.doc(p)),collection:c=>wrapQ(fs.collection(c))};
+
+/* ---------- first run: create the book (or import what this browser already had) ---------- */
+async function seedIfEmpty(){
+ const s=await fs.doc('config/main').get({source:'server'});if(s.exists)return;
+ gate(head+'<p>Setting up your online book…</p>');
+ let store=null;try{const raw=localStorage.getItem(LOCAL_KEY);if(raw)store=JSON.parse(raw)}catch(e){}
+ if(!store||!store['config/main']){const sd=JSON.parse(JSON.stringify(SEED));sd.pub.open.date=today();
+  store={'config/main':sd.pub,'finance/main':sd.fin}}
+ const paths=Object.keys(store).filter(p=>p.split('/').length===2&&store[p]);
+ for(let i=0;i<paths.length;i+=400){const b=fs.batch();for(const p of paths.slice(i,i+400))b.set(fs.doc(p),sv(store[p]));await b.commit()}}
+
+/* ---------- passcode access (anonymous sign-in + shared 4-8 digit passcodes) ---------- */
+let me=null;
+const accessRef=u=>fs.doc('access/'+u.uid);
+const inp='style="display:block;width:100%;margin-top:12px;padding:12px;border-radius:10px;border:1px solid var(--line,#d3dde2);background:var(--card,#fff);color:inherit;font:16px Inter,system-ui,sans-serif;text-align:center;box-sizing:border-box"';
+let readyResolve;const ready=new Promise(r=>readyResolve=r);
+async function finish(u,a){
+ me={id:u.uid,name:a.name,role:a.role};
+ try{localStorage.setItem('mines-user-name',a.name)}catch(e){}
+ if(me.role==='owner'){try{await seedIfEmpty()}catch(e){console.error('seed',e)}}
+ gate(null);readyResolve()}
+function askPin(u,msg){
+ let nm='';try{nm=localStorage.getItem('mines-user-name')||''}catch(e){}
+ gate(head+'<p style="color:var(--mute,#5b6670)">Enter your name and passcode.</p>'
+  +'<input id="gName" '+inp+' placeholder="Your name" maxlength="40" autocomplete="name" value="'+esc(nm)+'">'
+  +'<input id="gPin" '+inp+' type="password" inputmode="numeric" pattern="[0-9]*" placeholder="Passcode" maxlength="8" autocomplete="off">'
+  +'<button '+btn+' id="gGo">Open book</button><p id="gErr" style="color:var(--red,#e3120b);font-size:14px">'+esc(msg||'')+'</p>');
+ const err=t=>{const m=document.getElementById('gErr');if(m)m.textContent=t};
+ const go=document.getElementById('gGo'),pinEl=document.getElementById('gPin');
+ let fails=0;
+ const submit=async()=>{
+  const name=document.getElementById('gName').value.trim(),pin=pinEl.value.trim();
+  if(!name)return err('Enter your name.');
+  if(!/^\d{4,8}$/.test(pin))return err('Passcode is 4 to 8 digits.');
+  go.disabled=true;err('Checking…');
+  try{
+   for(const role of['owner','manager','staff']){
+    try{await Promise.race([accessRef(u).set({role,pin,name}),new Promise((_,j)=>setTimeout(()=>j({code:'timeout'}),15000))]);
+     return finish(u,{role,name})}
+    catch(e){if(e.code!=='permission-denied')throw e}}
+   fails++;pinEl.value='';
+   if(fails>=5){err('Too many wrong tries. Wait 30 seconds.');setTimeout(()=>{fails=0;go.disabled=false;err('')},30000);return}
+   err('Wrong passcode.');
+  }catch(e){console.error(e);err(e.code==='timeout'||e.code==='unavailable'?'No internet. Try again when you have signal.':'Could not check the passcode ('+(e.code||e.message)+').')}
+  if(fails<5)go.disabled=false};
+ go.onclick=submit;pinEl.onkeydown=e=>{if(e.key==='Enter')submit()}}
+
+gate(head+'<p>Loading…</p>');
+auth.onAuthStateChanged(async u=>{
+ if(!u){try{await auth.signInAnonymously()}catch(e){console.error(e);gate(head+'<p>Could not start.</p><p style="color:var(--mute,#5b6670);font-size:14px">'+esc(e.code||e.message)+'<br>In Firebase, turn on Authentication → Sign-in method → Anonymous.</p><button '+btn+' onclick="location.reload()">Try again</button>')}return}
+ if(me)return;
+ let a=null;
+ try{const s=await accessRef(u).get();a=s.exists?s.data():null}
+ catch(e){console.error(e);gate(head+'<p>Could not load.</p><p style="color:var(--mute,#5b6670);font-size:14px">'+esc(e.code||e.message)+'<br>Check that firestore.rules is published.</p><button '+btn+' onclick="location.reload()">Try again</button>');return}
+ if(a){ // is this device still allowed? (passcode may have been changed since)
+  try{await fs.doc('config/main').get({source:'server'})}
+  catch(e){if(e.code==='permission-denied'){try{await accessRef(u).delete()}catch(_){}a=null;return askPin(u,'The passcode was changed. Enter the new one.')}}}
+ if(a)return finish(u,a);
+ askPin(u)});
+document.addEventListener('click',async e=>{if(me&&e.target.closest&&e.target.closest('#who')&&confirm('Lock the book on this phone? You will need the passcode again.')){
+ try{await accessRef(auth.currentUser).delete()}catch(_){}await auth.signOut();location.reload()}});
+
+/* ---------- what the app asks for ---------- */
+const user={
+ me:async()=>({id:me.id,name:me.name,isOwner:me.role==='owner',canEdit:me.role==='owner'||me.role==='manager'}),
+ isOwner:async()=>me.role==='owner',canEdit:async()=>me.role==='owner'||me.role==='manager',
+ can:async n=>n==='data.write'?me.role!=='viewer':true,id:async()=>me.id};
+const dl={save:async r=>{const b=r.data instanceof Blob?r.data:new Blob([r.data]);const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=r.filename;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);return{status:'saved'}}};
+window.claude={use:async n=>{await ready;return n==='db'?db:n==='user'?user:n==='downloads'?dl:null}};
 })();
 
 </script></head><body>
@@ -356,9 +458,7 @@ function suggest(text){
 
 /* ================= db ================= */
 let db=null,user=null,downloads=null;
-async function putDoc(coll,date,id,entry){const ref=db.doc(coll+'/'+date);
- try{await ref.update({e:{[id]:entry}})}catch(err){if(err?.code!=='invalid_argument')throw err;
-  for(let i=0;i<6;i++){const l=await ref.acquire({holder:S.me.id||uid(),ttlMs:5000});if(l.acquired){const s=await ref.get();if(s.exists)await ref.update({e:{[id]:entry}});else await ref.set({date,e:{[id]:entry}});return}await new Promise(r=>setTimeout(r,800))}throw err}}
+async function putDoc(coll,date,id,entry){await db.doc(coll+'/'+date).setEntry(date,id,entry)}
 /* ---------- change log ---------- */
 const LAB={parties:'Parties',machines:'Vehicles & machines',staff:'Staff',cats:'Expense categories',materials:'Materials',blastItems:'Blasting items',quick:'Quick expenses',open:'Opening balances',mine:'Mine name'};
 function lineText(x){try{const l=line(x);return[l[0],l[1],l[2]].filter(Boolean).join(' · ')}catch(e){return KIND[x?.k]||''}}
@@ -889,7 +989,7 @@ function rollBooks(){const to=addD(monday(today()),-1);if(to<=openDate()){toast(
 /* ================= render & events ================= */
 function render(){
  const m=$('#main');
- if(S.offline){m.innerHTML=`<h1>Mines daily book</h1><div class="note">This app keeps the mine's records online. Open it from Claude (signed in) to see and add entries.</div>`;return}
+ if(S.offline){m.innerHTML=`<h1>Mines daily book</h1><div class="note">Could not connect to the online book. Check your internet connection and reload the page.</div>`;return}
  if(S.err&&!S.cfg){m.innerHTML=`<h1>Mines daily book</h1><div class="note">${esc(S.err)}</div>`;return}
  if(!S.cfg){m.innerHTML=S.noCfg?`<h1>Mines daily book</h1><div class="note">The mine hasn't been set up yet. Ask the owner to finish setup.</div>`:'<p class="empty">Loading your mine\'s book…</p>';return}
  $('#mineName').textContent=S.cfg.mine||'Daily book';
