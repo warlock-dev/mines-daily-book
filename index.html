@@ -5,13 +5,14 @@
    2) Publish firestore.rules in the Firebase console.
    ============================================================ */
 (function(){
-const FIREBASE_CONFIG={
-  apiKey:"PASTE_API_KEY",
-  authDomain:"PASTE_PROJECT_ID.firebaseapp.com",
-  projectId:"PASTE_PROJECT_ID",
-  storageBucket:"PASTE_PROJECT_ID.appspot.com",
-  messagingSenderId:"PASTE_SENDER_ID",
-  appId:"PASTE_APP_ID"
+const firebaseConfig = {
+  apiKey: "AIzaSyC1foT36ITSATrVtO-sxzZ79q2sswcRQg0",
+  authDomain: "mine-book-4540a.firebaseapp.com",
+  projectId: "mine-book-4540a",
+  storageBucket: "mine-book-4540a.firebasestorage.app",
+  messagingSenderId: "427773803761",
+  appId: "1:427773803761:web:047508ef1e5a992640fd50",
+  measurementId: "G-5TH0Y46452"
 };
 const SEED={"pub":{"mine":"My Mine","parties":[],"machines":[],"staff":[],"cats":[{"name":"Staff Nasta & Fooding","freq":"daily","kw":"nasta,food,fooding,hotel,fish,chicken,chiken,meat,rice,tea,lunch,dinner,khana,egg"},{"name":"Driver Road Exp + Fooding","freq":"daily","kw":"hyva,road,khorakhi,khalasi,driver"},{"name":"Petrol (Bikes)","freq":"daily","kw":"petrol,bike,ms,fuel"},{"name":"Weighbridge (Kanta)","freq":"daily","kw":"kanta,weighbridge,weigh"},{"name":"Machine Repair & Spares","freq":"weekly","kw":"repair,mistry,mistri,spare,tyre,puncture,punture,bolt,filter,battery,welding,service,bucket,pipe,belt"},{"name":"Labour Wages","freq":"weekly","kw":"labour,labor,mazdoor,helper,boulder man,drill man"},{"name":"Baxis / Incentive","freq":"weekly","kw":"baxis,bakshis,bonus,tip,incentive"},{"name":"Dadagiri / Donation","freq":"weekly","kw":"dadagiri,donation,chanda,puja,police,thana"},{"name":"Road & Village Monthly","freq":"monthly","kw":"monthly,village,chapuriya,pradhan"},{"name":"Lubricant & Oil","freq":"occasional","kw":"lubricant,mobil,oil,grease"},{"name":"Medical","freq":"occasional","kw":"medicine,doctor,hospital,medical"},{"name":"Miscellaneous","freq":"misc","kw":"other,extra,retail,misc"},{"name":"Staff Salary & Advance","freq":"old","kw":""},{"name":"Cash Diesel","freq":"old","kw":""},{"name":"Diesel Pump Payment","freq":"old","kw":""},{"name":"Party / Weekly Settlement","freq":"old","kw":""},{"name":"Blasting Material","freq":"old","kw":""}],"quick":[{"label":"Staff Nasta","cat":"Staff Nasta & Fooding","item":"Staff Nasta","amt":400},{"label":"Bike Petrol","cat":"Petrol (Bikes)","item":"Bike Petrol","amt":100}],"materials":[{"name":"Boulder","flow":"sell","unit":"t"},{"name":"Black Boulder","flow":"sell","unit":"t"},{"name":"Mitti","flow":"remove","unit":"trip"},{"name":"GSB","flow":"sell","unit":"t"}],"blastItems":["Jora","Kola","Topi","Roll","Wire"],"open":{"date":"__TODAY__","note":""}},"fin":{"parties":{},"machines":{},"staff":{},"open":{"cash":0,"diesel":0,"stock":{}},"dieselRate":92.4}};
 const LOCAL_KEY='mines-db-v2'; // where the old browser-only version saved its data
