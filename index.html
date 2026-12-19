@@ -24,7 +24,7 @@
 
 </script></head><body>
 <title>Mines daily book</title>
-<meta name="claude:search" content="A mobile app for running a stone mine day to day: staff add expenses, boulder trips, diesel issue, machine readings, drill work, blasting stock and attendance from their phones. The owner sees a weekly dashboard, a Monday settlement sheet for every party and staff member, and downloads PDF reports. Works like a small mining ERP or digital cash book and register.">
+<meta name="claude:search" content="A mobile daily book for running a stone mine: staff add expenses, boulder and mitti trips, diesel, machine readings, blasting and attendance from their phones. The owner tops up the manager's cash and sees what was spent, tracks party dues and advances, settles every party on Monday, and downloads PDF reports. Works like a small mining ERP, cash book and ledger with a change log.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
@@ -162,6 +162,7 @@ tr.tot td{font-weight:700;border-top:2px solid var(--ink)}
 <nav class="bot" id="nav">
 <button data-v="home" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Home</button>
 <button data-v="week"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Monday</button>
+<button data-v="cash"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 7h15a3 3 0 0 1 3 3v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M3 7l12-4v4M16 14h2"/></svg>Cash</button>
 <button data-v="add" class="add"><span class="plus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg></span>Add</button>
 <button data-v="reports"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h7M9 8h3"/></svg>Reports</button>
 <button data-v="setup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.1-1.2l2-1.6-2-3.4-2.4 1a7 7 0 0 0-2-1.2L14 3h-4l-.5 2.6a7 7 0 0 0-2 1.2l-2.4-1-2 3.4 2 1.6A7 7 0 0 0 5 12c0 .4 0 .8.1 1.2l-2 1.6 2 3.4 2.4-1a7 7 0 0 0 2 1.2L10 21h4l.5-2.6a7 7 0 0 0 2-1.2l2.4 1 2-3.4-2-1.6c.1-.4.1-.8.1-1.2z"/></svg>Setup</button>
@@ -171,6 +172,23 @@ tr.tot td{font-weight:700;border-top:2px solid var(--ink)}
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+<style>
+/* layout fixes: header lines up with content; Add sits dead centre; strip rules only on the three cells */
+header.top{padding-left:0;padding-right:0}
+header.top .row{padding:0 max(4vw,16px,env(safe-area-inset-left,0px))}
+.strip div{border-top:0;padding-top:0}
+.strip>div{border-top:3px solid var(--ink);padding-top:6px}
+.strip .link.sm{font-size:12px;padding:2px 0 0;margin:0;text-align:left}
+nav.bot button[hidden]{display:none}
+@media (max-width:400px){nav.bot button{font-size:11px;letter-spacing:-.2px}}
+@media (max-width:340px){nav.bot button{font-size:10px;letter-spacing:-.3px;padding-left:0;padding-right:0}}
+.list .it.tot{border-top:2px solid var(--ink)}
+.list .it.sub{padding-left:14px;font-size:14px;color:var(--mute)}
+.obrow{padding:10px 0;border-bottom:1px solid var(--line)}
+.obn small{display:block;color:var(--mute);font-size:12px}
+.obsum{display:flex;gap:12px;align-items:center;justify-content:space-between;margin-top:14px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+.note.start ol{margin:6px 0 12px;padding-left:20px}
+</style>
 <script>
 {
 /* ================= helpers ================= */
@@ -205,7 +223,7 @@ const Mc=id=>S.cfg?.machines.find(m=>m.id===id);
 const St=id=>S.cfg?.staff.find(s=>s.id===id);
 const pname=id=>P(id)?.name||id||'—';
 const mname=id=>Mc(id)?.name||id||'—';
-const MODE={cash:'Cash book',bank:'Bank / UPI / owner',kind:'Boulders (in kind)',contra:'Adjusted with another party'};
+const MODE={cash:"Manager's cash",bank:'Online / bank (owner)',kind:'Boulders (in kind)',contra:'Adjusted with another party'};
 const SK=new Set(['paid','recv','paidkind','contra','contra2']);
 const PT={buyer:'Buyers',transporter:'Hyva & machine owners',vendor:'Shops & suppliers',blaster:'Blasting subcontractors'};
 const MATS=()=>memo('mats',()=>(S.cfg.materials||[]).map(m=>typeof m==='string'?{name:m,flow:'sell',unit:'t'}:m));
@@ -218,13 +236,13 @@ const blastAmt=x=>has(x.amt)?num(x.amt):num(x.q)*num(x.rate);
 /* ---- config = public part (names) + finance part (rates, balances) ---- */
 function mergeCfg(){const p=S.pub;if(!p)return;const f=S.fin||{};const g=(o,k,d)=>o&&o[k]!=null?o[k]:d;
  S.cfg={...p,
-  parties:p.parties.map(x=>({...x,open:g(f.parties?.[x.id],'open',x.open||0),chargeDiesel:g(f.parties?.[x.id],'cd',x.chargeDiesel||false)})),
+  parties:p.parties.map(x=>({...x,open:g(f.parties?.[x.id],'open',x.open||0),chargeDiesel:g(f.parties?.[x.id],'cd',x.chargeDiesel||false),openAdv:!!g(f.parties?.[x.id],'adv',x.openAdv||false)})),
   machines:p.machines.map(x=>({...x,rent:g(f.machines?.[x.id],'rent',x.rent||0),drill:g(f.machines?.[x.id],'drill',x.drill||0)})),
   staff:p.staff.map(x=>({...x,rate:g(f.staff?.[x.id],'rate',x.rate||0),open:g(f.staff?.[x.id],'open',x.open||0)})),
   open:{...(p.open||{}),...(f.open||{})},dieselRate:f.dieselRate!=null?f.dieselRate:(p.dieselRate||0)};bump()}
 function splitCfg(c){
- const pub={...c,parties:c.parties.map(({open,chargeDiesel,rates,...r})=>r),machines:c.machines.map(({rent,drill,last,...r})=>r),staff:c.staff.map(({rate,open,...r})=>r),open:{date:c.open?.date,note:c.open?.note||''}};delete pub.dieselRate;
- const fin={parties:Object.fromEntries(c.parties.map(p=>[p.id,{open:num(p.open),cd:!!p.chargeDiesel}])),machines:Object.fromEntries(c.machines.map(m=>[m.id,{rent:num(m.rent),drill:num(m.drill)}])),staff:Object.fromEntries(c.staff.map(s=>[s.id,{rate:num(s.rate),open:num(s.open)}])),open:{cash:num(c.open?.cash),diesel:num(c.open?.diesel),stock:c.open?.stock||{}},dieselRate:num(c.dieselRate)};
+ const pub={...c,parties:c.parties.map(({open,chargeDiesel,rates,openAdv,...r})=>r),machines:c.machines.map(({rent,drill,last,...r})=>r),staff:c.staff.map(({rate,open,...r})=>r),open:{date:c.open?.date,note:c.open?.note||''}};delete pub.dieselRate;
+ const fin={parties:Object.fromEntries(c.parties.map(p=>[p.id,{open:num(p.open),cd:!!p.chargeDiesel,adv:!!p.openAdv}])),machines:Object.fromEntries(c.machines.map(m=>[m.id,{rent:num(m.rent),drill:num(m.drill)}])),staff:Object.fromEntries(c.staff.map(s=>[s.id,{rate:num(s.rate),open:num(s.open)}])),open:{cash:num(c.open?.cash),diesel:num(c.open?.diesel),stock:c.open?.stock||{}},dieselRate:num(c.dieselRate)};
  return{pub,fin}}
 
 /* ================= entries ================= */
@@ -263,11 +281,11 @@ function partyLines(from,to){return memo('pl|'+from+'|'+to,()=>{
 const balAll=before=>memo('bal|'+before,()=>{const b={};for(const p of S.cfg.parties)b[p.id]=num(p.open);const L=partyLines(openDate(),addD(before,-1));for(const id in L)b[id]=(b[id]||0)+L[id].reduce((s,l)=>s+l.amt,0);return b});
 const partyBal=(pid,before)=>balAll(before)[pid]||0;
 /* advances: entries tagged adv. remR = advance received still unused, remG = advance given still unused */
-const advOf=(pid,before)=>memo('adv|'+pid+'|'+before,()=>{let r=0,g=0;for(const x of ents(openDate(),addD(before,-1)))if(x.k==='pay'&&x.adv&&x.party===pid&&(x.mode||'cash')!=='kind'&&x.mode!=='contra'){if(x.dir==='recv')r+=num(x.amt);else g+=num(x.amt)}
+const advOf=(pid,before)=>memo('adv|'+pid+'|'+before,()=>{let r=0,g=0;const pp=P(pid);if(pp?.openAdv){const o0=num(pp.open);if(o0<0)r-=o0;else g+=o0}for(const x of ents(openDate(),addD(before,-1)))if(x.k==='pay'&&x.adv&&x.party===pid&&(x.mode||'cash')!=='kind'&&x.mode!=='contra'){if(x.dir==='recv')r+=num(x.amt);else g+=num(x.amt)}
  const B=partyBal(pid,before),B0=B+r-g;return{r,g,remR:Math.max(0,r-Math.max(0,B0)),remG:Math.max(0,g-Math.max(0,-B0)),B}});
 
 function cashFlow(x){
- if(x.k==='in')return num(x.amt);
+ if(x.k==='in')return x.back?-num(x.amt):num(x.amt);
  if(x.k==='exp')return-num(x.amt);
  if(x.k==='pay'&&(x.mode||'cash')==='cash')return x.dir==='recv'?num(x.amt):-num(x.amt);
  if(x.k==='spay'&&x.mode!=='bank')return-num(x.amt);
@@ -383,8 +401,8 @@ async function boot(){
 }
 
 /* ================= display ================= */
-const KIND={exp:'Expense',trip:'Trip',dout:'Diesel issue',din:'Diesel received',read:'Machine reading',drill:'Drill work',blast:'Blasting',att:'Attendance',in:'Cash in',pay:'Party payment',spay:'Staff payment'};
-const ABBR={exp:'EXP',trip:'TRP',dout:'DSL',din:'D+',read:'HR',drill:'DRL',blast:'BLS',att:'ATT',in:'IN',pay:'PAY',spay:'STF'};
+const KIND={exp:'Expense',trip:'Trip',dout:'Diesel issue',din:'Diesel received',read:'Machine reading',drill:'Drill work',blast:'Blasting',att:'Attendance',in:'Top-up',pay:'Party payment',spay:'Staff payment'};
+const ABBR={exp:'EXP',trip:'TRP',dout:'DSL',din:'D+',read:'HR',drill:'DRL',blast:'BLS',att:'ATT',in:'TOP',pay:'PAY',spay:'STF'};
 function line(x){
  switch(x.k){
   case'exp':return[x.item||x.cat,x.cat,'−'+rs(x.amt)];
@@ -395,7 +413,7 @@ function line(x){
   case'drill':return[mname(x.m),`${x.holes} holes × ${x.ft} ft`,r2(num(x.holes)*num(x.ft))+' ft'];
   case'blast':return x.dir==='in'?[`${x.item} invoice${x.inv?' '+x.inv:''}`,pname(x.party)+(x.rate?' @ '+x.rate:''),'+'+x.q]:[x.item+' used',x.party?'For '+pname(x.party):'Blasting','−'+x.q];
   case'att':{const v=Object.values(x.m||{});return['Attendance',`${v.filter(a=>a==='P').length} present · ${v.filter(a=>a==='H').length} half · ${v.filter(a=>a==='A').length} absent`,'']}
-  case'in':return['Cash in from '+(x.party?pname(x.party):x.from||'—'),x.note||'Cash book','+'+rs(x.amt)];
+  case'in':return x.back?['Cash handed back to '+(x.from||'Owner'),x.note||"From manager's cash",'−'+rs(x.amt)]:[x.party?'Cash from '+pname(x.party):'Top-up from '+(x.from||'Owner'),x.note||"Into manager's cash",'+'+rs(x.amt)];
   case'pay':{let sub=MODE[x.mode||'cash'];if(x.mode==='kind')sub=`${x.mat||'Boulder'} ${r2(x.t)} t @ ${x.rate}`;if(x.mode==='contra')sub='Set off with '+pname(x.via);if(x.inv)sub+=' · inv '+x.inv;if(x.note)sub+=' · '+x.note;return[(x.dir==='recv'?(x.adv?'Advance received from ':'Received from '):(x.adv?'Advance paid to ':'Paid to '))+pname(x.party),sub,(x.dir==='recv'?'+':'−')+rs(x.amt)]}
   case'spay':return[(x.type==='adv'?'Advance to ':'Salary to ')+(St(x.staff)?.name||'—'),x.mode==='bank'?'Bank':'Cash','−'+rs(x.amt)];
  }return[KIND[x.k]||x.k,'','']}
@@ -412,14 +430,14 @@ function vHome(){
  const cats=Object.entries(o.byCat).sort((a,b)=>b[1]-a[1]);
  const bal=balAll(addD(t,1));const dues=S.cfg.parties.map(p=>{const b=bal[p.id]||0,ad=advOf(p.id,addD(t,1));return{id:p.id,collect:Math.max(0,b-ad.remG),topay:Math.max(0,-b-ad.remR),advR:ad.remR,advG:ad.remG}}).filter(d=>d.collect>=1||d.topay>=1||d.advR>=1||d.advG>=1).sort((a,b)=>Math.max(b.collect,b.topay,b.advR,b.advG)-Math.max(a.collect,a.topay,a.advR,a.advG)).slice(0,8);
  const un=unratedNames(o);
- return`${weekbar()}
+ return`${startCard()}${weekbar()}
  <div class="hero"><div class="kpis">
   <div class="kpi"><div class="l">Boulder sold</div><div class="fig">${inr(o.tonnes,1)} t</div><div class="s">${inr(o.trips)} trips${o.mitti?' · '+inr(o.mitti)+' mitti trips':''}</div></div>
   <div class="kpi"><div class="l">Sales value</div><div class="fig">${rs(o.sales)}</div><div class="s">${un.length?'some rates missing':'at the daily rates'}</div></div>
   <div class="kpi"><div class="l">Total cost</div><div class="fig">${rs(o.cost)}</div><div class="s">cash expenses ${rs(o.expCost)}</div></div>
   <div class="kpi ${o.profit>=0?'pos':'neg'}"><div class="l">Profit (est.)</div><div class="fig">${rs(o.profit)}</div><div class="s">sales − all costs</div></div>
  </div>
- <div class="strip"><div><div class="l">Cash in hand</div><div class="v">${rs(cashAt(end))}</div></div><div><div class="l">Diesel used</div><div class="v">${inr(o.dOut)} L</div></div><div><div class="l">Diesel stock</div><div class="v">${inr(dieselStock(end))} L</div></div></div></div>
+ <div class="strip"><div><div class="l">Manager's cash</div><div class="v ${cashAt(end)<0?'due':''}">${rs(cashAt(end))}</div><button class="link sm" data-go="cash">Top-ups &amp; spending ›</button></div><div><div class="l">Diesel used</div><div class="v">${inr(o.dOut)} L</div></div><div><div class="l">Diesel stock</div><div class="v">${inr(dieselStock(end))} L</div></div></div></div>
  ${un.length?`<div class="note"><b>No rate for</b> ${esc(un.slice(0,4).join(', '))}${un.length>4?' and '+(un.length-4)+' more':''}. Those trips count as ₹0 until you set the rate. <button class="link" data-rates="${esc(t)}">Set today's rates</button></div>`:`<div style="margin-top:10px"><button class="link" data-rates="${esc(t)}">Set today's rates</button></div>`}
  <div class="cols"><div><h2>Tonnes by day</h2>${bars(days.map(d=>[dlong(d),o.byDay[d]||0,inr(o.byDay[d]||0,1)+' t']))}</div>
  <div><h2>Where the money went</h2>${cats.length?bars(cats.map(([k,v])=>[k,v,rs(v)]),'r'):'<p class="empty">No expenses this week.</p>'}</div></div>
@@ -464,7 +482,7 @@ function plTable(o){return`<div class="tblw"><table><tbody>${plRows(o).map(([k,v
 
 /* ---------- Add ---------- */
 const ICON={exp:'<path d="M4 7h16v12H4z"/><path d="M4 11h16M8 15h3"/>',trip:'<path d="M2 16V8h11v8M13 11h5l3 3v2h-8"/><circle cx="6" cy="17" r="2"/><circle cx="17" cy="17" r="2"/>',dout:'<path d="M6 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16M4 21h14M16 9h2a2 2 0 0 1 2 2v5a1 1 0 0 0 2 0V8l-3-3"/>',din:'<path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z"/>',read:'<circle cx="12" cy="13" r="8"/><path d="M12 13l4-3M12 5V3"/>',drill:'<path d="M12 2v14M8 6h8M10 16l2 6 2-6"/>',blast:'<path d="M12 2l2 6 6-2-4 5 5 4-6 1 1 6-4-4-4 4 1-6-6-1 5-4-4-5 6 2z"/>',att:'<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3 3-5 6-5s6 2 6 5M16 11l2 2 4-4"/>',in:'<path d="M12 19V5M5 12l7-7 7 7"/>',pay:'<path d="M3 7h18v10H3z"/><circle cx="12" cy="12" r="2.5"/>',spay:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>',rates:'<path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/>'};
-const TILES=[['exp','Expense','Fooding, petrol, kanta, repair',0],['trip','Trip','Boulder, mitti, any material',0],['dout','Diesel issue','Litres to each machine',0],['read','Machine reading','Poclain hours',0],['att','Attendance','Present / half / absent',0],['din','Diesel received','Into tank or a vehicle',0],['drill','Drill work','Holes and feet',0],['blast','Blasting','Used today · invoices',0],['rates','Daily rates','Per party & material',1],['pay','Party payment','Cash, bank, boulders, set-off',1],['in','Cash in','Top-up to cash book',1],['spay','Staff payment','Salary or advance',1]];
+const TILES=[['exp','Expense','Fooding, petrol, kanta, repair',0],['trip','Trip','Boulder, mitti, any material',0],['dout','Diesel issue','Litres to each machine',0],['read','Machine reading','Poclain hours',0],['att','Attendance','Present / half / absent',0],['din','Diesel received','Into tank or a vehicle',0],['drill','Drill work','Holes and feet',0],['blast','Blasting','Used today · invoices',0],['rates','Daily rates','Per party & material',1],['pay','Party payment','Cash, bank, boulders, set-off',1],['in','Top-up','Owner gives cash to manager',1],['spay','Staff payment','Salary or advance',1]];
 function vAdd(){const ed=S.me.edit;return`<h1>Add an entry</h1><p class="mute">Pick what happened. Today's date fills in by itself.</p><div class="tiles">${TILES.filter(t=>!t[3]||ed).map(([k,t,s])=>`<button data-form="${k}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">${ICON[k]}</svg><span><b>${t}</b><br><small>${s}</small></span></button>`).join('')}</div>
  <h2>Recent entries</h2>${feed(ents(addD(today(),-2),today()).reverse().slice(0,30))}`}
 
@@ -512,7 +530,7 @@ function drawForm(){
  else if(k==='read'){body=`${fDate(date)}${fSel('fM','Machine',S.cfg.machines.filter(m=>m.meter==='hr').map(m=>[m.id,m.name]),x.m)}<div class="grid2">${fNum('fO','Opening',x.o)}${fNum('fC','Closing',x.c)}</div>`}
  else if(k==='din'){body=`${fDate(date)}${partySel('fParty','From (pump / supplier)',x.party||L.dinParty,'Pump / tanker',['vendor','blaster'])}
   <label class="f">Filled into<select id="fTo"><option value="">Our diesel tank (stock)</option>${opt(S.cfg.machines.map(m=>[m.id,m.name+(m.owner?' · '+pname(m.owner):'')]),x.to)}</select></label>
-  ${ed?`<div class="grid2">${fNum('fL','Litres',x.l)}${fNum('fRate','Rate ₹ per litre',x.rate||S.cfg.dieselRate)}</div>${fSeg('fCash','Paid',[['1','Cash from cash book'],['0','On credit / later']],x.cash?'1':'0')}`:fNum('fL','Litres',x.l)}`}
+  ${ed?`<div class="grid2">${fNum('fL','Litres',x.l)}${fNum('fRate','Rate ₹ per litre',x.rate||S.cfg.dieselRate)}</div>${fSeg('fCash','Paid',[['1',"From manager's cash"],['0','On credit / later']],x.cash?'1':'0')}`:fNum('fL','Litres',x.l)}`}
  else if(k==='drill'){body=`${fDate(date)}${fSel('fM','Drill',S.cfg.machines.filter(m=>m.type==='Drill').map(m=>[m.id,m.name+(m.owner?' · rented':' · own')]),x.m||L.drill)}<div class="grid2">${fNum('fH','Holes',x.holes)}${fNum('fFt','Feet per hole',x.ft??L.ft??10)}</div>${fTxt('fNote','Note',x.note,'optional')}`}
  else if(k==='blast'){const items=S.cfg.blastItems||[];
   body=`${fDate(date)}${fSeg('fDir','Type',ed?[['use','Used today'],['in','Invoice received']]:[['use','Used today']],x.dir||'use')}
@@ -521,17 +539,17 @@ function drawForm(){
   <div id="boxUse">${partySel('fPartyU','For subcontractor (optional)',x.dir==='in'?'':x.party,'—',['blaster','vendor'])}</div>
   <div id="boxInv" hidden>${partySel('fPartyI','Blasting subcontractor',x.dir==='in'?x.party:L.blaster,'Choose subcontractor',['blaster','vendor'])}${fTxt('fInv','Invoice number',x.inv||L.inv,'as printed on the bill')}<div class="grid2">${fNum('fRate','Rate per unit (₹)',x.rate)}${fNum('fAmtB','Invoice amount (₹)',has(x.amt)?x.amt:'','qty × rate')}</div><p class="mute" style="font-size:13px;margin:6px 0 0">Add one line per item. Use “Save &amp; add more” to keep the same invoice number.</p></div>`}
  else if(k==='att'){const cur=S.days[date]?.e?.att?.m||{};body=`${fDate(date)}<div style="display:flex;gap:8px;margin-top:12px"><button type="button" class="sec" id="allP" style="flex:1">Everyone present</button></div>${S.cfg.staff.map(s=>`<div class="arow"><span><b>${esc(s.name)}</b><br><small class="mute">${esc(s.role)}</small></span><div class="seg">${[['P','P'],['H','½'],['A','A']].map(([v,t])=>`<label><input type="radio" name="a_${esc(s.id)}" value="${v}" ${cur[s.id]===v?'checked':''}><span>${t}</span></label>`).join('')}</div></div>`).join('')}`}
- else if(k==='in'){body=`${fDate(date)}${partySel('fParty','Received from (party)',x.party,'Owner / other')}${fTxt('fFrom','If not a party — from',x.from,'e.g. Owner','')}${fNum('fAmt','Amount (₹)',x.amt)}${fTxt('fNote','Note',x.note,'optional')}`}
- else if(k==='pay'){const md=x.mode||'cash';
+ else if(k==='in'){body=`${fDate(date)}${fSeg('fBack','Which way',[['0','Owner → manager (top-up)'],['1','Manager → owner (handed back)']],x.back?'1':'0')}${fNum('fAmt','Amount (₹)',x.amt)}${fTxt('fFrom','Owner / person',x.from||'Owner','e.g. Owner')}${x.party?partySel('fParty','Cash from party (older entry)',x.party,'None'):''}${fTxt('fNote','Note',x.note,'optional — e.g. UPI to manager')}<p class="mute" style="font-size:13px;margin-top:10px">A customer paying you online is not a top-up. Record that under Party payment → We received → Online / bank.</p>`}
+ else if(k==='pay'){const md=x.mode||(x.dir==='recv'?'bank':'cash');
   body=`${fDate(date)}${fSeg('fDir','Type',[['paid','We paid'],['recv','We received']],x.dir||'paid')}${partySel('fParty','Party',x.party,'Choose party')}
-  <div class="f" style="margin-top:12px"><span style="font-size:14px;font-weight:600;color:var(--mute)">Settled by</span><div class="seg">${[['cash','Cash book'],['bank','Bank / UPI / owner'],['kind','Boulders'],['contra','Set-off with a party']].map(([v,t])=>`<label data-mode="${v}"><input type="radio" name="fMode" value="${v}" ${v===md?'checked':''}><span>${t}</span></label>`).join('')}</div></div>
+  <div class="f" style="margin-top:12px"><span style="font-size:14px;font-weight:600;color:var(--mute)">Settled by</span><div class="seg">${[['cash',"Manager's cash"],['bank','Online / bank (owner)'],['kind','Boulders'],['contra','Set-off with a party']].map(([v,t])=>`<label data-mode="${v}"><input type="radio" name="fMode" value="${v}" ${v===md?'checked':''}><span>${t}</span></label>`).join('')}</div><p class="mute" id="modeHint" style="font-size:13px;margin:6px 0 0"></p></div>
   <div id="boxAmt">${fNum('fAmt','Amount (₹)',x.amt)}<label class="chk"><input type="checkbox" id="fAdv" ${x.adv?'checked':''}> Advance — paid before the goods / work (adjusts against future bills)</label></div>
   <div id="boxKind" hidden class="rbox"><p class="mute" style="font-size:13px;margin:10px 0 0">Payment made by sending boulders at an agreed rate. It counts as a sale and clears the dues.</p>${fSel('fKm','Material',MATS().filter(m=>m.flow==='sell').map(m=>[m.name,m.name]),x.mat||'Boulder')}<div class="grid2">${fNum('fKt','Tonnes sent',x.t)}${fNum('fKr','Agreed rate ₹/t',x.rate)}</div><p id="kAmt" class="due" style="margin:8px 0 0;font-weight:700"></p></div>
   <div id="boxContra" hidden class="rbox"><p class="mute" style="font-size:13px;margin:10px 0 0">The party below pays this party on our behalf, or owes us less. No cash moves in our book, but both accounts change.</p>${partySel('fVia','Settled through (party who pays / is owed)',x.via,'Choose party')}${fNum('fAmtC','Amount (₹)',x.mode==='contra'?x.amt:'')}</div>
   <div id="boxInvRef" hidden>${fSel('fInvRef','Against invoice',[['','On account']],x.inv)}</div>
   ${fTxt('fNote','Note / reference',x.note,'e.g. UPI ref, challan no.')}
   ${S.me.owner?`<label class="chk"><input type="checkbox" id="fPriv" ${F.p?'checked':''}> Owner only — hide this entry from managers</label>`:''}`}
- else if(k==='spay'){body=`${fDate(date)}${fSel('fStaff','Staff',S.cfg.staff.map(s=>[s.id,s.name+' · '+s.role]),x.staff,'Choose person')}${fSeg('fType','Type',[['salary','Weekly salary'],['adv','Advance']],x.type||'salary')}${fNum('fAmt','Amount (₹)',x.amt)}${fSeg('fMode','Through',[['cash','Cash book'],['bank','Bank / owner']],x.mode||'cash')}`}
+ else if(k==='spay'){body=`${fDate(date)}${fSel('fStaff','Staff',S.cfg.staff.map(s=>[s.id,s.name+' · '+s.role]),x.staff,'Choose person')}${fSeg('fType','Type',[['salary','Weekly salary'],['adv','Advance']],x.type||'salary')}${fNum('fAmt','Amount (₹)',x.amt)}${fSeg('fMode','Through',[['cash',"Manager's cash"],['bank','Online / by owner']],x.mode||'cash')}`}
  const batch=(k==='dout'||k==='read')&&!id;
  $('#sheet').innerHTML=`<div class="sheet" id="sheetBg"><div role="dialog" aria-modal="true" aria-labelledby="sheetT"><div class="sh"><h2 id="sheetT">${id?'Edit ':''}${KIND[k]}</h2><button type="button" class="link" id="fClose">Close</button></div><form id="theForm" novalidate>${body}<p id="fErr" class="due" hidden></p>
  <div class="ft">${id&&k!=='att'?`<button type="button" id="fDel">Delete</button>`:''}${!id&&!batch&&k!=='att'?`<button type="button" class="sec" id="fMore">Save &amp; add more</button>`:''}<button class="pri" type="submit">Save</button></div></form></div></div>`;
@@ -552,9 +570,11 @@ function uiForm(){if(!F)return;const k=F.k;
    if(!F.rcTouched)$('#fSaveRate').checked=need}}
  if(k==='exp'){catAuto(false)}
  if(k==='blast'){const d=segv('fDir');$('#boxInv').hidden=d!=='in';$('#boxUse').hidden=d==='in'}
- if(k==='pay'){const dir=segv('fDir'),mode=segv('fMode');
+ if(k==='pay'){const dir=segv('fDir');const setM=v=>{const r=document.querySelector('input[name=fMode][value='+v+']');if(r)r.checked=true};
+  if(!F.id&&!F.modeTouched&&F.lastDir!==undefined&&F.lastDir!==dir)setM(dir==='recv'?'bank':'cash');F.lastDir=dir;const mode=segv('fMode');
   document.querySelectorAll('[data-mode=kind],[data-mode=contra]').forEach(l=>l.hidden=dir==='recv');
-  if(dir==='recv'&&(mode==='kind'||mode==='contra'))document.querySelector('input[name=fMode][value=cash]').checked=true;
+  if(dir==='recv'&&(mode==='kind'||mode==='contra'))setM('bank');
+  {const mm=segv('fMode'),hn=$('#modeHint');if(hn)hn.textContent=mm==='cash'?(dir==='recv'?"Goes into the manager's cash.":"Comes out of the manager's cash."):mm==='bank'?(dir==='recv'?"Paid online to you. The manager's cash doesn't change.":"Paid online or by you. The manager's cash doesn't change."):''}
   const m=segv('fMode');$('#boxKind').hidden=m!=='kind';$('#boxContra').hidden=m!=='contra';$('#boxAmt').hidden=m==='kind'||m==='contra';
   if(m==='kind')$('#kAmt').textContent=num(val('fKt'))&&num(val('fKr'))?'Value '+rs(num(val('fKt'))*num(val('fKr'))):'';
   const pt=P(val('fParty'))?.type;const bx=$('#boxInvRef');if(pt==='blaster'&&dir!=='recv'){const cur=val('fInvRef')||F.x.inv||'';bx.hidden=false;bx.innerHTML=fSel('fInvRef','Against invoice',invOptions(val('fParty')),cur)}else bx.hidden=true}}
@@ -595,7 +615,7 @@ function collect(){
  else if(k==='blast'){const d=segv('fDir')||'use';x={k,dir:d,item:segv('fItem'),q:num(val('fQ'))};if(!x.q)return err('Enter quantity.');
   if(d==='in'){x.party=val('fPartyI');x.inv=val('fInv');x.rate=num(val('fRate'));const a=has(val('fAmtB'))?num(val('fAmtB')):x.q*x.rate;x.amt=r2(a);if(!x.party)return err('Choose the subcontractor.');if(!x.inv)return err('Enter the invoice number.');if(!x.amt)return err('Enter the rate or the invoice amount.');remember('blaster',x.party);remember('inv',x.inv)}else x.party=val('fPartyU')}
  else if(k==='att'){const m={};for(const s of S.cfg.staff){const v=segv('a_'+s.id);if(v)m[s.id]=v}if(!Object.keys(m).length)return err('Mark at least one person.');x={k,m}}
- else if(k==='in'){x={k,party:val('fParty'),from:val('fFrom'),amt:num(val('fAmt')),note:val('fNote')};if(!x.amt)return err('Enter the amount.');if(!x.party&&!x.from)x.from='Owner'}
+ else if(k==='in'){x={k,back:segv('fBack')==='1'?1:0,party:val('fParty'),from:val('fFrom')||'Owner',amt:num(val('fAmt')),note:val('fNote')};if(!x.amt)return err('Enter the amount.');if(x.back)x.party=''}
  else if(k==='pay'){const md=segv('fMode')||'cash';x={k,dir:segv('fDir'),party:val('fParty'),mode:md,note:val('fNote')};if(!x.party)return err('Choose the party.');
   if(md==='kind'){x.mat=val('fKm');x.t=num(val('fKt'));x.rate=num(val('fKr'));x.amt=r2(x.t*x.rate);if(!x.t||!x.rate)return err('Enter tonnes and the agreed rate.')}
   else if(md==='contra'){x.via=val('fVia');x.amt=num(val('fAmtC'));if(!x.via)return err('Choose the party it is settled through.');if(x.via===x.party)return err('Choose a different party.');if(!x.amt)return err('Enter the amount.')}
@@ -641,7 +661,7 @@ const PERIODS=[['today','Today'],['yesterday','Yesterday'],['thisweek','This wee
 function range(){const t=today(),p=S.rep.period;const m0=t.slice(0,8)+'01';
  if(p==='today')return[t,t];if(p==='yesterday'){const y=addD(t,-1);return[y,y]}if(p==='thisweek')return[monday(t),t];if(p==='lastweek'){const w=addD(monday(t),-7);return[w,addD(w,6)]}
  if(p==='thismonth')return[m0,t];if(p==='lastmonth'){const e=addD(m0,-1);return[e.slice(0,8)+'01',e]}return[S.rep.from||addD(t,-6),S.rep.to||t]}
-const RTYPES=[['summary','Summary & profit'],['diesel','Diesel'],['cash','Cash book'],['exp','Expenses by category'],['trips','Trips by material'],['rates','Daily rates & tonnage'],['party','Party statement'],['dues','Dues & advances'],['trail','Settlement trail'],['machinery','Own vs rented machinery'],['blast','Blasting subcontract'],['machines','Machine hours & drill'],['staff','Staff attendance & wages'],['settle','Monday settlement']];
+const RTYPES=[['summary','Summary & profit'],['diesel','Diesel'],['cash',"Manager's cash book"],['exp','Expenses by category'],['trips','Trips by material'],['rates','Daily rates & tonnage'],['party','Party statement'],['dues','Dues & advances'],['trail','Settlement trail'],['machinery','Own vs rented machinery'],['blast','Blasting subcontract'],['machines','Machine hours & drill'],['staff','Staff attendance & wages'],['settle','Monday settlement']];
 function buildReport(type,from,to){
  const o=summary(from,to);const R={title:RTYPES.find(r=>r[0]===type)[1],sections:[],kpis:[]};const sec=(h,head,rows,foot,num)=>R.sections.push({h,head,rows,foot,num:num||head.map((_,i)=>i).filter(i=>i>0)});
  const N=(v,dp=0)=>inr(v,dp);const modeSum=(pid,kinds,md)=>(partyLines(from,to)[pid]||[]).filter(l=>kinds.includes(l.kind)&&(!md||l.mode===md)).reduce((s,l)=>s+Math.abs(l.amt),0);
@@ -651,7 +671,7 @@ function buildReport(type,from,to){
   sec('Sales by buyer',['Buyer','Tonnes'],Object.entries(o.byBuyer).map(([b,t])=>[pname(b),N(t,2)]),['Total',N(o.tonnes,2)]);
   sec('Expenses by category',['Category','Amount'],Object.entries(o.byCat).sort((a,b)=>b[1]-a[1]).map(([c,v])=>[c,N(v)]),['Total',N(o.exp)]);
   sec('Diesel',['Item','Litres'],[['Received',N(o.dIn)],['Issued to machines',N(o.dOut)],['Stock at end',N(dieselStock(to))]]);
-  sec('Cash book',['Item','Amount'],[['Opening',N(cashAt(addD(from,-1)))],['Cash in',N(o.E.reduce((s,x)=>s+Math.max(0,cashFlow(x)),0))],['Cash out',N(-o.E.reduce((s,x)=>s+Math.min(0,cashFlow(x)),0))],['Closing',N(cashAt(to))]])}
+  sec("Manager's cash",['Item','Amount'],[['Opening',N(cashAt(addD(from,-1)))],['Cash in',N(o.E.reduce((s,x)=>s+Math.max(0,cashFlow(x)),0))],['Cash out',N(-o.E.reduce((s,x)=>s+Math.min(0,cashFlow(x)),0))],['Closing',N(cashAt(to))]])}
  else if(type==='diesel'){const byM={};for(const x of o.E){if(x.k==='dout'||(x.k==='din'&&x.to))(byM[x.k==='dout'?x.m:x.to]??={l:0,h:0}).l+=num(x.l);if(x.k==='read')(byM[x.m]??={l:0,h:0}).h+=num(x.c)-num(x.o)}
   R.kpis=[['Received',N(o.dIn)+' L'],['Issued',N(o.dOut)+' L'],['Stock now',N(dieselStock(to))+' L']];
   sec('Diesel by machine / vehicle',['Machine','Litres','Hours','Litres / hour'],Object.entries(byM).filter(([,v])=>v.l).sort((a,b)=>b[1].l-a[1].l).map(([m,v])=>[mname(m),N(v.l),v.h?N(v.h,1):'',v.h?(v.l/v.h).toFixed(1):'']),['Total',N(o.dOut),'','']);
@@ -659,10 +679,12 @@ function buildReport(type,from,to){
   sec('Day by day',['Date','Received','Issued','Stock'],Object.keys(days).sort().map(d=>[dshort(d),N(days[d].i),N(days[d].o),N(dieselStock(d))]));
   sec('Diesel received',['Date','From','Into','Litres','Rate'],o.E.filter(x=>x.k==='din').map(x=>[dshort(x.date),x.party?pname(x.party):x.from||'',x.to?mname(x.to):'Tank',N(x.l),x.rate?N(x.rate,2):'']));
   sec('Issue register',['Date','Machine','Litres'],o.E.filter(x=>x.k==='dout').map(x=>[dshort(x.date),mname(x.m),N(x.l)]))}
- else if(type==='cash'){const rows=[];let d=from;while(d<=to){const E=o.E.filter(x=>x.date===d);const inn=E.reduce((s,x)=>s+Math.max(0,cashFlow(x)),0),out=-E.reduce((s,x)=>s+Math.min(0,cashFlow(x)),0);if(inn||out)rows.push([dshort(d),N(cashAt(addD(d,-1))),N(inn),N(out),N(cashAt(d))]);d=addD(d,1)}
-  R.kpis=[['Opening',rs(cashAt(addD(from,-1)))],['Closing',rs(cashAt(to))]];
-  sec('Daily cash book',['Date','Opening','Cash in','Spent','Closing'],rows);
-  sec('All cash entries',['Date','Particular','In','Out'],o.E.filter(x=>cashFlow(x)).map(x=>{const f=cashFlow(x);const[a,b]=line(x);return[dshort(x.date),a+(b&&x.k==='exp'?' · '+b:''),f>0?N(f):'',f<0?N(-f):'']}))}
+ else if(type==='cash'){const rows=[];let d=from;while(d<=to){const q=cashParts(d,d);const out=q.exp+q.pout+q.staff+q.dsl+q.back+Math.max(0,-q.other),oin=q.pin+Math.max(0,q.other);if(q.topup||oin||out)rows.push([dshort(d),N(cashAt(addD(d,-1))),N(q.topup),N(oin),N(out),N(cashAt(d))]);d=addD(d,1)}
+  const cq=cashParts(from,to);
+  R.kpis=[['Opening',rs(cashAt(addD(from,-1)))],['Top-ups',rs(cq.topup)],['Spent',rs(cq.exp+cq.pout+cq.staff+cq.dsl)],['Closing',rs(cashAt(to))]];
+  sec('Day by day',['Date','Opening','Top-up','From parties','Out','Closing'],rows);
+  if(cq.onIn||cq.onOut)sec('Not through the manager',['Item','Amount'],[['Received online / bank (to owner)',N(cq.onIn)],['Paid online / by owner',N(cq.onOut)]]);
+  sec("Every entry in the manager's cash",['Date','Particular','In','Out'],o.E.filter(x=>cashFlow(x)).map(x=>{const f=cashFlow(x);const[a,b]=line(x);return[dshort(x.date),a+(b&&x.k==='exp'?' · '+b:''),f>0?N(f):'',f<0?N(-f):'']}),null,[2,3])}
  else if(type==='exp'){const cats=Object.entries(o.byCat).sort((a,b)=>b[1]-a[1]);const fq=Object.fromEntries((S.cfg.cats||[]).map(c=>[c.name,c.freq]));
   R.kpis=[['Total spent',rs(o.exp)],['Entries',String(o.E.filter(x=>x.k==='exp').length)]];
   const grp={daily:'Daily regular',weekly:'Weekly regular',monthly:'Monthly',occasional:'Occasional',misc:'Miscellaneous',old:'Other / old'};
@@ -773,6 +795,46 @@ function logPdf(){const rows=logRows();if(!rows.length){toast('Nothing to print'
  const R={title:'Change log',kpis:[['Changes',String(rows.length)],['People',String(new Set(rows.map(r=>r.who)).size)]],sections:[{h:'Who changed what',head:['When','Who','Action','What'],rows:rows.map(a=>[dshort(ymdOf(a.ts))+' '+hm(a.ts),a.who+(a.role?' ('+a.role+')':''),(ACT[a.act]||[a.act])[0],((a.kind&&KIND[a.kind]?KIND[a.kind]+': ':'')+(a.text||'')+(a.from?'  [was: '+a.from+']':''))]),num:[]}]};
  pdf(R,ymdOf(rows[rows.length-1].ts),ymdOf(rows[0].ts))}
 
+/* ---------- Manager's cash ---------- */
+function cashParts(from,to){const o={topup:0,back:0,pin:0,exp:0,pout:0,staff:0,dsl:0,other:0,byCat:{},ups:[],onIn:0,onInBy:{},onOut:0,kind:0,contra:0};
+ for(const x of ents(from,to)){const f=cashFlow(x),a=num(x.amt);
+  if(x.k==='in'){if(x.back)o.back+=a;else if(x.party)o.pin+=a;else{o.topup+=a;o.ups.push(x)}}
+  else if(x.k==='exp'){o.exp+=a;const c=x.cat||'Miscellaneous';o.byCat[c]=(o.byCat[c]||0)+a}
+  else if(x.k==='pay'){const md=x.mode||'cash';if(md==='cash'){if(x.dir==='recv')o.pin+=a;else o.pout+=a}else if(md==='bank'){if(x.dir==='recv'){o.onIn+=a;if(x.party)o.onInBy[x.party]=(o.onInBy[x.party]||0)+a}else o.onOut+=a}else if(md==='kind')o.kind+=a;else if(md==='contra')o.contra+=a}
+  else if(x.k==='spay'){if(x.mode==='bank')o.onOut+=a;else o.staff+=a}
+  else if(x.k==='din'&&x.cash)o.dsl+=-f;
+  else if(f)o.other+=f}
+ return o}
+function vCash(){const w=S.week,e=addD(w,6),t=today(),end=e<t?e:t;const o=cashParts(w,end);const open=cashAt(addD(w,-1)),close=cashAt(end);
+ const row=(l,v,sign,cls)=>`<div class="it"><span>${l}</span><b class="${cls||''}">${sign}${rs(v)}</b></div>`;
+ const spent=o.exp+o.pout+o.staff+o.dsl;const cats=Object.entries(o.byCat).sort((a,b)=>b[1]-a[1]);const onBy=Object.entries(o.onInBy).sort((a,b)=>b[1]-a[1]);
+ let h=`<h1>Manager's cash</h1><p class="mute">The cash the manager holds to run the mine. You top it up and he spends it. Money customers pay online to you never passes through his hands, so it is shown separately at the bottom.</p>${weekbar()}
+ <div class="hero"><div class="kpis"><div class="kpi ${close<0?'neg':''}"><div class="l">${e<t?'With manager on '+esc(dshort(e)):'With manager now'}</div><div class="fig">${rs(close)}</div><div class="s">opening ${rs(open)}</div></div>
+ <div class="kpi"><div class="l">Top-ups</div><div class="fig">${rs(o.topup)}</div><div class="s">${o.ups.length} this week</div></div>
+ <div class="kpi"><div class="l">Spent</div><div class="fig">${rs(spent)}</div><div class="s">expenses, wages, payments</div></div></div></div>`;
+ if(close<0)h+=`<div class="note"><b>The manager's book is ${rs(-close)} below zero.</b> He has spent more than the book shows he was given. Usually a top-up or a cash receipt hasn't been entered yet.</div>`;
+ h+=`<div class="grid2" style="margin-top:12px"><button class="pri" data-topup="0">＋ Top up manager</button><button class="sec" data-topup="1">Cash handed back</button></div>
+ <h2>This week, line by line</h2><div class="list">${row('Opening balance',open,'')}${row('Top-ups from owner',o.topup,'+ ','cr')}${o.pin?row('Cash received from parties',o.pin,'+ ','cr'):''}${row('Expenses',o.exp,'− ','due')}${o.pout?row('Paid to parties in cash',o.pout,'− ','due'):''}${o.staff?row('Staff wages &amp; advances',o.staff,'− ','due'):''}${o.dsl?row('Diesel bought for cash',o.dsl,'− ','due'):''}${o.back?row('Handed back to owner',o.back,'− ','due'):''}${o.other?row('Other',Math.abs(o.other),o.other>0?'+ ':'− '):''}<div class="it tot"><span><b>Closing balance</b></span><b class="${close<0?'due':''}">${rs(close)}</b></div></div>
+ <div class="cols"><div><h2>Where the cash went</h2>${cats.length?bars(cats.map(([k,v])=>[k,v,rs(v)]),'r'):'<p class="empty">No expenses this week.</p>'}</div><div><h2>Top-ups</h2>${o.ups.length?feed([...o.ups].sort((a,b)=>a.date<b.date?1:-1)):'<p class="empty">No top-ups this week.</p>'}</div></div>
+ <h2>Money that didn't go through the manager</h2><div class="list">${row('Received online / bank (to you)',o.onIn,'+ ','cr')}${onBy.map(([id,v])=>`<div class="it sub"><span>${esc(pname(id))}</span><span>${rs(v)}</span></div>`).join('')}${o.onOut?row('Paid online / by you',o.onOut,'− '):''}${o.kind?row('Paid in boulders',o.kind,''):''}${o.contra?row('Set off between parties',o.contra,''):''}</div>
+ <button class="sec" id="cashPdf" style="width:100%;margin-top:14px">Download cash book PDF</button>`;
+ return h}
+function startCard(){if(!S.me.edit)return'';if(S.cfg.parties.length&&allEnts().length)return'';
+ return`<div class="note start"><b>Getting started</b><ol><li>Setup → add your parties, vehicles and staff.</li><li>Setup → Opening balances: the manager's cash on the start date, diesel in the tank, and what each party owes or has paid in advance.</li><li>Add → Top-up whenever you give the manager cash. Then add the daily entries.</li></ol><button class="pri" data-go="setup">Open Setup</button></div>`}
+/* ---------- Opening balances ---------- */
+const OPT_P=[['owe_us','They owe us'],['we_owe','We owe them'],['adv_in','Advance from them'],['adv_out','Advance to them']];
+const OPT_S=[['due','Wages we owe them'],['adv','Advance they have taken']];
+const openKind=p=>{const o=num(p.open);return o>0?(p.openAdv?'adv_out':'owe_us'):o<0?(p.openAdv?'adv_in':'we_owe'):'owe_us'};
+const openSet=(amt,kind)=>{const v=Math.abs(num(amt));return{open:(kind==='we_owe'||kind==='adv_in')?-v:v,openAdv:(kind==='adv_in'||kind==='adv_out')&&v>0}};
+const openAmt=o=>num(o)?Math.abs(num(o)):'';
+function openSummary(){const c=S.cfg;let ou=0,wo=0,ai=0,ao=0;for(const p of c.parties){const o=num(p.open);if(o>0)p.openAdv?ao+=o:ou+=o;else if(o<0)p.openAdv?ai-=o:wo-=o}
+ const parts=[ou&&'They owe us '+rs(ou),wo&&'We owe them '+rs(wo),ai&&'Advances held '+rs(ai),ao&&'Advances given '+rs(ao)].filter(Boolean);return parts.length?parts.join(' · '):'None entered yet'}
+function openSheet(){const c=S.cfg;
+ const pr=c.parties.map(p=>`<div class="obrow"><div class="obn"><b>${esc(p.name)}</b><small>${esc(PT[p.type]||p.type)}</small></div><div class="grid2">${fNum('oa_'+p.id,'Amount (₹)',openAmt(p.open))}${fSel('ok_'+p.id,'Which way',OPT_P,openKind(p))}</div></div>`).join('');
+ const sr=c.staff.map(s=>`<div class="obrow"><div class="obn"><b>${esc(s.name)}</b><small>${esc(s.role||'')}</small></div><div class="grid2">${fNum('sa_'+s.id,'Amount (₹)',openAmt(s.open))}${fSel('sk_'+s.id,'Which way',OPT_S,num(s.open)<0?'adv':'due')}</div></div>`).join('');
+ sheet2(`<div class="sh"><h2>Opening balances</h2><button type="button" class="link" id="mClose">Close</button></div><form id="obForm" novalidate><p class="mute" style="font-size:14px">What each party and staff member owed, or had paid in advance, on the morning of <b>${esc(dlong(openDate()))}</b>. Leave it blank if nothing was pending.</p>${c.parties.length?'<h3>Parties</h3>'+pr:'<p class="empty">No parties yet. Add them under Setup → Parties first.</p>'}${c.staff.length?'<h3>Staff</h3>'+sr:''}<div class="ft"><button class="pri" type="submit">Save opening balances</button></div></form>`);
+ $('#obForm').onsubmit=e=>{e.preventDefault();const parties=c.parties.map(p=>({...p,...openSet(val('oa_'+p.id),val('ok_'+p.id))}));const staff=c.staff.map(s=>({...s,open:(val('sk_'+s.id)==='adv'?-1:1)*Math.abs(num(val('sa_'+s.id)))}));safe(saveCfg({parties,staff}),'Opening balances saved');closeSheet2()}}
+
 /* ---------- Setup ---------- */
 const FREQ={daily:'every day',weekly:'every week',monthly:'every month',occasional:'now and then',misc:'random'};
 function vSetup(){
@@ -780,9 +842,10 @@ function vSetup(){
  const sec=(t,list,addKey,fmt,label)=>`<h2>${t}</h2><div class="list">${list.map(fmt).join('')}</div>${ed?`<button class="sec" data-new="${addKey}" style="margin-top:10px">Add ${label||addKey}</button>`:''}`;
  return`<h1>Setup</h1><p class="mute">Names here fill every drop-down. Add a vehicle, material, party or category any time.</p>
  <label class="f">Mine name<input id="sMine" value="${esc(c.mine||'')}"></label>
- <h2>Opening balances</h2><div class="note">Books start on <b>${esc(dlong(o.date||today()))}</b> with cash ${rs(o.cash)} and diesel ${inr(o.diesel)} L. Everything after that date is counted from entries.</div>
- <div class="grid2">${fNum('sCash','Opening cash (₹)',o.cash)}${fNum('sDsl','Opening diesel (L)',o.diesel)}</div><div class="grid2"><label class="f">Books start on<input type="date" id="sDate" value="${esc(o.date||today())}"></label>${fNum('sRate','Diesel rate (₹/L)',c.dieselRate)}</div>
- <div class="grid2">${(c.blastItems||[]).map(i=>fNum('sSt_'+i,i+' in stock',o.stock?.[i])).join('')}</div><button class="pri" id="sSave" style="margin-top:12px;width:100%">Save balances</button>
+ <h2>Opening balances</h2><div class="note">Enter where things stood on the morning the books start. The app counts everything from that day on. Entries dated before it are ignored.</div>
+ <div class="grid2"><label class="f">Books start on<input type="date" id="sDate" value="${esc(o.date||today())}"></label>${fNum('sCash',"Manager's cash that morning (₹)",o.cash)}</div><div class="grid2">${fNum('sDsl','Diesel in tank (L)',o.diesel)}${fNum('sRate','Diesel rate (₹/L)',c.dieselRate)}</div>
+ <div class="grid2">${(c.blastItems||[]).map(i=>fNum('sSt_'+i,i+' in stock',o.stock?.[i])).join('')}</div><button class="pri" id="sSave" style="margin-top:12px;width:100%">Save</button>
+ <div class="obsum"><div><b>Party &amp; staff opening balances</b><br><small class="mute">${esc(openSummary())}</small></div>${ed?'<button class="sec" id="sOpenAll">Enter</button>':''}</div>
  <button class="sec" id="sRoll" style="margin-top:8px;width:100%">Close books up to last Sunday</button><p class="mute" style="font-size:13px">Closing the books carries cash, diesel, blasting stock and every party and staff balance forward to a new start date. It keeps the app fast after many months.</p>
  ${sec('Parties',c.parties,'party',p=>`<div class="it"><span><b>${esc(p.name)}</b><small>${esc(PT[p.type]||p.type)}${p.chargeDiesel?' · diesel charged':''}</small></span><button class="link" data-edit="party" data-id="${esc(p.id)}">Edit</button></div>`)}
  ${sec('Materials',MATS(),'material',m=>`<div class="it"><span><b>${esc(m.name)}</b><small>${m.flow==='sell'?'Sold':m.flow==='remove'?'Removed (mitti katai)':'Received / bought'} · counted by ${m.unit==='trip'?'trip':'tonne'}</small></span><button class="link" data-edit="material" data-id="${esc(m.name)}">Edit</button></div>`)}
@@ -795,9 +858,9 @@ function sheet2(html){$('#sheet2').innerHTML=`<div class="sheet" id="sheetBg2"><
 function closeSheet2(){$('#sheet2').innerHTML='';if(F)drawForm()}
 function editMaster(kind,id,preset){
  const c=S.cfg;const isNew=id==null||id==='';let x,body;
- if(kind==='party'){x=c.parties.find(p=>p.id===id)||{name:'',type:'buyer',open:0};body=`${fTxt('mName','Name',x.name)}${fSeg('mType','Type',Object.entries(PT),x.type)}${fNum('mOpen','Opening balance (+ owes you, − you owe)',x.open)}${fSeg('mTerms','How they pay',[['credit','Weekly settlement'],['advance','Pays upfront (advance)']],x.terms||'credit')}${fSeg('mCD','Charge diesel given to their vehicles',[['1','Yes'],['0','No']],x.chargeDiesel?'1':'0')}<p class="mute" style="font-size:13px">Sale and transport rates are set daily from Daily rates.</p>`}
+ if(kind==='party'){x=c.parties.find(p=>p.id===id)||{name:'',type:'buyer',open:0};body=`${fTxt('mName','Name',x.name)}${fSeg('mType','Type',Object.entries(PT),x.type)}<div class="grid2">${fNum('mOpenA','Opening balance (₹)',openAmt(x.open))}${fSel('mOpenK','Which way',OPT_P,openKind(x))}</div>${fSeg('mTerms','How they pay',[['credit','Weekly settlement'],['advance','Pays upfront (advance)']],x.terms||'credit')}${fSeg('mCD','Charge diesel given to their vehicles',[['1','Yes'],['0','No']],x.chargeDiesel?'1':'0')}<p class="mute" style="font-size:13px">Sale and transport rates are set daily from Daily rates.</p>`}
  else if(kind==='machine'){x=c.machines.find(m=>m.id===id)||{name:'',type:'Hyva',meter:'',owner:'',rent:0,drill:0,...(preset||{})};body=`${fTxt('mName','Name or number',x.name,'e.g. 8123 Hyva')}${fSel('mType','Type',['Hyva','Poclain','JCB','Drill','Tractor','Tanker','Other'].map(t=>[t,t]),x.type)}${fSeg('mMeter','Hour meter',[['hr','Yes'],['','No']],x.meter||'')}${fSel('mOwner','Rented from (leave as Own if it is yours)',c.parties.map(p=>[p.id,p.name]),x.owner,'Own (our machine)')}<div class="grid2">${fNum('mRent','Rent ₹ per hour',x.rent||'')}${fNum('mDrill','Drill ₹ per foot',x.drill||'')}</div><p class="mute" style="font-size:13px">Hyva transport is paid per tonne from the daily rates. It shows up in diesel, trips and readings straight away.</p>`}
- else if(kind==='staff'){x=c.staff.find(s=>s.id===id)||{name:'',role:'',rate:300,open:0};body=`${fTxt('mName','Name',x.name)}${fTxt('mRole','Role',x.role,'e.g. Hyva driver')}${fNum('mRate','Daily rate (₹)',x.rate)}${fNum('mOpen','Opening balance owed to them (₹)',x.open)}`}
+ else if(kind==='staff'){x=c.staff.find(s=>s.id===id)||{name:'',role:'',rate:300,open:0};body=`${fTxt('mName','Name',x.name)}${fTxt('mRole','Role',x.role,'e.g. Hyva driver')}${fNum('mRate','Daily rate (₹)',x.rate)}<div class="grid2">${fNum('mOpenA','Opening balance (₹)',openAmt(x.open))}${fSel('mOpenK','Which way',OPT_S,num(x.open)<0?'adv':'due')}</div>`}
  else if(kind==='material'){x=MATS().find(m=>m.name===id)||{name:'',flow:'sell',unit:'t'};body=`${fTxt('mName','Material name',x.name,'e.g. Mitti, GSB, Dust')}${fSeg('mFlow','What happens to it',[['sell','Sold to a party'],['remove','Removed (mitti katai)'],['buy','Received / bought']],x.flow)}${fSeg('mUnit','Counted by',[['t','Tonnes'],['trip','Trips']],x.unit)}`}
  else if(kind==='cat'){x=selCats().find(z=>z.name===id)||{name:'',freq:'misc',kw:''};const kw=kwOf(x);body=`${isNew?fTxt('mName','Category name',x.name,'e.g. Generator rent'):`<p><b>${esc(x.name)}</b></p>`}${fSel('mFreq','How often',Object.entries(FREQ),x.freq)}<label class="f">Words that pick this category when typed<textarea id="mKw" rows="2" placeholder="e.g. baxis, bakshis, tip">${esc(kw)}</textarea></label>`}
  else if(kind==='blastitem'){x={name:id||''};body=fTxt('mName','Item name',x.name,'e.g. Detonator')}
@@ -807,9 +870,9 @@ function editMaster(kind,id,preset){
  $('#mForm').onsubmit=e=>{e.preventDefault();const name=val('mName');const er=t=>{const z=$('#fErr2');z.textContent=t;z.hidden=false};
   if(kind!=='cat'&&!name)return er('Enter a name.');if(kind==='cat'&&isNew&&!name)return er('Enter a name.');
   if(F&&!F.draft)F.draft={};
-  if(kind==='party'){const n={...x,name,type:segv('mType'),open:num(val('mOpen')),chargeDiesel:segv('mCD')==='1',terms:segv('mTerms')||'credit'};if(!n.id)n.id=name.toLowerCase().replace(/[^a-z0-9]+/g,'-')+'-'+uid().slice(0,3);safe(saveCfg({parties:isNew?[...c.parties,n]:c.parties.map(p=>p.id===id?n:p)}),'Saved');if(F)F.draft={...F.draft,fBuyer:n.id}}
+  if(kind==='party'){const n={...x,name,type:segv('mType'),...openSet(val('mOpenA'),val('mOpenK')),chargeDiesel:segv('mCD')==='1',terms:segv('mTerms')||'credit'};if(!n.id)n.id=name.toLowerCase().replace(/[^a-z0-9]+/g,'-')+'-'+uid().slice(0,3);safe(saveCfg({parties:isNew?[...c.parties,n]:c.parties.map(p=>p.id===id?n:p)}),'Saved');if(F)F.draft={...F.draft,fBuyer:n.id}}
   else if(kind==='machine'){const n={...x,name,type:val('mType'),meter:segv('mMeter')||'',owner:val('mOwner'),rent:num(val('mRent')),drill:num(val('mDrill'))};if(!n.id)n.id='m'+uid().slice(0,6);safe(saveCfg({machines:isNew?[...c.machines,n]:c.machines.map(m=>m.id===id?n:m)}),'Saved');if(F)F.draft={...F.draft,fVeh:n.id,fM:n.id,fTo:F.k==='din'?n.id:F.draft.fTo}}
-  else if(kind==='staff'){const n={...x,name,role:val('mRole'),rate:num(val('mRate')),open:num(val('mOpen'))};if(!n.id)n.id='s'+uid().slice(0,6);safe(saveCfg({staff:isNew?[...c.staff,n]:c.staff.map(s=>s.id===id?n:s)}),'Saved')}
+  else if(kind==='staff'){const n={...x,name,role:val('mRole'),rate:num(val('mRate')),open:(val('mOpenK')==='adv'?-1:1)*Math.abs(num(val('mOpenA')))};if(!n.id)n.id='s'+uid().slice(0,6);safe(saveCfg({staff:isNew?[...c.staff,n]:c.staff.map(s=>s.id===id?n:s)}),'Saved')}
   else if(kind==='material'){const n={name,flow:segv('mFlow'),unit:segv('mUnit')};const list=MATS();if(isNew&&list.some(m=>m.name.toLowerCase()===name.toLowerCase()))return er('That material already exists.');safe(saveCfg({materials:isNew?[...list,n]:list.map(m=>m.name===id?n:m)}),'Saved');if(F)F.draft={...F.draft,'r:fMat':n.name}}
   else if(kind==='cat'){const n={name:isNew?name:x.name,freq:val('mFreq'),kw:val('mKw')};const cats=[...(c.cats||[])];const i=cats.findIndex(z=>z.name===n.name);if(i>=0)cats[i]={...cats[i],...n};else cats.push(n);safe(saveCfg({cats}),'Saved');if(F)F.draft={...F.draft,fCat:n.name}}
   else if(kind==='blastitem'){const list=[...(c.blastItems||[])];if(isNew)list.push(name);else list[list.indexOf(id)]=name;safe(saveCfg({blastItems:list}),'Saved');if(F)F.draft={...F.draft,'r:fItem':name}}
@@ -820,7 +883,7 @@ function editMaster(kind,id,preset){
   if(k)safe(saveCfg({[k]:c[k].filter(v=>v.id!==id)}),'Removed');else if(kind==='material')safe(saveCfg({materials:MATS().filter(m=>m.name!==id)}),'Removed');else if(kind==='blastitem')safe(saveCfg({blastItems:(c.blastItems||[]).filter(i=>i!==id)}),'Removed');else safe(saveCfg({quick:(c.quick||[]).filter((_,i)=>i!==Number(id))}),'Removed');closeSheet2()}}
 function rollBooks(){const to=addD(monday(today()),-1);if(to<=openDate()){toast('Books already start after last Sunday');return}
  const c=S.cfg;const stock=blastStock(to);const nd=addD(to,1);
- const parties=c.parties.map(p=>({...p,open:r2(partyBal(p.id,nd))}));const staff=c.staff.map(s=>({...s,open:r2(staffBal(s.id,nd))}));
+ const parties=c.parties.map(p=>{const B=r2(partyBal(p.id,nd)),ad=advOf(p.id,nd);return{...p,open:B,openAdv:B<0?(ad.remR>=1&&ad.remR>=-B-1):B>0?(ad.remG>=1&&ad.remG>=B-1):false}});const staff=c.staff.map(s=>({...s,open:r2(staffBal(s.id,nd))}));
  safe(saveCfg({parties,staff,open:{...c.open,date:nd,cash:r2(cashAt(to)),diesel:r2(dieselStock(to)),stock}}),'Books closed up to '+dshort(to))}
 
 /* ================= render & events ================= */
@@ -830,11 +893,11 @@ function render(){
  if(S.err&&!S.cfg){m.innerHTML=`<h1>Mines daily book</h1><div class="note">${esc(S.err)}</div>`;return}
  if(!S.cfg){m.innerHTML=S.noCfg?`<h1>Mines daily book</h1><div class="note">The mine hasn't been set up yet. Ask the owner to finish setup.</div>`:'<p class="empty">Loading your mine\'s book…</p>';return}
  $('#mineName').textContent=S.cfg.mine||'Daily book';
- const ed=S.me.edit;if(!ed&&['week','reports','setup','log'].includes(S.view))S.view='home';
- document.querySelectorAll('nav.bot button').forEach(b=>{b.hidden=!ed&&['week','reports','setup','log'].includes(b.dataset.v);b.classList.toggle('on',b.dataset.v===S.view)});
- $('#nav').style.gridTemplateColumns=`repeat(${ed?6:2},minmax(0,1fr))`;
+ const ed=S.me.edit;if(!ed&&['week','cash','reports','setup','log'].includes(S.view))S.view='home';
+ document.querySelectorAll('nav.bot button').forEach(b=>{b.hidden=!ed&&['week','cash','reports','setup','log'].includes(b.dataset.v);b.classList.toggle('on',b.dataset.v===S.view)});
+ $('#nav').style.gridTemplateColumns=ed?'repeat(3,minmax(0,1fr)) minmax(60px,84px) repeat(3,minmax(0,1fr))':'minmax(0,1fr) minmax(60px,84px) minmax(0,1fr)';
  const sy=scrollY;const v=S.view;
- m.innerHTML=(S.err?`<div class="note">${esc(S.err)}</div>`:'')+(v==='home'?vHome():v==='week'?vWeek():v==='add'?vAdd():v==='reports'?vReports():v==='log'?vLog():vSetup());
+ m.innerHTML=(S.err?`<div class="note">${esc(S.err)}</div>`:'')+(v==='home'?vHome():v==='week'?vWeek():v==='add'?vAdd():v==='reports'?vReports():v==='log'?vLog():v==='cash'?vCash():vSetup());
  if(render.v===v)scrollTo(0,sy);render.v=v}
 function go(v){S.view=v;render();scrollTo(0,0);try{history.replaceState(null,'','#'+v)}catch(e){}}
 
@@ -843,6 +906,10 @@ document.addEventListener('click',e=>{
  const t=e.target.closest('button,li[data-id]');if(!t)return;
  if(t.closest('#nav')){if(t.dataset.v)go(t.dataset.v);return}
  if(t.id==='lgPdf'){logPdf();return}
+ if(t.dataset.go){go(t.dataset.go);return}
+ if(t.dataset.topup!==undefined){openForm('in',{back:t.dataset.topup==='1'?1:0,from:'Owner'});return}
+ if(t.id==='cashPdf'){const w=S.week,e=addD(w,6);pdf(buildReport('cash',w,e),w,e);return}
+ if(t.id==='sOpenAll'){openSheet();return}
  if(t.dataset.adv){const pp=P(t.dataset.adv);openForm('pay',{party:t.dataset.adv,dir:pp?.type==='buyer'?'recv':'paid',mode:'bank',adv:1,note:'Advance'});return}
  if(t.id==='wPrev'){S.week=addD(S.week,-7);render();return}
  if(t.id==='wNext'){S.week=addD(S.week,7);render();return}
@@ -890,13 +957,13 @@ document.addEventListener('change',e=>{const t=e.target;
  if(t.id==='fCat'){F.catManual=true;$('#newCat').hidden=t.value!=='__new';catAuto(false);return}
  if(t.id==='fSaveRate'){F.rcTouched=true;return}
  if(F.k==='blast'&&t.name==='fDir'){uiForm();return}
- if(F.k==='pay'){uiForm();return}
+ if(F.k==='pay'){if(t.name==='fMode')F.modeTouched=true;uiForm();return}
  if(F.k==='trip'&&(t.name==='fMat'||t.id==='fBuyer'||t.id==='fVeh'||t.id==='fDate')){uiForm();return}
  if(t.id==='fDate'&&!F.id&&(F.k==='read'||F.k==='att')){F.date=t.value||today();drawForm();return}
 });
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){if($('#sheet2').innerHTML)closeSheet2();else if($('#sheet').innerHTML)closeForm()}});
 document.addEventListener('pointerdown',e=>{if(e.target.id==='sheetBg2')closeSheet2();else if(e.target.id==='sheetBg')closeForm()});
-const h=(location.hash||'').slice(1);if(['home','week','add','reports','setup'].includes(h))S.view=h;
+const h=(location.hash||'').slice(1);if(['home','week','cash','add','reports','setup','log'].includes(h))S.view=h;
 window.__mines=S;
 boot();
 }
