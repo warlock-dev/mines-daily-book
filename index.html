@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>*{box-sizing:border-box}html,body{margin:0}</style><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script><script>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>*{box-sizing:border-box}html,body{margin:0}</style><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script><script>
 /* ============================================================
    FIRESTORE BACKEND  (replaces the old localStorage shim)
    1) Paste your Firebase web config below.
@@ -102,7 +102,7 @@ function askPin(u,msg){
  go.onclick=submit;pinEl.onkeydown=e=>{if(e.key==='Enter')submit()}}
 
 gate(head+'<p>Loading…</p>');
-auth.onAuthStateChanged(async u=>{
+const startAuth=()=>auth.onAuthStateChanged(async u=>{
  if(!u){try{await auth.signInAnonymously()}catch(e){console.error(e);gate(head+'<p>Could not start.</p><p style="color:var(--mute,#5b6670);font-size:14px">'+esc(e.code||e.message)+'<br>In Firebase, turn on Authentication → Sign-in method → Anonymous.</p><button '+btn+' onclick="location.reload()">Try again</button>')}return}
  if(me)return;
  let a=null;
@@ -113,6 +113,8 @@ auth.onAuthStateChanged(async u=>{
   catch(e){if(e.code==='permission-denied'){try{await accessRef(u).delete()}catch(_){}a=null;return askPin(u,'The passcode was changed. Enter the new one.')}}}
  if(a)return finish(u,a);
  askPin(u)});
+// wait for the page to exist before showing screens (sign-in buttons need the DOM)
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',startAuth,{once:true});else startAuth();
 document.addEventListener('click',async e=>{if(me&&e.target.closest&&e.target.closest('#who')&&confirm('Lock the book on this phone? You will need the passcode again.')){
  try{await accessRef(auth.currentUser).delete()}catch(_){}await auth.signOut();location.reload()}});
 
@@ -483,9 +485,16 @@ async function saveRates(date,patch){const cur=S.rates[date]||{date,s:{},t:{}};
 function safe(p,ok){return Promise.resolve(p).then(()=>{if(ok)toast(ok)}).catch(e=>{console.error(e);toast(e?.code==='quota_exceeded'?'Storage full — ask the owner to close old books':'Could not save — check network and try again')})}
 
 let subFrom=null,unD=null,unP=null;
-function subDays(){const from=openDate();if(subFrom===from)return;subFrom=from;unD?.();unP?.();
- unD=db.collection('days').where('date','>=',from).onSnapshot(snap=>{const d={};for(const doc of snap.docs){const v=doc.data();if(v)d[doc.id]=v}S.days=d;bump();render()},e=>{console.error(e);S.err='Could not load entries.';render()});
- if(S.me.owner)unP=db.collection('private').where('date','>=',from).onSnapshot(snap=>{const d={};for(const doc of snap.docs){const v=doc.data();if(v)d[doc.id]=v}S.priv=d;bump();render()},e=>console.error(e))}
+let oldFrom=null;S.oldD={};S.oldP={};
+async function loadOlder(d){const lim=addD(today(),-1830);if(!d||!subFrom||d>=subFrom)return;if(d<lim)d=lim;if(oldFrom&&d>=oldFrom)return;
+ const to=oldFrom||subFrom;oldFrom=d;toast('Loading older entries…');
+ try{const grab=async c=>{const o={};for(const x of(await db.collection(c).where('date','>=',d).where('date','<',to).get()).docs){const v=x.data();if(v)o[x.id]=v}return o};
+  const a=await grab('days');S.oldD={...S.oldD,...a};S.days={...a,...S.days};
+  if(S.me.owner){const b=await grab('private');S.oldP={...S.oldP,...b};S.priv={...b,...S.priv}}
+  bump();render()}catch(e){console.error(e);oldFrom=null;toast('Could not load older entries')}}
+function subDays(){const from=openDate();if(subFrom===from)return;subFrom=from;oldFrom=null;S.oldD={};S.oldP={};unD?.();unP?.();
+ unD=db.collection('days').where('date','>=',from).onSnapshot(snap=>{const d={};for(const doc of snap.docs){const v=doc.data();if(v)d[doc.id]=v}S.days={...S.oldD,...d};bump();render()},e=>{console.error(e);S.err='Could not load entries.';render()});
+ if(S.me.owner)unP=db.collection('private').where('date','>=',from).onSnapshot(snap=>{const d={};for(const doc of snap.docs){const v=doc.data();if(v)d[doc.id]=v}S.priv={...S.oldP,...d};bump();render()},e=>console.error(e))}
 async function boot(){
  const c=window.claude;if(!c?.use){S.offline=true;render();return}
  [db,user,downloads]=await Promise.all([c.use('db'),c.use('user'),c.use('downloads')]);
@@ -496,8 +505,6 @@ async function boot(){
  db.doc('config/main').onSnapshot(s=>{clearTimeout(t);if(s.exists){S.pub=s.data();S.err=null;mergeCfg();if(first){first=false;subDays()}else subDays()}else if(!s.metadata.fromCache){S.noCfg=true}render()},e=>{clearTimeout(t);S.err='Could not load the mine setup.';render()});
  if(S.me.edit){
   db.doc('finance/main').onSnapshot(s=>{S.fin=s.exists?s.data():null;mergeCfg();render()},e=>console.error(e));
-  {const parts={};const merge=()=>{S.audit=[].concat(...Object.values(parts)).sort((x,y)=>y.ts-x.ts);if(S.view==='log')render()};
-   for(const c of['audit','auditm'])db.collection(c).where('ts','>=',Date.now()-150*864e5).onSnapshot(snap=>{const a=[];for(const d of snap.docs){const v=d.data();if(v)a.push({id:d.id,...v})}parts[c]=a;merge()},e=>console.error(c,e))}
   db.collection('rates').onSnapshot(snap=>{const r={};for(const d of snap.docs){const v=d.data();if(v)r[d.id]=v}S.rates=r;S.rateDates=Object.keys(r).sort().reverse();bump();render()},e=>console.error(e))}
 }
 
@@ -585,7 +592,7 @@ function plTable(o){return`<div class="tblw"><table><tbody>${plRows(o).map(([k,v
 const ICON={exp:'<path d="M4 7h16v12H4z"/><path d="M4 11h16M8 15h3"/>',trip:'<path d="M2 16V8h11v8M13 11h5l3 3v2h-8"/><circle cx="6" cy="17" r="2"/><circle cx="17" cy="17" r="2"/>',dout:'<path d="M6 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16M4 21h14M16 9h2a2 2 0 0 1 2 2v5a1 1 0 0 0 2 0V8l-3-3"/>',din:'<path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z"/>',read:'<circle cx="12" cy="13" r="8"/><path d="M12 13l4-3M12 5V3"/>',drill:'<path d="M12 2v14M8 6h8M10 16l2 6 2-6"/>',blast:'<path d="M12 2l2 6 6-2-4 5 5 4-6 1 1 6-4-4-4 4 1-6-6-1 5-4-4-5 6 2z"/>',att:'<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3 3-5 6-5s6 2 6 5M16 11l2 2 4-4"/>',in:'<path d="M12 19V5M5 12l7-7 7 7"/>',pay:'<path d="M3 7h18v10H3z"/><circle cx="12" cy="12" r="2.5"/>',spay:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>',rates:'<path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/>'};
 const TILES=[['exp','Expense','Fooding, petrol, kanta, repair',0],['trip','Trip','Boulder, mitti, any material',0],['dout','Diesel issue','Litres to each machine',0],['read','Machine reading','Poclain hours',0],['att','Attendance','Present / half / absent',0],['din','Diesel received','Into tank or a vehicle',0],['drill','Drill work','Holes and feet',0],['blast','Blasting','Used today · invoices',0],['rates','Daily rates','Per party & material',1],['pay','Party payment','Cash, bank, boulders, set-off',1],['in','Top-up','Owner gives cash to manager',1],['spay','Staff payment','Salary or advance',1]];
 function vAdd(){const ed=S.me.edit;return`<h1>Add an entry</h1><p class="mute">Pick what happened. Today's date fills in by itself.</p><div class="tiles">${TILES.filter(t=>!t[3]||ed).map(([k,t,s])=>`<button data-form="${k}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">${ICON[k]}</svg><span><b>${t}</b><br><small>${s}</small></span></button>`).join('')}</div>
- <h2>Recent entries</h2>${feed(ents(addD(today(),-2),today()).reverse().slice(0,30))}`}
+ ${browseHTML()}`}
 
 /* ---------- form helpers ---------- */
 const opt=(list,sel)=>list.map(([v,t])=>`<option value="${esc(v)}" ${String(v)===String(sel??'')?'selected':''}>${esc(t)}</option>`).join('');
@@ -617,6 +624,7 @@ function drawForm(){
   ${fDate(date)}${fTxt('fItem','What for',x.item,'start typing — category picks itself','qItems')}<datalist id="qItems">${items.map(i=>`<option value="${esc(i)}">`).join('')}</datalist>
   <div class="hint" id="catHint"></div><div class="sug" id="catSug"></div>
   <label class="f">Category<select id="fCat">${opt(cats.map(c=>[c,c+(selCats().find(z=>z.name===c)?.freq?' · '+({daily:'daily',weekly:'weekly',monthly:'monthly',occasional:'sometimes',misc:'misc'}[selCats().find(z=>z.name===c).freq]||''):'')]),x.cat||L.cat||cats[0])}<option value="__new">＋ New category…</option></select></label>
+  ${fSel('fXVeh','For vehicle / machine (optional — needed for diesel)',S.cfg.machines.map(m=>[m.id,m.name]),x.veh,'None')}<div id="xSal" hidden>${fSel('fXStaff','Staff member (salary / advance)',S.cfg.staff.map(s=>[s.id,s.name+' · '+s.role]),x.staff,'Choose person')}</div><div class="hint" id="xHint"></div>
   <div id="newCat" hidden class="rbox"><label class="f">New category name<input id="fNewCat" placeholder="e.g. Generator rent"></label>${fSel('fNewFreq','How often',[['daily','Every day'],['weekly','Every week'],['monthly','Every month'],['occasional','Now and then'],['misc','Random']],'misc')}</div>
   ${fNum('fAmt','Amount (₹)',x.amt)}`}
  else if(k==='trip'){const mats=MATS();const mt=matOf(x.mat||L.mat||mats[0]?.name);
@@ -692,13 +700,24 @@ function catAuto(fromTyping){
  if(t.length>=3&&!strong)chips.push(`<button type="button" data-newcat="1">＋ New category “${esc(t.slice(0,24))}”</button>`);
  $('#catSug').innerHTML=chips.join('')}
 
+const DSL_RE=/diesel/i,SAL_RE=/salary|advance/i;
+function xCat(){const c=document.getElementById('fCat');if(!c||!document.getElementById('xSal'))return;const v=c.value;
+ document.getElementById('xSal').hidden=!SAL_RE.test(v);const h=document.getElementById('xHint');
+ h.textContent=(S.me.edit&&DSL_RE.test(v))?'Saved as diesel issued to the vehicle: litres = amount ÷ current diesel rate (₹'+num(S.cfg.dieselRate)+'), paid from manager\'s cash.':SAL_RE.test(v)?'Saved as a staff '+(/advance/i.test(v)?'advance':'salary')+' payment, so the staff balance updates.':''}
+const _catAuto=catAuto;catAuto=function(...a){const r=_catAuto.apply(this,a);xCat();return r};
 function collect(){
  const{k}=F;const date=val('fDate')||today();const err=t=>{const e=$('#fErr');e.textContent=t;e.hidden=false;return null};
  if(date>today())return err('Date can\'t be in the future.');
  let x,extra={};
  if(k==='exp'){x={k,item:val('fItem'),cat:val('fCat'),amt:num(val('fAmt'))};
   if(x.cat==='__new'){const n=val('fNewCat');if(!n)return err('Type the new category name.');x.cat=n;extra.newCat={name:n,freq:val('fNewFreq')||'misc'}}
-  if(!x.amt)return err('Enter the amount.');if(!x.item)x.item=x.cat;remember('cat',x.cat)}
+  if(!x.amt)return err('Enter the amount.');if(!x.item)x.item=x.cat;remember('cat',x.cat);
+  const xv=val('fXVeh');if(xv)x.veh=xv;
+  if(S.me.edit&&DSL_RE.test(x.cat)){const r=num(S.cfg.dieselRate);if(!r)return err('Set the diesel rate in Setup first.');if(!xv)return err('Choose the vehicle or machine that took the diesel.');
+   x={k:'din',from:'Cash diesel',to:xv,l:Math.round(x.amt/r*10)/10,rate:r,cash:true}}
+  else if(SAL_RE.test(x.cat)){const st=val('fXStaff');if(!st)return err('Choose the staff member.');
+   x={k:'spay',staff:st,type:/advance/i.test(x.cat)?'adv':'salary',amt:x.amt,mode:'cash'}}}
+ /*XCONV*/
  else if(k==='trip'){const mt=matOf(segv('fMat'));x={k,veh:val('fVeh'),buyer:val('fBuyer'),mat:mt.name,t:num(val('fT')),n:num(val('fN'))||1};
   if(!x.veh)return err('Choose the vehicle.');if(mt.flow!=='remove'&&!x.buyer)return err('Choose the '+(mt.flow==='buy'?'supplier':'buyer')+'.');
   if(mt.unit!=='trip'){if(!x.t)return err('Enter the weight in tonnes.');if(x.t>80)return err('That weight looks too high for one entry. Check the tonnes.')}else if(!x.n)return err('Enter the number of trips.');
@@ -762,7 +781,7 @@ const PERIODS=[['today','Today'],['yesterday','Yesterday'],['thisweek','This wee
 function range(){const t=today(),p=S.rep.period;const m0=t.slice(0,8)+'01';
  if(p==='today')return[t,t];if(p==='yesterday'){const y=addD(t,-1);return[y,y]}if(p==='thisweek')return[monday(t),t];if(p==='lastweek'){const w=addD(monday(t),-7);return[w,addD(w,6)]}
  if(p==='thismonth')return[m0,t];if(p==='lastmonth'){const e=addD(m0,-1);return[e.slice(0,8)+'01',e]}return[S.rep.from||addD(t,-6),S.rep.to||t]}
-const RTYPES=[['summary','Summary & profit'],['diesel','Diesel'],['cash',"Manager's cash book"],['exp','Expenses by category'],['trips','Trips by material'],['rates','Daily rates & tonnage'],['party','Party statement'],['dues','Dues & advances'],['trail','Settlement trail'],['machinery','Own vs rented machinery'],['blast','Blasting subcontract'],['machines','Machine hours & drill'],['staff','Staff attendance & wages'],['settle','Monday settlement']];
+const RTYPES=[['summary','Summary & profit'],['diesel','Diesel'],['cash',"Manager's cash book"],['exp','Expenses by category'],['trips','Trips by material'],['rates','Daily rates & tonnage'],['party','Party statement'],['dues','Dues & advances'],['trail','Settlement trail'],['machinery','Own vs rented machinery'],['blast','Blasting subcontract'],['machines','Machine hours & drill'],['veh','Vehicle / machine usage'],['staff','Staff attendance & wages'],['settle','Monday settlement']];
 function buildReport(type,from,to){
  const o=summary(from,to);const R={title:RTYPES.find(r=>r[0]===type)[1],sections:[],kpis:[]};const sec=(h,head,rows,foot,num)=>R.sections.push({h,head,rows,foot,num:num||head.map((_,i)=>i).filter(i=>i>0)});
  const N=(v,dp=0)=>inr(v,dp);const modeSum=(pid,kinds,md)=>(partyLines(from,to)[pid]||[]).filter(l=>kinds.includes(l.kind)&&(!md||l.mode===md)).reduce((s,l)=>s+Math.abs(l.amt),0);
@@ -793,6 +812,13 @@ function buildReport(type,from,to){
   sec('Regular vs one-off',['Type','Amount','Share'],Object.entries(g).map(([k,v])=>[k,N(v),(v/o.exp*100).toFixed(0)+'%']),['Total',N(o.exp),'100%']);
   sec('By category',['Category','Amount','Share'],cats.map(([c,v])=>[c,N(v),(v/o.exp*100).toFixed(0)+'%']));
   for(const[c]of cats)sec(c,['Date','Particular','Amount'],o.E.filter(x=>x.k==='exp'&&(x.cat||'Miscellaneous')===c).map(x=>[dshort(x.date),x.item,N(x.amt)]),['Total','',N(o.byCat[c])])}
+ else if(type==='veh'){const mid=S.rep.m||S.cfg.machines[0]?.id,m=Mc(mid),dr=num(S.cfg.dieselRate);R.title='Usage · '+(m?.name||'—');
+  const D=o.E.filter(x=>(x.k==='dout'&&x.m===mid)||(x.k==='din'&&x.to===mid)),X=o.E.filter(x=>x.k==='exp'&&x.veh===mid),T=o.E.filter(x=>x.k==='trip'&&x.veh===mid);
+  const L=D.reduce((s,x)=>s+num(x.l),0),dc=D.reduce((s,x)=>s+num(x.l)*num(x.rate||dr),0),ec=X.reduce((s,x)=>s+num(x.amt),0);
+  R.kpis=[['Diesel',N(L,1)+' L'],['Diesel cost',rs(dc)],['Other expenses',rs(ec)],['Total cost',rs(dc+ec)]];
+  sec('Diesel',['Date','How','Litres','Cost'],D.map(x=>[dshort(x.date),x.k==='dout'?'Issued from tank':'Cash / direct fill',N(x.l,1),N(num(x.l)*num(x.rate||dr))]),['Total','',N(L,1),N(dc)],[2,3]);
+  sec('Other expenses on this vehicle',['Date','Particular','Category','Amount'],X.map(x=>[dshort(x.date),x.item,x.cat,N(x.amt)]),['Total','','',N(ec)],[3]);
+  if(T.length)sec('Trips',['Date','Material','Trips','Tonnes'],T.map(x=>[dshort(x.date),x.mat,N(num(x.n||1)),N(qtyOf(x),2)]))}
  else if(type==='trips'){const T=o.E.filter(x=>x.k==='trip');R.kpis=[['Tonnes sold',N(o.tonnes,2)],['Mitti trips',N(o.mitti)],['Trips',N(o.trips)]];
   sec('By material',['Material','Quantity','Trips'],Object.entries(o.byMat).map(([m,v])=>[m,N(v.q,2)+' '+v.u,N(T.filter(x=>x.mat===m).reduce((s,x)=>s+num(x.n||1),0))]));
   const bv={};for(const x of T){bv[x.veh]??={t:0,n:0};bv[x.veh].t+=qtyOf(x);bv[x.veh].n+=num(x.n||1)}
@@ -857,6 +883,7 @@ function vReports(){const[f,t]=range();const R=buildReport(S.rep.type,f,t);
  ${fSeg('rPer','Period',PERIODS,S.rep.period)}
  ${S.rep.period==='custom'?`<div class="grid2"><label class="f">From<input type="date" id="rFrom" value="${esc(f)}"></label><label class="f">To<input type="date" id="rTo" value="${esc(t)}"></label></div>`:''}
  <label class="f">Report<select id="rType">${opt(RTYPES,S.rep.type)}</select></label>
+ ${S.rep.type==='veh'?`<label class="f">Vehicle / machine<select id="rMach">${opt(S.cfg.machines.map(m=>[m.id,m.name]),S.rep.m||S.cfg.machines[0]?.id)}</select></label>`:''}
  ${S.rep.type==='party'?partySel('rParty','Party',S.rep.party,'',null):''}
  <button class="pri" id="pdfBtn" style="width:100%;margin-top:14px">Download PDF</button>
  <h2>${esc(R.title)}</h2><p class="mute">${esc(dlong(f))}${f!==t?' – '+esc(dlong(t)):''}</p>${reportHTML(R)}`}
@@ -883,7 +910,10 @@ const ACT={add:['Added','g'],edit:['Edited','a'],delete:['Deleted','r'],rates:['
 const ymdOf=ts=>iso(new Date(ts));
 const hm=ts=>{const d=new Date(ts);let h=d.getHours();const m=String(d.getMinutes()).padStart(2,'0');return(h%12||12)+':'+m+' '+(h<12?'am':'pm')};
 function logRows(){const A=S.audit||[],f=S.logF||{};return A.filter(a=>(S.me.owner||!a.p)&&(!f.who||a.who===f.who)&&(!f.act||(f.act==='entry'?['add','edit','delete'].includes(a.act):a.act===f.act)))}
-function vLog(){const A=(S.audit||[]).filter(a=>S.me.owner||!a.p),f=S.logF||{};const who=[...new Set(A.map(a=>a.who))].sort();const rows=logRows().slice(0,400);
+let auditOn=false;
+function subAudit(){if(auditOn||!S.me.edit)return;auditOn=true;const parts={};const merge=()=>{S.audit=[].concat(...Object.values(parts)).sort((x,y)=>y.ts-x.ts);if(S.view==='log')render()};
+ for(const c of['audit','auditm'])db.collection(c).where('ts','>=',Date.now()-30*864e5).onSnapshot(snap=>{const a=[];for(const d of snap.docs){const v=d.data();if(v)a.push({id:d.id,...v})}parts[c]=a;merge()},e=>console.error(c,e))}
+function vLog(){subAudit();const A=(S.audit||[]).filter(a=>S.me.owner||!a.p),f=S.logF||{};const who=[...new Set(A.map(a=>a.who))].sort();const rows=logRows().slice(0,400);
  let h=`<h1>Change log</h1><p class="mute">Who changed what, and when. Kept for 5 months. Only the owner and managers can see this.</p>`;
  if(window.__setName)h+=`<p class="mute">You are logged as <b>${esc(S.me.name||'Owner')}</b> · <a href="#" id="lgName">change name</a></p>`;
  h+=`<div class="grid2"><label class="f">Who<select id="lgWho"><option value="">Everyone</option>${who.map(n=>`<option ${f.who===n?'selected':''}>${esc(n)}</option>`).join('')}</select></label><label class="f">What<select id="lgAct">${[['','Everything'],['entry','Entries'],['rates','Rates'],['setup','Setup']].map(([v,t])=>`<option value="${v}" ${(f.act||'')===v?'selected':''}>${t}</option>`).join('')}</select></label></div>`;
@@ -938,10 +968,68 @@ function openSheet(){const c=S.cfg;
 
 /* ---------- Setup ---------- */
 const FREQ={daily:'every day',weekly:'every week',monthly:'every month',occasional:'now and then',misc:'random'};
+/* ---------- bring in data saved by the old browser-only version ---------- */
+let _lo;
+function localOld(){if(_lo!==undefined)return _lo;_lo=null;
+ for(const k of['mines-db-v2','mines-db-v1']){try{const raw=localStorage.getItem(k);if(!raw)continue;const st=JSON.parse(raw);let days=0,ents=0,first='';
+  for(const p in st){if(/^(days|private)\//.test(p)&&st[p]){const n=Object.values(st[p].e||{}).filter(Boolean).length;if(n){days++;ents+=n;const d=p.split('/')[1];if(!first||d<first)first=d}}}
+  if(ents){_lo={k,st,days,ents,first};break}}catch(e){}}
+ return _lo}
+async function importLocal(){const o=localOld();if(!o)return;
+ if(!confirm('Import '+o.ents+' entries ('+o.days+' days) saved in this browser into the online book?'))return;
+ const paths=Object.keys(o.st).filter(p=>/^(days|private|rates)\//.test(p)&&o.st[p]);
+ const emptyCfg=!(S.cfg.parties.length||S.cfg.staff.length||S.cfg.machines.length);
+ if(emptyCfg)for(const p of['config/main','finance/main'])if(o.st[p])paths.push(p);
+ try{for(let i=0;i<paths.length;i+=15)await Promise.all(paths.slice(i,i+15).map(p=>db.doc(p).set(o.st[p],/^(config|finance)\//.test(p)?undefined:{merge:true})));
+  if(emptyCfg&&!o.st['config/main']&&o.first&&o.first<openDate())await db.doc('config/main').update({open:{date:o.first}});
+  let msg='Imported '+o.ents+' entries.';
+  if(!emptyCfg&&o.first&&o.first<openDate())msg+=' Your start date ('+openDate()+') is after your oldest entry ('+o.first+'). Set the start date earlier in Opening balances to see them.';
+  else if(!emptyCfg)msg+=' Your current setup was kept.';
+  _lo=null;toast(msg);render()}
+ catch(e){console.error(e);toast('Import failed: '+(e.code||e.message))}}
+function importCard(){const o=S.me.owner&&localOld();if(!o)return'';
+ return`<div class="note"><b>Data found in this browser</b><br>${o.ents} entries on ${o.days} days (from ${esc(o.first)}) were saved here by the old version and are not all online yet.<br><button class="pri" id="impLocal" style="margin-top:8px">Import into online book</button></div>`}
+function browseHTML(){const b=S.br||(S.br={from:addD(today(),-6),to:today(),kind:'',q:''});
+ let L=ents(b.from,b.to);if(b.kind)L=L.filter(x=>x.k===b.kind);const q=(b.q||'').trim().toLowerCase();
+ if(q)L=L.filter(x=>(line(x).slice(0,2).join(' ')+' '+(x.veh?mname(x.veh):'')+' '+mname(x.m)+' '+mname(x.to)).toLowerCase().includes(q));
+ L=L.slice().reverse();const n=L.length;
+ return`<h2>All entries</h2><p class="mute" style="font-size:13px;margin:0 0 6px">${allEnts().length} entries loaded (up to 5 years). Tap any entry to edit or delete it.</p>
+ <div class="grid2"><label class="f">From<input type="date" id="bFrom" value="${esc(b.from)}"></label><label class="f">To<input type="date" id="bTo" value="${esc(b.to)}" max="${today()}"></label></div>
+ <div class="grid2"><label class="f">Type<select id="bKind"><option value="">All</option>${Object.entries(KIND).map(([k,v])=>`<option value="${k}"${b.kind===k?' selected':''}>${v}</option>`).join('')}</select></label><label class="f">Search<input id="bQ" value="${esc(b.q||'')}" placeholder="name, item…"></label></div>
+ <p class="mute" style="margin:4px 0">${n} entries${n>300?' · showing the newest 300, narrow the dates to see more':''}</p>${feed(L.slice(0,300))}`}
+/* ---------- Excel backup / import ---------- */
+const XL_FIX=['date','id','k','private','detail'];
+function xlRows(){const out=[];for(const[pv,src]of[[0,S.days],[1,S.priv]])for(const d in src)for(const id in(src[d]?.e||{})){const x=src[d].e[id];if(!x)continue;
+  let det='';try{det=line({...x,date:d}).slice(0,2).join(' | ')}catch(e){}
+  const r={date:d,id,k:x.k,private:pv?'yes':'',detail:det};for(const c in x){if(c==='k')continue;const v=x[c];r[c]=v&&typeof v==='object'?JSON.stringify(v):v}out.push(r)}
+ return out.sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:a.id<b.id?-1:1)}
+function xlExport(){if(!window.XLSX)return toast('Excel tool still loading — try again');
+ const rows=xlRows(),cols=[...XL_FIX];for(const r of rows)for(const c in r)if(!cols.includes(c))cols.push(c);
+ const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(rows,{header:cols}),'Entries');
+ const rt=[];for(const d in S.rates)for(const g of['s','t'])for(const k in(S.rates[d][g]||{})){const[p,m]=k.split('|');rt.push({date:d,type:g==='t'?'transport':'price',party:pname(p),material:m,rate:S.rates[d][g][k]})}
+ XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(rt.length?rt:[{date:'',type:'',party:'',material:'',rate:''}]),'Rates');
+ const sp=[['machines',S.cfg.machines.map(m=>m.id+' = '+m.name).join('\n')],['staff',S.cfg.staff.map(s=>s.id+' = '+s.name).join('\n')],['parties',S.cfg.parties.map(p=>p.id+' = '+p.name).join('\n')]];
+ XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet([['List','ids used in the Entries sheet (veh, m, to, staff, party, buyer)'],...sp]),'Names');
+ XLSX.writeFile(wb,'mines-book-'+today()+'.xlsx');toast('Downloaded '+rows.length+' entries')}
+async function xlImport(file){if(!window.XLSX)return toast('Excel tool still loading — try again');
+ try{const wb=XLSX.read(await file.arrayBuffer(),{type:'array',cellDates:true});const ws=wb.Sheets.Entries||wb.Sheets[wb.SheetNames[0]];
+  const rows=XLSX.utils.sheet_to_json(ws,{defval:''});const ds=v=>v instanceof Date?new Date(v.getTime()-v.getTimezoneOffset()*60000).toISOString().slice(0,10):String(v).slice(0,10);
+  const g={},ok=[];let bad=0;
+  for(const r of rows){const d=ds(r.date),k=String(r.k||'').trim();if(!/^\d{4}-\d{2}-\d{2}$/.test(d)||d>today()||!KIND[k]){bad++;continue}
+   const x={k};for(const c in r){if(XL_FIX.includes(c))continue;let v=r[c];if(v===''||v==null)continue;if(typeof v==='string'&&/^[\[{]/.test(v)){try{v=JSON.parse(v)}catch(e){}}x[c]=v}
+   x.by=x.by||S.me.id||'';x.at=num(x.at)||Date.now();const pv=/^(y|yes|1|true)$/i.test(String(r.private).trim());
+   if(pv&&!S.me.owner){bad++;continue}
+   const key=(pv?'private/':'days/')+d;(g[key]??={date:d,e:{}}).e[String(r.id||uid())]=x;ok.push(1)}
+  if(!ok.length)return toast('No valid rows found. Use a file downloaded from this app.');
+  if(!confirm('Import '+ok.length+' entries'+(bad?' ('+bad+' rows skipped)':'')+'? Entries with the same ID are replaced.'))return;
+  const keys=Object.keys(g);for(let i=0;i<keys.length;i+=15)await Promise.all(keys.slice(i,i+15).map(p=>db.doc(p).set(g[p],{merge:true})));
+  toast('Imported '+ok.length+' entries'+(bad?' · '+bad+' skipped':''))}
+ catch(e){console.error(e);toast('Import failed: '+(e.code||e.message))}}
+function backupCard(){if(!S.me.edit)return'';return`<div class="note"><b>Backup &amp; Excel</b><br>Download every entry as one Excel file, edit it if you like, and import it back any time.<div class="grid2" style="margin-top:8px"><button class="sec" id="xlExp" type="button">Download Excel</button><label class="sec" style="text-align:center;padding:12px;cursor:pointer">Import Excel<input type="file" id="xlIn" accept=".xlsx,.xls" hidden></label></div></div>`}
 function vSetup(){
  const ed=S.me.edit;const c=S.cfg;const o=c.open||{};
  const sec=(t,list,addKey,fmt,label)=>`<h2>${t}</h2><div class="list">${list.map(fmt).join('')}</div>${ed?`<button class="sec" data-new="${addKey}" style="margin-top:10px">Add ${label||addKey}</button>`:''}`;
- return`<h1>Setup</h1><p class="mute">Names here fill every drop-down. Add a vehicle, material, party or category any time.</p>
+ return`<h1>Setup</h1>${importCard()}${backupCard()}<p class="mute">Names here fill every drop-down. Add a vehicle, material, party or category any time.</p>
  <label class="f">Mine name<input id="sMine" value="${esc(c.mine||'')}"></label>
  <h2>Opening balances</h2><div class="note">Enter where things stood on the morning the books start. The app counts everything from that day on. Entries dated before it are ignored.</div>
  <div class="grid2"><label class="f">Books start on<input type="date" id="sDate" value="${esc(o.date||today())}"></label>${fNum('sCash',"Manager's cash that morning (₹)",o.cash)}</div><div class="grid2">${fNum('sDsl','Diesel in tank (L)',o.diesel)}${fNum('sRate','Diesel rate (₹/L)',c.dieselRate)}</div>
@@ -1007,6 +1095,9 @@ document.addEventListener('click',e=>{
  const t=e.target.closest('button,li[data-id]');if(!t)return;
  if(t.closest('#nav')){if(t.dataset.v)go(t.dataset.v);return}
  if(t.id==='lgPdf'){logPdf();return}
+ if(t.id==='aClear'){S.addDate='';render();return}
+ if(t.id==='impLocal'){importLocal();return}
+ if(t.id==='xlExp'){xlExport();return}
  if(t.dataset.go){go(t.dataset.go);return}
  if(t.dataset.topup!==undefined){openForm('in',{back:t.dataset.topup==='1'?1:0,from:'Owner'});return}
  if(t.id==='cashPdf'){const w=S.week,e=addD(w,6);pdf(buildReport('cash',w,e),w,e);return}
@@ -1014,7 +1105,7 @@ document.addEventListener('click',e=>{
  if(t.dataset.adv){const pp=P(t.dataset.adv);openForm('pay',{party:t.dataset.adv,dir:pp?.type==='buyer'?'recv':'paid',mode:'bank',adv:1,note:'Advance'});return}
  if(t.id==='wPrev'){S.week=addD(S.week,-7);render();return}
  if(t.id==='wNext'){S.week=addD(S.week,7);render();return}
- if(t.dataset.go){go(t.dataset.go);return}
+ 
  if(t.dataset.form==='rates'){openRates();return}
  if(t.dataset.form){openForm(t.dataset.form);return}
  if(t.dataset.rates){openRates(t.dataset.rates>today()?today():t.dataset.rates);return}
@@ -1046,12 +1137,18 @@ document.addEventListener('input',e=>{const t=e.target;if(!F)return;
  if(t.id==='fItem'&&F.k==='exp')catAuto(true);
  if(F.k==='pay'&&(t.id==='fKt'||t.id==='fKr'))uiForm();
  if(F.k==='trip'&&t.id==='fRate'&&S.me.edit)uiForm()});
-document.addEventListener('change',e=>{const t=e.target;
+let bqT;
+document.addEventListener('input',e=>{const el=e.target;if(!el||el.id!=='bQ')return;const pos=el.selectionStart;(S.br||(S.br={})).q=el.value;clearTimeout(bqT);
+ bqT=setTimeout(()=>{render();const n=document.getElementById('bQ');if(n){n.focus();try{n.setSelectionRange(pos,pos)}catch(_){}}},200)});
+document.addEventListener('change',async e=>{const t=e.target;
+ if(t.id==='xlIn'){const f=t.files&&t.files[0];t.value='';if(f)xlImport(f);return}
+ if(t.id==='bFrom'||t.id==='bTo'||t.id==='bKind'){const b=S.br||(S.br={});b[{bFrom:'from',bTo:'to',bKind:'kind'}[t.id]]=t.value;if(t.id==='bFrom')await loadOlder(t.value);render();return}
  if(t.id==='lgWho'||t.id==='lgAct'){S.logF={...(S.logF||{}),[t.id==='lgWho'?'who':'act']:t.value};render();return}
  if(t.name==='rPer'){S.rep.period=t.value;render();return}
  if(t.id==='rType'){S.rep.type=t.value;render();return}
+ if(t.id==='rMach'){S.rep.m=t.value;render();return}
  if(t.id==='rParty'){S.rep.party=t.value;render();return}
- if(t.id==='rFrom'){S.rep.from=t.value;render();return}
+ if(t.id==='rFrom'){S.rep.from=t.value;await loadOlder(t.value);render();return}
  if(t.id==='rTo'){S.rep.to=t.value;render();return}
  if(t.id==='rDate'&&R){rateTyped();R.date=t.value||today();drawRates();return}
  if(!F)return;
