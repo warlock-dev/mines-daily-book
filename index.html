@@ -624,7 +624,7 @@ function drawForm(){
   ${fDate(date)}${fTxt('fItem','What for',x.item,'start typing — category picks itself','qItems')}<datalist id="qItems">${items.map(i=>`<option value="${esc(i)}">`).join('')}</datalist>
   <div class="hint" id="catHint"></div><div class="sug" id="catSug"></div>
   <label class="f">Category<select id="fCat">${opt(cats.map(c=>[c,c+(selCats().find(z=>z.name===c)?.freq?' · '+({daily:'daily',weekly:'weekly',monthly:'monthly',occasional:'sometimes',misc:'misc'}[selCats().find(z=>z.name===c).freq]||''):'')]),x.cat||L.cat||cats[0])}<option value="__new">＋ New category…</option></select></label>
-  ${fSel('fXVeh','For vehicle / machine (optional — needed for diesel)',S.cfg.machines.map(m=>[m.id,m.name]),x.veh,'None')}<div id="xSal" hidden>${fSel('fXStaff','Staff member (salary / advance)',S.cfg.staff.map(s=>[s.id,s.name+' · '+s.role]),x.staff,'Choose person')}</div><div class="hint" id="xHint"></div>
+  <div id="xVeh">${fSel('fXVeh','For vehicle / machine (optional)',S.cfg.machines.map(m=>[m.id,m.name]),x.veh,'None')}</div>${S.me.edit?`<div id="xDsl" hidden>${partySel('fXPump','Pump / supplier',x.party,'Pump / tanker (name if known)',['vendor','blaster'])}${fSeg('fXPaid','Paid',[['1',"Paid now (manager's cash)"],['0','Due — pay the pump later']],'1')}</div>`:''}<div id="xSal" hidden>${fSel('fXStaff','Staff member (salary / advance)',S.cfg.staff.map(s=>[s.id,s.name+' · '+s.role]),x.staff,'Choose person')}</div><div class="hint" id="xHint"></div>
   <div id="newCat" hidden class="rbox"><label class="f">New category name<input id="fNewCat" placeholder="e.g. Generator rent"></label>${fSel('fNewFreq','How often',[['daily','Every day'],['weekly','Every week'],['monthly','Every month'],['occasional','Now and then'],['misc','Random']],'misc')}</div>
   ${fNum('fAmt','Amount (₹)',x.amt)}`}
  else if(k==='trip'){const mats=MATS();const mt=matOf(x.mat||L.mat||mats[0]?.name);
@@ -701,9 +701,10 @@ function catAuto(fromTyping){
  $('#catSug').innerHTML=chips.join('')}
 
 const DSL_RE=/diesel/i,SAL_RE=/salary|advance/i;
-function xCat(){const c=document.getElementById('fCat');if(!c||!document.getElementById('xSal'))return;const v=c.value;
- document.getElementById('xSal').hidden=!SAL_RE.test(v);const h=document.getElementById('xHint');
- h.textContent=(S.me.edit&&DSL_RE.test(v))?'Saved as diesel issued to the vehicle: litres = amount ÷ current diesel rate (₹'+num(S.cfg.dieselRate)+'), paid from manager\'s cash.':SAL_RE.test(v)?'Saved as a staff '+(/advance/i.test(v)?'advance':'salary')+' payment, so the staff balance updates.':''}
+function xCat(){const c=document.getElementById('fCat');if(!c||!document.getElementById('xSal'))return;const v=c.value,dsl=S.me.edit&&DSL_RE.test(v);
+ document.getElementById('xSal').hidden=!SAL_RE.test(v);const d=document.getElementById('xDsl'),xv=document.getElementById('xVeh');if(d)d.hidden=!dsl;if(xv)xv.hidden=dsl;
+ const h=document.getElementById('xHint'),r=num(S.cfg.dieselRate),a=num((document.getElementById('fAmt')||{}).value);
+ h.textContent=dsl?(r?'Goes into the diesel tank as '+(a?(Math.round(a/r*100)/100)+' L':'litres')+' (amount ÷ ₹'+r+' per litre). Give it to vehicles later with Diesel issue.':'Set the diesel rate in Setup first.'):SAL_RE.test(v)?'Saved as a staff '+(/advance/i.test(v)?'advance':'salary')+' payment, so the staff balance updates.':''}
 const _catAuto=catAuto;catAuto=function(...a){const r=_catAuto.apply(this,a);xCat();return r};
 function collect(){
  const{k}=F;const date=val('fDate')||today();const err=t=>{const e=$('#fErr');e.textContent=t;e.hidden=false;return null};
@@ -713,8 +714,9 @@ function collect(){
   if(x.cat==='__new'){const n=val('fNewCat');if(!n)return err('Type the new category name.');x.cat=n;extra.newCat={name:n,freq:val('fNewFreq')||'misc'}}
   if(!x.amt)return err('Enter the amount.');if(!x.item)x.item=x.cat;remember('cat',x.cat);
   const xv=val('fXVeh');if(xv)x.veh=xv;
-  if(S.me.edit&&DSL_RE.test(x.cat)){const r=num(S.cfg.dieselRate);if(!r)return err('Set the diesel rate in Setup first.');if(!xv)return err('Choose the vehicle or machine that took the diesel.');
-   x={k:'din',from:'Cash diesel',to:xv,l:Math.round(x.amt/r*10)/10,rate:r,cash:true}}
+  if(S.me.edit&&DSL_RE.test(x.cat)){const r=num(S.cfg.dieselRate);if(!r)return err('Set the diesel rate in Setup first.');
+   const pump=val('fXPump'),paid=segv('fXPaid')!=='0';if(!paid&&!pump)return err('Choose the pump this diesel is due to.');
+   x={k:'din',party:pump,l:Math.round(x.amt/r*100)/100,rate:r,cash:paid};if(!pump)x.from='Cash diesel'}
   else if(SAL_RE.test(x.cat)){const st=val('fXStaff');if(!st)return err('Choose the staff member.');
    x={k:'spay',staff:st,type:/advance/i.test(x.cat)?'adv':'salary',amt:x.amt,mode:'cash'}}}
  /*XCONV*/
@@ -1138,7 +1140,7 @@ document.addEventListener('input',e=>{const t=e.target;if(!F)return;
  if(F.k==='pay'&&(t.id==='fKt'||t.id==='fKr'))uiForm();
  if(F.k==='trip'&&t.id==='fRate'&&S.me.edit)uiForm()});
 let bqT;
-document.addEventListener('input',e=>{const el=e.target;if(!el||el.id!=='bQ')return;const pos=el.selectionStart;(S.br||(S.br={})).q=el.value;clearTimeout(bqT);
+document.addEventListener('input',e=>{const el=e.target;if(el&&el.id==='fAmt')xCat();if(!el||el.id!=='bQ')return;const pos=el.selectionStart;(S.br||(S.br={})).q=el.value;clearTimeout(bqT);
  bqT=setTimeout(()=>{render();const n=document.getElementById('bQ');if(n){n.focus();try{n.setSelectionRange(pos,pos)}catch(_){}}},200)});
 document.addEventListener('change',async e=>{const t=e.target;
  if(t.id==='xlIn'){const f=t.files&&t.files[0];t.value='';if(f)xlImport(f);return}
